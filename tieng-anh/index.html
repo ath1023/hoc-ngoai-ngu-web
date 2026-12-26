@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Speak English B2–C2</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png"><meta name="robots" content="noindex"><script src="sao-luu.js"></script>
 <meta name="claude:search" content="English app for Vietnamese speakers, from B2 to C2: a 12-week path, 70 everyday topics, 203 full conversations, fast American speech, 2 to 3 minute talks, 30 days of talking to your boss, review cards, chats with Claude and IELTS practice. App học tiếng Anh từ B2 lên C2.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffe68c">
@@ -61,7 +61,7 @@ const LOAD=(()=>{
 ['js/ielts.js','hww5dr',33],
 ['js/off.js','2ot9n7',13],
 ['js/fav.js','oc2you',13],
-['js/tabs.js','dwyvlr',29]/*/FILES*/];
+['js/tabs.js','stlnj6',29]/*/FILES*/];
  /* Nền sáng hay tối theo lựa chọn đã lưu, đặt ngay để không chớp trắng */
  try{const b=JSON.parse(localStorage.getItem('noi-tieng-anh')||'{}').set?.bg||'l',c=document.documentElement.classList;c.toggle('lt',b==='l');c.toggle('dk',b==='d')}catch{}
  const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}),rest=ms=>new Promise(r=>setTimeout(r,ms)),late=(p,ms)=>Promise.race([p,rest(ms).then(()=>{throw Error('late')})]);

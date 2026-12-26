@@ -9,6 +9,8 @@ Tiến độ học nằm trong trình duyệt của người dùng, không gửi
 
 Hai thư mục app do `xuat-ban.py` tạo ra từ kho nguồn. Đừng sửa tay trong đó.
 
+`mau-sao-luu.js` là phần chỉ có ở bản web: nhắc sao lưu tiến độ, và nút tải hết tiếng của app tiếng Trung. `xuat-ban.py` chép nó vào từng app.
+
 ## Nguồn tiếng và dữ liệu
 
 Không dùng cho mục đích thương mại.

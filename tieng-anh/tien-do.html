@@ -9,13 +9,12 @@ input{position:absolute;opacity:0;width:1px;height:1px}input:focus-visible+label
 <body><main><a href="./">Về app</a><h1>Chuyển tiến độ học</h1><p>Speak English B2–C2. Tiến độ chỉ nằm trong trình duyệt này, không gửi đi đâu.</p>
 <p id="kq" role="status"></p>
 <section><h2>Đưa tiến độ vào máy này</h2><p>Chọn file tiến độ đã lưu từ máy khác. Tiến độ đang có trên máy này sẽ được thay bằng file đó.</p><input type="file" id="f" accept=".json,application/json"><label class="b" for="f">Chọn file tiến độ</label></section>
-<section><h2>Lấy tiến độ từ máy này ra</h2><p>Lưu thành một file, rồi gửi sang máy kia. Đây cũng là cách giữ bản dự phòng.</p><button id="x">Lưu file tiến độ</button></section>
-</main><script>
+<section><h2>Lấy tiến độ từ máy này ra</h2><p>Lưu thành một file, rồi gửi sang máy kia. Đây cũng là cách giữ bản dự phòng. <span id="sl-moc"></span></p><button id="x">Lưu file tiến độ</button></section>
+</main><script src="sao-luu.js"></script><script>
 const K=["noi-tieng-anh", "noi-tieng-anh-fav", "noi-tieng-anh-own"],kq=t=>{document.getElementById('kq').textContent=t;scrollTo(0,0)},doc=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-document.getElementById('x').onclick=()=>{const o={};for(const k of K){const v=doc(k);if(v)o[k]=v}if(!o[K[0]]){kq('Máy này chưa có tiến độ nào.');return}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='tien-do-tieng-anh.json';a.click();kq('Đã lưu file tien-do-tieng-anh.json. Xem trong mục Tải về.')};
+document.getElementById('x').onclick=async()=>{const r=await SL.luu();if(r==='huy')return;kq(r==='trong'?'Máy này chưa có tiến độ nào.':'Đã lưu file tiến độ. Nếu không thấy, xem trong mục Tải về.');document.getElementById('sl-moc').textContent=SL.chuMoc()};
 document.getElementById('f').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text())}catch{}
  const m=d&&d[K[0]];if(!m||typeof m!=='object'||typeof m.done!=='object'){kq('File này không phải tiến độ của app Speak English B2–C2.');return}
  const n=o=>Object.keys(o?.done||{}).length,cu=doc(K[0]);if(n(cu)&&!confirm(`Máy này đang có ${n(cu)} bài đã học, file có ${n(m)} bài. Thay bằng file?`))return;
- try{for(const k of K)if(d[k])localStorage.setItem(k,JSON.stringify(d[k]));kq(`Xong. Đã nhận ${n(m)} bài đã học. Bấm "Về app" để học tiếp.`)}catch{kq('Trình duyệt không cho lưu. Thử tắt chế độ duyệt web riêng tư.')}};
+ try{for(const k of K)if(d[k])localStorage.setItem(k,JSON.stringify(d[k]));SL.daNhan();kq(`Xong. Đã nhận ${n(m)} bài đã học. Bấm "Về app" để học tiếp.`)}catch{kq('Trình duyệt không cho lưu. Thử tắt chế độ duyệt web riêng tư.')}};
 </script></body></html>
