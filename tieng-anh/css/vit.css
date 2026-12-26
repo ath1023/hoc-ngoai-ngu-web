@@ -1,0 +1,102 @@
+/* Chuyển động của bộ vịt. --v đổi tốc độ: 1 là thường, 2 là chậm gấp đôi. Chỉ dùng transform và opacity nên nhẹ máy */
+.va{display:block;width:100%;height:auto;overflow:visible}
+.va text{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800}
+.va *{animation-duration:calc(var(--d,2s)*var(--v,1));animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.va-once *{animation-iteration-count:1!important;animation-fill-mode:both!important}
+/* Viền trắng kiểu hình dán, vẽ bằng một lớp nằm dưới */
+.v-halo *{stroke:#fff!important;stroke-width:9px!important}.v-halo .v-bn{stroke-width:14px!important}.v-halo .v-cf,.v-halo .v-k1,.v-halo .v-k2,.v-halo .v-k3,.v-halo .v-r1,.v-halo .v-r2,.v-halo .v-r3{stroke-width:5.5px!important}.v-halo text{stroke-width:5px!important}
+.v-hd{transform-origin:60px 78px}.v-bd,.v-du{transform-origin:60px 113px}.v-ey{transform-origin:60px 43px;--d:4.2s;animation-name:v-blink}
+.v-wl{transform-origin:36px 84px}.v-wr{transform-origin:84px 84px}.v-sh{transform-origin:60px 116px}.v-tf{transform-origin:60px 13px}
+.v-st{transform-origin:0 0}
+@keyframes v-blink{0%,92%,100%{transform:none}96%{transform:scaleY(.08)}}
+@keyframes v-pop{0%,8%{transform:scale(0) rotate(-60deg)}35%{transform:scale(1.25) rotate(8deg)}50%,80%{transform:none}100%{transform:scale(0) rotate(40deg)}}
+
+/* hatch: trứng rung, nứt, vịt nhô lên */
+.va-hatch{--d:4.4s}
+.va-hatch .v-du{animation-name:v-hdu}.va-hatch .v-egg{transform-origin:60px 114px;animation-name:v-hegg}.va-hatch .v-cap{opacity:0;transform-origin:60px 84px;animation-name:v-hcap}
+.va-hatch .v-hat{animation-name:v-hhat}.va-hatch .v-wl{animation-name:v-hwl}.va-hatch .v-wr{animation-name:v-hwr}.va-hatch .v-ft{display:none}
+@keyframes v-hdu{0%,38%{transform:translateY(14px) scale(.55);opacity:0}39%{transform:translateY(14px) scale(.55);opacity:1}50%{transform:translateY(-8px) scale(1.03,1.06)}57%{transform:translateY(3px) scale(1.04,.95)}64%,100%{transform:none;opacity:1}}
+@keyframes v-hegg{0%,5%,12%,17%,24%{transform:none}8%{transform:rotate(-7deg)}10%{transform:rotate(7deg)}19%{transform:rotate(-10deg)}22%{transform:rotate(10deg)}28%{transform:rotate(-12deg)}31%{transform:rotate(12deg)}34%{transform:rotate(-8deg)}38%,100%{transform:none}}
+@keyframes v-hcap{0%,37%{transform:none;opacity:1}52%{transform:translate(18px,-62px) rotate(38deg);opacity:1}60%,100%{transform:translate(34px,-70px) rotate(70deg);opacity:0}}
+@keyframes v-hhat{0%,58%{transform:translateY(-34px);opacity:0}62%{opacity:1}70%{transform:translateY(3px)}75%,100%{transform:none;opacity:1}}
+@keyframes v-hwl{0%,64%,76%,88%,100%{transform:none}70%,82%{transform:rotate(-20deg)}}@keyframes v-hwr{0%,64%,76%,88%,100%{transform:none}70%,82%{transform:rotate(20deg)}}
+
+/* listen: lắc theo nhạc */
+.va-listen{--d:1.2s}.va-listen .v-hd{animation-name:v-sway}.va-listen .v-bd{--d:.6s;animation-name:v-beat}.va-listen .v-f2{--d:.6s;transform-origin:68px 113px;animation-name:v-tap}
+.va-listen .v-n1,.va-listen .v-n2,.va-listen .v-n3{--d:2.4s;animation-name:v-note}.va-listen .v-n2{animation-delay:calc(-.8s*var(--v,1))}.va-listen .v-n3{animation-delay:calc(-1.6s*var(--v,1))}
+@keyframes v-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}@keyframes v-beat{0%,100%{transform:none}50%{transform:scale(1.03,.95)}}@keyframes v-tap{0%,100%{transform:none}50%{transform:rotate(-14deg)}}
+@keyframes v-note{0%{transform:translateY(12px) scale(.4) rotate(-12deg);opacity:0}25%,65%{opacity:1}50%{transform:translateY(-4px) rotate(10deg)}100%{transform:translateY(-22px) scale(.9) rotate(-8deg);opacity:0}}
+
+/* speak: mỏ nói, sóng tiếng, bong bóng */
+.va-speak{--d:1.6s}.va-speak .v-jaw{--d:.4s;transform-origin:60px 55px;animation-name:v-jaw}.va-speak .v-hd{--d:1.6s;animation-name:v-nod}.va-speak .v-mic{transform-origin:92px 94px;animation-name:v-mic}
+.va-speak .v-bub{transform-origin:97px 14px;--d:3.2s;animation-name:v-bub}.va-speak .v-wv path{--d:1.2s;animation-name:v-ring}.va-speak .v-wv path+path{animation-delay:calc(.2s*var(--v,1))}
+.va-speak .v-q1,.va-speak .v-q2,.va-speak .v-q3{--d:.5s;transform-origin:111px -9.5px;animation-name:v-eq}.va-speak .v-q2{animation-delay:calc(-.2s*var(--v,1))}.va-speak .v-q3{animation-delay:calc(-.35s*var(--v,1))}
+@keyframes v-jaw{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1.1)}}@keyframes v-nod{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg) translateY(-1px)}}@keyframes v-mic{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes v-bub{0%,100%{transform:scale(0)}12%{transform:scale(1.1)}18%,85%{transform:none}}@keyframes v-ring{0%,100%{opacity:.15}50%{opacity:1}}@keyframes v-eq{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1.25)}}
+
+/* read: lật trang, chữ bay lên */
+.va-read{--d:3s}.va-read .v-pg{transform-origin:60px 100px;animation-name:v-page}.va-read .v-hd{animation-name:v-scan}
+.va-read .v-l1,.va-read .v-l2,.va-read .v-l3{transform-box:fill-box;transform-origin:center;animation-name:v-lett}.va-read .v-l2{animation-delay:calc(-1s*var(--v,1))}.va-read .v-l3{animation-delay:calc(-2s*var(--v,1))}
+@keyframes v-page{0%,45%{transform:none}70%,99.9%{transform:scaleX(-1)}100%{transform:none}}
+@keyframes v-scan{0%,100%{transform:rotate(-3deg) translateX(-1px)}45%{transform:rotate(3deg) translateX(1px)}60%{transform:rotate(-3deg)}}
+@keyframes v-lett{0%{transform:translateY(18px) scale(.3);opacity:0}30%,70%{opacity:1}50%{transform:rotate(8deg)}100%{transform:translateY(-18px) rotate(-8deg);opacity:0}}
+
+/* write: viết ba dòng rồi hiện dấu tích */
+.va-write{--d:4s}.va-write .v-pen{animation-name:v-pen}.va-write .v-hd{--d:4s;animation-name:v-wnod}
+.va-write .v-w1{transform-origin:28px 94px}.va-write .v-w2{transform-origin:28px 102px}.va-write .v-w3{transform-origin:28px 110px}.va-write .v-w1{animation-name:v-ln1}.va-write .v-w2{animation-name:v-ln2}.va-write .v-w3{animation-name:v-ln3}
+.va-write .v-tick{transform-origin:112px 4px;animation-name:v-tick}
+@keyframes v-pen{0%{transform:translate(-30px,-8px)}20%{transform:translate(1px,-8px)}25%{transform:translate(-30px,0)}45%{transform:translate(1px,0)}50%{transform:translate(-30px,8px)}64%{transform:translate(-11px,8px)}72%,92%{transform:translate(4px,-6px) rotate(4deg)}100%{transform:translate(-30px,-8px)}}
+@keyframes v-ln1{0%{transform:scaleX(.01);opacity:0}0.5%{transform:scaleX(.03);opacity:1}20%,96%{transform:none;opacity:1}100%{transform:none;opacity:0}}@keyframes v-ln2{0%,25%{transform:scaleX(.01);opacity:0}25.5%{transform:scaleX(.03);opacity:1}45%,96%{transform:none;opacity:1}100%{transform:none;opacity:0}}@keyframes v-ln3{0%,50%{transform:scaleX(.01);opacity:0}50.5%{transform:scaleX(.03);opacity:1}64%,96%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes v-tick{0%,68%{transform:scale(0)}76%{transform:scale(1.2)}82%,94%{transform:none}100%{transform:scale(0)}}
+@keyframes v-wnod{0%,20%,25%,45%,50%,64%{transform:rotate(-4deg) translateY(2px)}10%,35%,57%{transform:rotate(1deg) translateY(2px)}76%,90%{transform:rotate(5deg)}100%{transform:rotate(-4deg) translateY(2px)}}
+
+/* card: lật thẻ */
+.va-card{--d:3s}.va-card .v-c1,.va-card .v-c2{transform-origin:60px 95px}.va-card .v-c1{animation-name:v-face1}.va-card .v-c2{transform:scaleX(0);animation-name:v-face2}.va-card .v-du{animation-name:v-hop}
+.va-card .v-s1,.va-card .v-s2{animation-name:v-twk}.va-card .v-c2 .v-st{animation-name:none}
+@keyframes v-face1{0%,38%{transform:none}45%,88%{transform:scaleX(0)}95%,100%{transform:none}}@keyframes v-face2{0%,45%{transform:scaleX(0)}52%,81%{transform:none}88%,100%{transform:scaleX(0)}}
+@keyframes v-hop{0%,34%,56%,100%{transform:none}38%{transform:scale(1.05,.94)}46%{transform:translateY(-9px) scale(.98,1.03)}}@keyframes v-twk{0%,48%{transform:scale(0) rotate(-60deg)}58%{transform:scale(1.25)}66%,82%{transform:none}92%,100%{transform:scale(0) rotate(40deg)}}
+
+/* boss: đi làm, vẫy cánh chào */
+.va-boss{--d:1.2s}.va-boss .v-du{animation-name:v-walk}.va-boss .v-f1,.va-boss .v-f2{animation-name:v-step}.va-boss .v-f2{animation-delay:calc(-.6s*var(--v,1))}.va-boss .v-wl{--d:.8s;animation-name:v-hi}
+.va-boss .v-bag{transform-origin:104px 84px;animation-name:v-swing}.va-boss .v-tie{transform-origin:60px 84px;animation-name:v-swing}
+@keyframes v-walk{0%,100%{transform:rotate(-3deg)}25%,75%{transform:translateY(-3px)}50%{transform:rotate(3deg)}}@keyframes v-step{0%,50%,100%{transform:none}25%{transform:translateY(-6px)}}@keyframes v-hi{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}@keyframes v-swing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+
+/* right: nhảy mừng, sao nổ */
+.va-right{--d:1.8s}.va-right .v-du{animation-name:v-jump}.va-right .v-sh{animation-name:v-shad}.va-right .v-wl{--d:.45s;animation-name:v-flapl}.va-right .v-wr{--d:.45s;animation-name:v-flapr}
+.va-right .v-st{animation-name:v-pop}.va-right .v-s2{animation-delay:calc(.12s*var(--v,1))}.va-right .v-s3{animation-delay:calc(.24s*var(--v,1))}
+@keyframes v-jump{0%,62%,100%{transform:none}8%{transform:scale(1.1,.86)}26%{transform:translateY(-22px) scale(.95,1.06)}42%{transform:scale(1.08,.9)}50%{transform:translateY(-5px)}}@keyframes v-shad{0%,42%,100%{transform:none}26%{transform:scale(.62)}}
+@keyframes v-flapl{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-14deg)}}@keyframes v-flapr{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
+
+/* wrong: mây mưa nhỏ, lắc đầu, thở dài */
+.va-wrong{--d:3.2s}.va-wrong .v-hd{animation-name:v-shake}.va-wrong .v-bd{animation-name:v-sigh}.va-wrong .v-cl{animation-name:v-drift}.va-wrong .v-tear{animation-name:v-tear}
+.va-wrong .v-r1,.va-wrong .v-r2,.va-wrong .v-r3{--d:1.2s;animation-name:v-rain;animation-timing-function:linear}.va-wrong .v-r2{animation-delay:calc(-.4s*var(--v,1))}.va-wrong .v-r3{animation-delay:calc(-.8s*var(--v,1))}
+@keyframes v-shake{0%,50%,100%{transform:translateY(3px)}10%,30%{transform:translateY(3px) rotate(-6deg)}20%,40%{transform:translateY(3px) rotate(6deg)}72%{transform:translateY(-1px) rotate(-2deg)}}@keyframes v-sigh{0%,50%,100%{transform:none}72%{transform:scale(1.03,1.05)}}
+@keyframes v-drift{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}@keyframes v-rain{0%{transform:translateY(-8px);opacity:0}25%,75%{opacity:1}100%{transform:translateY(30px);opacity:0}}@keyframes v-tear{0%,15%{transform:translateY(-4px);opacity:0}30%,55%{transform:none;opacity:1}80%,100%{transform:translateY(16px);opacity:0}}
+
+/* fire: chuỗi ngày, lửa trên đầu */
+.va-fire{--d:.9s}.va-fire .v-fl{transform-origin:60px 18px;--d:.6s;animation-name:v-flame}.va-fire .v-fi{transform-origin:60px 16px;--d:.45s;animation-name:v-flame}.va-fire .v-du{animation-name:v-bounce}.va-fire .v-sh{animation-name:v-shad2}
+.va-fire .v-wl{animation-name:v-flapl}.va-fire .v-wr{animation-name:v-flapr}.va-fire .v-k1,.va-fire .v-k2,.va-fire .v-k3{--d:1.500s;animation-name:v-spark}.va-fire .v-k2{animation-delay:calc(-.5s*var(--v,1))}.va-fire .v-k3{animation-delay:calc(-1s*var(--v,1))}
+@keyframes v-flame{0%,100%{transform:skewX(-4deg) scaleY(.94)}50%{transform:skewX(5deg) scaleY(1.1)}}@keyframes v-bounce{0%,100%{transform:scale(1.04,.95)}50%{transform:translateY(-8px)}}@keyframes v-shad2{0%,100%{transform:none}50%{transform:scale(.8)}}@keyframes v-spark{0%{transform:translateY(12px);opacity:0}30%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+
+/* win: tung mũ, giấy màu rơi */
+.va-win{--d:2.4s}.va-win .v-gc{transform-origin:60px 8px;animation-name:v-toss}.va-win .v-du{animation-name:v-jump}.va-win .v-sh{animation-name:v-shad}.va-win .v-wl{--d:.6s;animation-name:v-flapl}.va-win .v-wr{--d:.6s;animation-name:v-flapr}
+.va-win .v-cf{transform-box:fill-box;transform-origin:center;animation-name:v-conf;animation-timing-function:linear;animation-delay:calc(var(--n)*-.37s*var(--v,1))}
+@keyframes v-toss{0%,10%,72%,100%{transform:none}38%{transform:translateY(-20px) rotate(180deg)}62%{transform:translateY(2px) rotate(360deg)}72.01%{transform:none}}
+@keyframes v-conf{0%{transform:translateY(-22px) rotate(0);opacity:0}15%,75%{opacity:1}100%{transform:translateY(62px) rotate(300deg);opacity:0}}
+
+/* sleep: thở đều, bong bóng, Zzz */
+.va-sleep{--d:3.6s}.va-sleep .v-hd{animation-name:v-doze}.va-sleep .v-bd{animation-name:v-breath}.va-sleep .v-bb{transform-origin:69px 62px;animation-name:v-snot}.va-sleep .v-mn{transform-origin:6px -10px;animation-name:v-sway}
+.va-sleep .v-z1,.va-sleep .v-z2,.va-sleep .v-z3{transform-box:fill-box;transform-origin:center;animation-name:v-zz}.va-sleep .v-z2{animation-delay:calc(.35s*var(--v,1))}.va-sleep .v-z3{animation-delay:calc(.7s*var(--v,1))}
+@keyframes v-doze{0%,100%{transform:rotate(3deg) translateY(3px)}50%{transform:rotate(5deg)}}@keyframes v-breath{0%,100%{transform:none}50%{transform:scale(1.03,1.06)}}@keyframes v-snot{0%,100%{transform:scale(.25)}50%{transform:scale(1.1)}}
+@keyframes v-zz{0%,100%{transform:translate(-6px,8px) scale(.5);opacity:0}30%,75%{transform:none;opacity:1}90%{transform:translate(4px,-6px);opacity:0}}
+
+@media(prefers-reduced-motion:reduce){.va *{animation:none!important}}
+
+/* ---------- Trong app ---------- */
+.va{flex:none}
+.say2 .va{width:129%;max-width:none;margin:-20px 0 0 -16%}
+.fh>.va{width:100px;margin:-58px -12px -4px -14px}.fb:has(.va-wrong){margin-top:46px}
+.mas>.va{width:129%;max-width:none;margin:-20px 0 0 -16%}
+.grade{display:grid;justify-items:center;gap:4px;padding:10px 0;text-align:center}.grade .va{width:150px}
+/* Đúng, sai thì diễn ba lượt, nở trứng một lượt, rồi đứng yên để dễ đọc */
+.va-right *,.va-wrong *{animation-iteration-count:3}.va-hatch *{animation-iteration-count:1}.va-hatch .v-ey{animation-iteration-count:infinite}

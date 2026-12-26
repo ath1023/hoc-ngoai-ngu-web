@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="lt">
+<head>
+<meta charset="utf-8">
+<title>Speak English B2–C2</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png"><meta name="robots" content="noindex">
+<meta name="claude:search" content="English app for Vietnamese speakers, from B2 to C2: a 12-week path, 70 everyday topics, 203 full conversations, fast American speech, 2 to 3 minute talks, 30 days of talking to your boss, review cards, chats with Claude and IELTS practice. App học tiếng Anh từ B2 lên C2.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe68c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&family=Nunito:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<!-- Bộ nạp. Máy chủ gửi mọi tệp với chế độ "không lưu lại", nên app tự giữ code và bài học trong máy (IndexedDB) và chỉ tải tệp nào có mã mới.
+     SỬA TỆP NÀO TRONG js/ HAY data/ THÌ PHẢI ĐỔI MÃ CỦA TỆP ĐÓ TRONG FILES: chạy "node tools/goi.js", hoặc tự thêm một chữ bất kỳ vào mã. Không đổi mã thì máy đã mở app vẫn chạy bản cũ.
+     Mỗi dòng: [tệp, mã, số KB]. Thứ tự trong FILES là thứ tự chạy. -->
+<script>
+const LOAD=(()=>{
+ const FILES=[/*FILES*/
+['js/vit.js','1fcbic3',9],
+['js/ui.js','z1x095',18],
+['js/titles.js','c7a4b0',2],
+['data/w01.js','hzwsjf',54],
+['data/w02.js','1meu69u',53],
+['data/w03.js','pq4efh',53],
+['data/w04.js','1041hix',53],
+['data/w05.js','6il222',53],
+['data/w06.js','1wl8679',53],
+['data/w07.js','8mzooi',54],
+['data/w08.js','o18hmm',52],
+['data/w09.js','qq8fvr',52],
+['data/w10.js','zx7lzq',54],
+['data/w11.js','1u9oa4p',53],
+['data/w12.js','11g9bxj',52],
+['data/audio-index.js','1ylae6a',262],
+['data/work.js','t3x46z',88],
+['data/more.js','cw6pfq',145],
+['data/pv.js','i25e3j',30],
+['data/sound.js','k60q3b',10],
+['data/talk.js','1w8784k',5],
+['data/drill.js','1kabtuv',10],
+['data/day.js','1xg13fe',121],
+['data/conv.js','1igm28m',449],
+['data/ways.js','10buk00',157],
+['data/fresh.js','ifvoun',113],
+['data/sits.js','tf65cp',101],
+['data/fast.js','9qggby',42],
+['data/long.js','17qvad9',259],
+['data/ielts.js','wa0ayw',96],
+['js/core.js','zl8lkh',23],
+['js/lesson.js','1m2qd3',38],
+['js/hard.js','25d2ea',5],
+['js/work.js','1v3izwn',13],
+['js/talk.js','1r7t1nv',11],
+['js/drill.js','1ytl4v7',8],
+['js/day.js','185s5gx',6],
+['js/conv.js','1a7he0h',20],
+['js/own.js','lflsdy',10],
+['js/use.js','1rlazj5',11],
+['js/fast.js','1grlfh',7],
+['js/long.js','w7vw2o',12],
+['js/ielts.js','hww5dr',33],
+['js/off.js','2ot9n7',13],
+['js/fav.js','oc2you',13],
+['js/tabs.js','dwyvlr',29]/*/FILES*/];
+ /* Nền sáng hay tối theo lựa chọn đã lưu, đặt ngay để không chớp trắng */
+ try{const b=JSON.parse(localStorage.getItem('noi-tieng-anh')||'{}').set?.bg||'l',c=document.documentElement.classList;c.toggle('lt',b==='l');c.toggle('dk',b==='d')}catch{}
+ const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}),rest=ms=>new Promise(r=>setTimeout(r,ms)),late=(p,ms)=>Promise.race([p,rest(ms).then(()=>{throw Error('late')})]);
+ const key=f=>f[0]+'@'+f[1],hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(36)};
+ const have=new Map,all=FILES.reduce((a,f)=>a+f[2],0);let fresh=[],db=null,kb=0,net=0,job;
+ /* Đọc những gì đã giữ trong máy. Trình duyệt không cho dùng hoặc trả lời quá chậm thì tải từ mạng như thường */
+ const kept=(async()=>{try{const q=indexedDB.open('noi-tieng-anh-app',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');db=await late(req(q),1500);db.onversionchange=()=>db.close();
+  const s=db.transaction('f').objectStore('f'),[k,v]=await late(Promise.all([req(s.getAllKeys()),req(s.getAll())]),3000);k.forEach((x,i)=>have.set(x,v[i]))}catch{}})();
+ const bar=()=>{const e=document.getElementById('ldp');if(!e||!net)return;const p=Math.round(kb/all*100);e.hidden=false;e.setAttribute('aria-valuenow',p);e.firstElementChild.style.width=p+'%'};
+ async function get(f){await kept;let t=have.get(key(f));
+  if(t===undefined){net=1;for(let i=0;;i++)try{const r=await fetch(f[0]);if(!r.ok)throw Error(r.status+' '+f[0]);t=await r.text();if(/^\s*</.test(t))throw Error('HTML '+f[0]);break}catch(e){if(i===2)throw e;await rest(i?2500:700)}
+   have.set(key(f),t);if(hash(t)===f[1])fresh.push(f)}
+  kb+=f[2];bar();return t}
+ const start=()=>{kb=0;job=FILES.map(get);job.forEach(p=>p.catch(()=>{}))};
+ /* Giữ lại tệp vừa tải, bỏ bản cũ */
+ const stash=()=>{if(!db||!fresh.length)return;try{const s=db.transaction('f','readwrite').objectStore('f'),now=new Set(FILES.map(key));fresh.forEach(f=>s.put(have.get(key(f)),key(f)));fresh=[];const q=s.getAllKeys();q.onsuccess=()=>q.result.forEach(k=>now.has(k)||s.delete(k))}catch{}};
+ const add=o=>{const s=Object.assign(document.createElement('script'),o);document.head.append(s);return s};
+ const go=async boot=>{const m=document.querySelector('main'),old=m.innerHTML;let code;bar();
+  try{code=await Promise.all(job);add({textContent:'window.LOADOK=1'});if(!window.LOADOK)for(const f of FILES)await new Promise((ok,no)=>add({src:f[0],onload:ok,onerror:no}))}
+  catch(e){console.error(e);stash();m.innerHTML='<div class="hero home wait"><div class="in"><h1 class="c">Speak English</h1><p class="c">Couldn’t load your lessons. Check your connection, then try again.</p><button class="btn" id="ldr"><span>Try again</span></button></div></div>';document.getElementById('ldr').onclick=()=>{m.innerHTML=old;start();go(boot)};return}
+  if(window.LOADOK)code.forEach((t,i)=>add({textContent:t+'\n//# sourceURL='+FILES[i][0]}).remove());
+  boot();setTimeout(()=>{stash();have.clear()},1500)};
+ start();return{go}})();
+</script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/vit.css">
+</head>
+<body>
+<main><div class="hero home wait"><div class="in"><h1 class="c">Speak English</h1><div class="load" aria-hidden="true"><i style="--n:0"><svg viewBox="0 0 40 38" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g id="vc"><g class="ft" fill="#ff9f43"><path d="M15 35q3-4 6 0z"/><path d="M22 35q3-4 6 0z"/></g><path d="M8 24c-4-1-6-4-6-7 4 1 6 2 9 4z" fill="#ffc933"/><ellipse cx="20" cy="25" rx="13" ry="8.5" fill="#ffd84d"/><circle cx="25" cy="13" r="9.5" fill="#ffd84d"/><path d="M33 13q6-1 6 2t-6 2z" fill="#ff9f43"/><circle cx="28" cy="11" r="1.6" fill="#161616" stroke="none"/><path d="M15 24q4 5 8 1" fill="none"/></g></svg></i><i style="--n:1"><svg viewBox="0 0 40 38" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#vc"/></svg></i><i style="--n:2"><svg viewBox="0 0 40 38" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#vc"/></svg></i></div><p class="c dim">Loading your lessons…</p><div class="ofp ldp" id="ldp" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div></div></div></main>
+<nav aria-label="Main menu"></nav>
+<section id="over" aria-label="Lesson" tabindex="-1" hidden></section>
+<div id="toast" role="status" hidden></div>
+<script>
+LOAD.go(()=>{window.claude?.hot?.snapshot?.(()=>({view}));const go=d=>boot(d);window.claude?.hot?.ready?window.claude.hot.ready(go):go(window.claude?.hot?.data??{})});
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Chuyển tiến độ học</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="icon.svg">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#161616,#f4f4f4);--dim:light-dark(#555,#b5b5b5);--line:light-dark(#d9d9d9,#4a4a4a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif}main{max-width:560px;margin:auto;padding:24px 18px 40px}
+h1{font-size:26px;line-height:1.25;margin:14px 0 6px}h2{font-size:18px;margin:0 0 4px}p{margin:0 0 14px;color:var(--dim)}section{border-top:1px solid var(--line);padding:20px 0 8px}
+button,label.b{display:block;width:100%;min-height:50px;padding:12px 16px;border:2px solid #161616;border-radius:16px;background:#ffc0cd;color:#161616;font:inherit;font-weight:700;text-align:center;cursor:pointer}
+input{position:absolute;opacity:0;width:1px;height:1px}input:focus-visible+label.b,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}a{color:inherit;display:inline-block;padding:10px 0}#kq{color:var(--ink);font-weight:700;min-height:1.5em}</style></head>
+<body><main><a href="./">Về app</a><h1>Chuyển tiến độ học</h1><p>Nói tiếng Trung HSK 1-4. Tiến độ chỉ nằm trong trình duyệt này, không gửi đi đâu.</p>
+<p id="kq" role="status"></p>
+<section><h2>Đưa tiến độ vào máy này</h2><p>Chọn file tiến độ đã lưu từ máy khác. Tiến độ đang có trên máy này sẽ được thay bằng file đó.</p><input type="file" id="f" accept=".json,application/json"><label class="b" for="f">Chọn file tiến độ</label></section>
+<section><h2>Lấy tiến độ từ máy này ra</h2><p>Lưu thành một file, rồi gửi sang máy kia. Đây cũng là cách giữ bản dự phòng.</p><button id="x">Lưu file tiến độ</button></section>
+</main><script>
+const K=["hsk-noi-v1"],kq=t=>{document.getElementById('kq').textContent=t;scrollTo(0,0)},doc=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+document.getElementById('x').onclick=()=>{const o={};for(const k of K){const v=doc(k);if(v)o[k]=v}if(!o[K[0]]){kq('Máy này chưa có tiến độ nào.');return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='tien-do-tieng-trung.json';a.click();kq('Đã lưu file tien-do-tieng-trung.json. Xem trong mục Tải về.')};
+document.getElementById('f').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text())}catch{}
+ const m=d&&d[K[0]];if(!m||typeof m!=='object'||typeof m.done!=='object'){kq('File này không phải tiến độ của app Nói tiếng Trung HSK 1-4.');return}
+ const n=o=>Object.keys(o?.done||{}).length,cu=doc(K[0]);if(n(cu)&&!confirm(`Máy này đang có ${n(cu)} bài đã học, file có ${n(m)} bài. Thay bằng file?`))return;
+ try{for(const k of K)if(d[k])localStorage.setItem(k,JSON.stringify(d[k]));kq(`Xong. Đã nhận ${n(m)} bài đã học. Bấm "Về app" để học tiếp.`)}catch{kq('Trình duyệt không cho lưu. Thử tắt chế độ duyệt web riêng tư.')}};
+</script></body></html>

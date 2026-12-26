@@ -1,0 +1,20 @@
+{
+ "name": "Speak English B2–C2",
+ "short_name": "Tiếng Anh",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#ffe68c",
+ "theme_color": "#ffe68c",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "name": "Nói tiếng Trung HSK 1-4",
+ "short_name": "Tiếng Trung",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#ffc0cd",
+ "theme_color": "#ffc0cd",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

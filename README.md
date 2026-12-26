@@ -1,0 +1,18 @@
+# Học ngoại ngữ
+
+Hai app web tĩnh cho người Việt, chạy trên GitHub Pages: https://ath1023.github.io/hoc-ngoai-ngu-web/
+
+- `tieng-anh/`: Speak English B2–C2
+- `tieng-trung/`: Nói tiếng Trung HSK 1-4
+
+Tiến độ học nằm trong trình duyệt của người dùng, không gửi lên máy chủ nào. Trò chuyện với AI chỉ có trong bản chạy trên Claude.
+
+Hai thư mục app do `xuat-ban.py` tạo ra từ kho nguồn. Đừng sửa tay trong đó.
+
+## Nguồn tiếng và dữ liệu
+
+Không dùng cho mục đích thương mại.
+
+- Tiếng Anh: Pocket TTS của Kyutai (CC BY 4.0), từ bản thu của bộ dữ liệu EARS (CC BY-NC 4.0); từ đơn dùng Kokoro.
+- Tiếng Trung: từ đơn của Yue Tan và Chen Wang, dự án audio-cmn (CC BY-SA); câu và bài nghe dùng Kokoro v1.1 (Apache 2.0).
+- Nét chữ: Hanzi Writer, Make Me a Hanzi, phông Arphic; giấy phép ở `tieng-trung/strokes-license.txt`.

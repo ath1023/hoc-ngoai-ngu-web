@@ -1,0 +1,8 @@
+// Lưu sẵn app để mở được khi không có mạng. Có mạng thì luôn lấy bản mới nhất trước.
+const C="tieng-anh-1",LIST=["./", "icon.svg", "index.html", "tien-do.html", "icon.png", "manifest.json", "css/app.css", "css/vit.css", "js/conv.js", "js/core.js", "js/day.js", "js/drill.js", "js/fast.js", "js/fav.js", "js/hard.js", "js/ielts.js", "js/lesson.js", "js/long.js", "js/off.js", "js/own.js", "js/tabs.js", "js/talk.js", "js/titles.js", "js/ui.js", "js/use.js", "js/vit.js", "js/work.js", "data/audio-index.js", "data/conv.js", "data/day.js", "data/drill.js", "data/fast.js", "data/fresh.js", "data/ielts.js", "data/long.js", "data/more.js", "data/pv.js", "data/sits.js", "data/sound.js", "data/talk.js", "data/w01.js", "data/w02.js", "data/w03.js", "data/w04.js", "data/w05.js", "data/w06.js", "data/w07.js", "data/w08.js", "data/w09.js", "data/w10.js", "data/w11.js", "data/w12.js", "data/ways.js", "data/work.js"];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.allSettled(LIST.map(f=>c.add(new Request(f,{cache:'reload'}))))))});
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url),font=/fonts\.(googleapis|gstatic)\.com$/.test(u.host);
+ if(q.method!=='GET'||q.headers.has('range')||!(font||u.origin===location.origin)||u.pathname.endsWith('.mp3'))return;
+ e.respondWith(caches.open(C).then(async c=>{if(font){const h=await c.match(q);if(h)return h}
+  try{const r=await fetch(q);if(r.ok||r.type==='opaque')c.put(q,r.clone()).catch(()=>{});return r}catch(x){const h=await c.match(q,{ignoreSearch:true});if(h)return h;throw x}}))});
