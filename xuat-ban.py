@@ -6,6 +6,8 @@ import hashlib, io, json, pathlib, re, shutil, subprocess, tarfile
 W = pathlib.Path(__file__).resolve().parent
 SRC = W.parent / 'hoc-ngoai-ngu'
 BO = {'tien-do.json'}
+# App sửa thẳng trong kho này, không lấy từ kho nguồn nữa (bố cục mới: docs/bo-cuc-tieng-anh.md). Xuất lại là mất bố cục mới.
+GIU = {'tieng-anh'}
 APPS = {'tieng-anh': dict(name='Speak English B2–C2', short='Tiếng Anh', mota='Tiếng Anh từ B2 lên C2', mau='#ffe68c', khoa=['noi-tieng-anh', 'noi-tieng-anh-fav', 'noi-tieng-anh-own']),
         'tieng-trung': dict(name='Nói tiếng Trung HSK 1-4', short='Tiếng Trung', mota='Mỗi ngày một bài, HSK 1 đến 4', mau='#ffc0cd', khoa=['hsk-noi-v1'])}
 
@@ -19,6 +21,9 @@ def fnv(s):   # giống hàm hash trong tieng-anh/index.html, tính theo đơn v
     return n
 
 for d, a in APPS.items():
+    if d in GIU:
+        print(f'Bỏ qua {d}: app này sửa thẳng trong kho web.')
+        continue
     P = W / d
     if P.exists(): shutil.rmtree(P)
     tar = subprocess.run(['git', '-C', str(SRC), 'archive', 'HEAD', d], check=True, capture_output=True).stdout

@@ -62,25 +62,29 @@ const sentQ=(id,pool,i)=>{const c=CARD[id],n=i%4;return n===0?Q.hear(id,pool):n=
 const learnt=(f=()=>1)=>shuf(Object.keys(S.srs).filter(k=>CARD[k]&&f(k))).sort((a,b)=>S.srs[a][0]-S.srs[b][0]);
 
 /* ---------- Các loại bài ---------- */
+/* Phần của bài: mỗi bước mang tên phần (sec). part(st, tên) gắn tên cho những bước chưa có */
+const part_=(st,t)=>{st.forEach(s=>s.sec??=t);return st};
+/* [tên, bước đầu tiên, số bước] của từng phần. Bài làm lại câu sai và bài tập lẻ thì không chia phần */
+const partsOf=v=>{if(/^[qx]/.test(v.id))return[];const m=new Map;v.st.forEach((s,i)=>{if(s.sec){const x=m.get(s.sec);x?x[2]++:m.set(s.sec,[s.sec,i,1])}});return m.size>1?[...m.values()]:[]};
 /* Bài theo ngày: học từ rồi nói ngay một câu với từ đó, sau đó cả hội thoại, ngữ pháp, nghe chép và phần nói */
-function dayLesson(d){const L=DAYBY[d],w=words(d),im=idioms(d),pool=[...w,...(d>1?DAYS.filter(x=>x.d<d&&x.d>=d-7).flatMap(x=>words(x.d)):[])],ip=DAYS.flatMap(x=>idioms(x.d)),old=learnt(k=>!w.includes(k)&&!im.includes(k)).slice(0,12),st=[{k:'intro',d}],G='d'+d;
+function dayLesson(d){const L=DAYBY[d],w=words(d),im=idioms(d),pool=[...w,...(d>1?DAYS.filter(x=>x.d<d&&x.d>=d-7).flatMap(x=>words(x.d)):[])],ip=DAYS.flatMap(x=>idioms(x.d)),old=learnt(k=>!w.includes(k)&&!im.includes(k)).slice(0,12),st=[{k:'intro',d,sec:''}],G='d'+d;
  for(const g of[w.slice(0,4),w.slice(4)]){g.forEach(id=>st.push({k:'word',id}));const[a,b]=shuf(g);st.push(Q.hear(a,pool),Q.def(b,pool),...useSteps(g.map(id=>BYID[id]),2))}
  shuf(w).slice(0,3).forEach(id=>st.push(Q.cz(id,w)));cut(w,3).map(Q.fam).filter(Boolean).slice(0,2).forEach(x=>st.push(x));w.map(Q.pv).filter(Boolean).forEach(x=>st.push(x));
  im.forEach(id=>st.push({k:'word',id}));st.push(Q.cz(im[0],ip),Q.def(im[1],ip),...useSteps(im.map(id=>BYID[id]),1));
  /* Hội thoại hoàn chỉnh dùng từ hôm nay: nghe, đọc, rồi nói phần của mình */
- st.push(...cvSteps('d'+d));
- st.push({k:'gt',g:G},...L.g.q.map(q=>Q.gq(G,q)),Q.err(G),...hardFrom(d).slice(0,1).map(x=>Q.hard(x[0],x[1])));
+ part_(st,'Words');st.push(...cvSteps('d'+d));part_(st,'Conversation');
+ st.push({k:'gt',g:G},...L.g.q.map(q=>Q.gq(G,q)),Q.err(G),...hardFrom(d).slice(0,1).map(x=>Q.hard(x[0],x[1])));part_(st,'Grammar');
  /* Listen and write: câu mới có từ hôm nay, thêm một câu có từ đã học trước đó */
  const fr=fresh_(['d'+d],4),of=old.map(k=>BYID[k]).filter(Boolean);
- st.push(...[Q.dw(cut(w,1)[0]),Q.fg(fr[0]),...fr.slice(1).map(Q.fd),of.length&&Q.fd(of[0])].filter(Boolean));
- st.push({k:'dia',d,on:-1,vi:0},{k:'role',d,i:0,r:null,log:[]},{k:'lis',d,sp:1,q:L.lis.q.map(q=>({o:shuf([0,1,2]),p:null}))},{k:'mis',m:L.m,v:'',r:null},{k:'sum',d},{k:'end',d});return st}
-function reviewLesson(d){const ds=DAYS.filter(x=>weekOf(x.d)===weekOf(d)),w=ds.flatMap(x=>words(x.d)),im=ds.flatMap(x=>idioms(x.d)),st=[{k:'intro',d}];
- const g=cut(ds,6);g.slice(0,4).forEach(x=>st.push(Q.gq('d'+x.d,cut(x.g.q,1)[0])));g.slice(2).forEach(x=>st.push(Q.err('d'+x.d)));
+ st.push(...[Q.dw(cut(w,1)[0]),Q.fg(fr[0]),...fr.slice(1).map(Q.fd),of.length&&Q.fd(of[0])].filter(Boolean));part_(st,'Listen and write');
+ st.push({k:'dia',d,on:-1,vi:0},{k:'role',d,i:0,r:null,log:[]},{k:'lis',d,sp:1,q:L.lis.q.map(q=>({o:shuf([0,1,2]),p:null}))},{k:'mis',m:L.m,v:'',r:null},{k:'sum',d});part_(st,'Speak');st.push({k:'end',d});return st}
+function reviewLesson(d){const ds=DAYS.filter(x=>weekOf(x.d)===weekOf(d)),w=ds.flatMap(x=>words(x.d)),im=ds.flatMap(x=>idioms(x.d)),st=[{k:'intro',d,sec:''}];
+ const g=cut(ds,6);g.slice(0,4).forEach(x=>st.push(Q.gq('d'+x.d,cut(x.g.q,1)[0])));g.slice(2).forEach(x=>st.push(Q.err('d'+x.d)));part_(st,'Grammar');
  shuf(w).slice(0,12).forEach((id,i)=>st.push([Q.cz,Q.hear,Q.def][i%3](id,w)));st.push(...useSteps([...w,...im].map(id=>BYID[id]),5,1));
- cut(im,4).forEach((id,i)=>st.push([Q.cz,Q.def][i%2](id,im)));cut(w,6).map(Q.fam).filter(Boolean).slice(0,3).forEach(x=>st.push(x));shuf(w).map(Q.pv).filter(Boolean).slice(0,4).forEach(x=>st.push(x));
+ cut(im,4).forEach((id,i)=>st.push([Q.cz,Q.def][i%2](id,im)));cut(w,6).map(Q.fam).filter(Boolean).slice(0,3).forEach(x=>st.push(x));shuf(w).map(Q.pv).filter(Boolean).slice(0,4).forEach(x=>st.push(x));part_(st,'Words');
  cut(ds,3).forEach(x=>{const j=hardFrom(x.d)[0];if(j)st.push(Q.hard(j[0],j[1]))});
- const fr=fresh_(ds.map(x=>'d'+x.d),8);st.push(...[...cut(w,3).map(Q.dw),...fr.slice(0,2).map(Q.fg),...fr.slice(2).map(Q.fd)].filter(Boolean));
- const r=cut(ds,1)[0],sc=(weekOf(d)*2-2)%FSC.length;st.push(...cvSteps('d'+r.d),fsQ(sc),{k:'ft',n:sc,on:-1,vi:1},{k:'mis',m:'Weekly review: talk for 1 to 2 minutes about something that really happened to you. Use at least 4 new words from this week. Some ideas: '+cut(w,8).map(x=>gen(x.slice(2))).join(', ')+'.',v:'',r:null},{k:'end',d});return st}
+ const fr=fresh_(ds.map(x=>'d'+x.d),8);st.push(...[...cut(w,3).map(Q.dw),...fr.slice(0,2).map(Q.fg),...fr.slice(2).map(Q.fd)].filter(Boolean));part_(st,'Listen and write');
+ const r=cut(ds,1)[0],sc=(weekOf(d)*2-2)%FSC.length;st.push(...cvSteps('d'+r.d),fsQ(sc),{k:'ft',n:sc,on:-1,vi:1});part_(st,'Conversation');st.push({k:'mis',m:'Weekly review: talk for 1 to 2 minutes about something that really happened to you. Use at least 4 new words from this week. Some ideas: '+cut(w,8).map(x=>gen(x.slice(2))).join(', ')+'.',v:'',r:null});part_(st,'Speak');st.push({k:'end',d});return st}
 function gramLesson(n){const k='g'+n,g=GRX[n-1],e=g.e.filter(hardOK);return[{k:'gt',g:k},...g.q.map(q=>Q.gq(k,q)),Q.err(k),...e.slice(0,2).map(x=>Q.hard(x[0],x[1])),...fresh_(['g'+n],2).map(Q.fd),Q.say(...g.e[0]),{k:'end',d:0}]}
 function patLesson(n){const t=PAT[n-1],ids=t.i.map(x=>'p:'+x[2]),pool=PAT.flatMap(g=>g.i.map(x=>'p:'+x[2])),st=[{k:'pi',n}];for(let i=0;i<ids.length;i+=3){const g=ids.slice(i,i+3);g.forEach(id=>st.push({k:'word',id}));shuf(g).forEach((id,j)=>st.push(sentQ(id,pool,j)))}
  fresh_(['p'+n],3).forEach(x=>st.push(Q.fd(x)));cut(ids,2).forEach(id=>st.push(Q.say(CARD[id].en,CARD[id].vi)));st.push(...cvSteps('p'+n),{k:'end',d:0});return[st,ids]}
@@ -91,9 +95,9 @@ function les(fresh){const v=view.les,o=$('#over');if(!v){shut();return}
  const s=v.st[v.i];let r;
  /* Một bước hỏng thì bỏ qua bước đó, không để kẹt cả bài */
  try{r=STEP[s.k](s,v)}catch(e){console.error(e);if(s.k==='end'||v.st.length<3){view.les=null;toast('This lesson couldn’t be opened. Please try another one.');shut();return}v.st.splice(v.i,1);if(v.st[v.i].k==='end')finish();return les(true)}
- const n=v.st.length,top=$('.scr',o)?.scrollTop||0,star=v.st.filter(x=>x.k==='mc'?x.p===0&&!x.re:x.ok===true).length;
+ const n=v.st.length,P=s.sec?partsOf(v):[],top=$('.scr',o)?.scrollTop||0,star=v.st.filter(x=>x.k==='mc'?x.p===0&&!x.re:x.ok===true).length;
  const f=r.f,cl=(v.i?'':'nb ')+(f?.skip?'':'ns'),W=Math.max(6,v.i/(n-1||1)*100);
- o.innerHTML=`<div class="top"><button class="xb" data-a="lx" aria-label="Exit lesson">${ic('x')}</button><div class="bar go" role="progressbar" aria-label="Lesson progress" aria-valuenow="${Math.round(v.i/n*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${v.w||W}%"></i><span class="wk" style="left:${v.w||W}%">${duckling}</span></div><span class="stc" aria-label="${star} stars">${ic('star')}${star}</span>${!v.i||s.k==='end'?ht(lesK(v.id)):''}</div><div class="scr"><div class="in s-${s.k}">${r.b}</div></div>${f?.raw?`<div class="foot"><div class="one">${f.raw}</div></div>`:f?`<div class="foot"><div class="${cl}">${v.i?`<button class="btn g q" data-a="lb" aria-label="Back">${ic('back')}</button>`:''}${btn(f.t||'Continue',f.a||'ln',{i:f.i??'next',dis:f.dis})}${f.skip?`<button class="btn g q" data-a="skip" aria-label="Skip this exercise" title="Skip this exercise">${ic('next')}</button>`:''}</div></div>`:''}`;
+ o.innerHTML=`<div class="top"><button class="xb" data-a="lx" aria-label="Exit lesson">${ic('x')}</button><div class="bar go" role="progressbar" aria-label="Lesson progress" aria-valuenow="${Math.round(v.i/n*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${v.w||W}%"></i><span class="wk" style="left:${v.w||W}%">${duckling}</span></div><span class="stc" aria-label="${star} stars">${ic('star')}${star}</span>${!v.i||s.k==='end'?ht(lesK(v.id)):''}</div>${P.length?partBar(P,s.sec):''}<div class="scr"><div class="in s-${s.k}">${r.b}</div></div>${f?.raw?`<div class="foot"><div class="one">${f.raw}</div></div>`:f?`<div class="foot"><div class="${cl}">${v.i?`<button class="btn g q" data-a="lb" aria-label="Back">${ic('back')}</button>`:''}${btn(f.t||'Continue',f.a||'ln',{i:f.i??'next',dis:f.dis})}${f.skip?`<button class="btn g q" data-a="skip" aria-label="Skip this exercise" title="Skip this exercise">${ic('next')}</button>`:''}</div></div>`:''}`;
  if(v.w&&v.w!==W)requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('.bar.go i',o),k=$('.bar.go .wk',o);if(b){b.style.width=W+'%';k.style.left=W+'%';k.classList.add('mv')}}));v.w=W;
  show();const q=$('.scr',o),qi=q.firstElementChild;
  /* Màn ít chữ: vịt, nút và ô gõ to hơn một chút để lấp chỗ trống, phần dư còn lại mới chia lên trên. Tính một lần khi mở bước để nút không nhảy chỗ */
@@ -101,6 +105,10 @@ function les(fresh){const v=view.les,o=$('#over');if(!v){shut();return}
  if(fresh){const z=room();v.rm=0;if(z>70&&s.k!=='intro'){v.rm=[Math.min(innerWidth<700?30:50,z*.15)|0,Math.min(18,z*.07)|0,0];put(v.rm);v.rm[2]=Math.max(0,Math.min(['ti','dict','wr','sit','mis'].includes(s.k)?40:110,room()*.36))|0}}
  if(v.rm)put(v.rm);
  if(fresh){$$('.scr>.in>*',o).slice(0,8).forEach((e,i)=>{e.style.setProperty('--i',i);e.classList.add('ent')});r.go?.()}else{$('.scr',o).scrollTop=top;const fb=$('.fb',o);if(fb&&r.see)fb.scrollIntoView({block:'end',behavior:calm()?'auto':'smooth'});resnd()}const fk=f?.raw?'raw':(f?.a||'ln')+!!f?.dis;if(fresh||fk!==footK){stepAt=Date.now();footK=fk}if(fresh){ahead(v.st.slice(v.i+1,v.i+4).map(aud).filter(Boolean))}keep()}
+/* Thanh các phần: phần đang học hiện tên, các phần khác hiện số, phần đã qua có dấu xong */
+const partBar=(P,now)=>{const c=P.findIndex(p=>p[0]===now);return`<div class="pts" role="group" aria-label="Parts of this lesson">${P.map((p,i)=>`<button data-a="part" data-n="${i}" class="${i===c?'on':i<c?'d':''}" ${i===c?'aria-current="step"':''} aria-label="Part ${i+1} of ${P.length}: ${p[0]}" title="${p[0]}">${i<c?ic('check'):i===c?`${i+1}. ${p[0]}`:i+1}</button>`).join('')}</div>`};
+/* Mục lục đầu bài: tên phần, nội dung, số bước. Bấm để vào thẳng phần đó */
+const partList=(v,w)=>{const P=partsOf(v);return P.length?`<div class="tip ptl"><h3>${P.length} parts. Tap one to jump in</h3>${P.map((p,i)=>`<button data-a="part" data-n="${i}"><i>${i+1}</i><span><b>${p[0]}</b><small>${w[p[0]]||''}</small></span><em>${p[2]} step${p[2]===1?'':'s'}</em></button>`).join('')}</div>`:''};
 let stepAt=0,footK='';
 /* Tiếng sẽ phát đầu tiên ở một bước */
 const aud=s=>s.ak||s.say||s.aud||s.lk||s.ln||(s.c?ckey(CONV[s.c],CONV[s.c].l[0]):s.k==='way'?(w=>w.b||w.w[0])(wys(s.x))[0]:['dict','sp','wr'].includes(s.k)?s.en:s.k==='word'||s.k==='card'?(c=>c.pt?c.en:wkey(sayOf(c)))(CARD[s.id]):s.k==='sit'?s.b.q:s.k==='use'?bare(sitOf(s.x)[1]):'');
@@ -120,6 +128,8 @@ function reading(f){if(f?.seq)(async()=>{if(await say(f.seq[0])){const n=sayN;aw
 Object.assign(A,{
  ln(){hush();noMic();const v=view.les;if(v.i<v.st.length-1){v.i++;if(v.st[v.i].k==='end'){finish();party()}les(true)}else A.lx()},
  skip(){cur().sk=1;A.ln()},
+ /* Nhảy tới một phần. Câu bị nhảy qua mà chưa làm thì tính là bỏ qua, để cuối bài còn làm lại được */
+ part({n}){const v=view.les,to=partsOf(v)[n]?.[1];if(to===undefined||to===v.i)return;hush();noMic();v.st.slice(v.i,to).forEach(s=>{if([...QUIZ,'sp'].includes(s.k)&&(s.k==='mc'?s.p==null:s.ok==null&&!s.r))s.sk=1});v.i=to;les(true)},
  lb(){hush();noMic();if(view.les.i){view.les.i--;les(true)}},
  lx(){noMic();const v=view.les;if(v&&!v.fin&&v.i>1&&!v.ex)S.log['half']={t:Date.now(),id:v.id,title:v.title,i:v.i,n:v.st.length};else if(v?.fin&&S.log.half?.id===v.id)S.log.half={t:Date.now(),id:''};if(v&&!v.fin&&!v.ex)try{localStorage.setItem(KEY+'-half',JSON.stringify(v))}catch{}view.les=null;save();les();draw()},
  half(){try{const v=JSON.parse(localStorage.getItem(KEY+'-half'));if(v?.st)v.st=v.st.map(oldStep);if(v?.v===LV&&v.id===S.log.half?.id&&v.st.every(s=>STEP[s.k])){view.les=v;les(true);return}}catch{}const h=S.log.half;startId(h.id.replace(/^q/,''))},
@@ -127,7 +137,7 @@ Object.assign(A,{
  again({id}){const i=id||view.les?.id;if(!i)return;view.les=null;/^x/.test(i)?i==='xrv'?startReview():runDrill(i.slice(1)):startId(i.replace(/^q/,''))},
  quick({id}){startId(id);const v=view.les,st=v.st.filter(x=>QUIZ.includes(x.k));open('q'+id,v.title,[...st,{k:'end',d:0}]);view.les.ex=1;keep()},
  wrong(){const v=view.les,w=wrongs(v).map(anew);if(!w.length)return;open('xmis','My mistakes',[...w,{k:'end',d:0}]);view.les.ex=1;keep()},
- opt({n},el){const v=view.les,s=cur();if(s.p!=null)return;s.p=+n;const ok=s.p===0,at=el?.getBoundingClientRect();save(1);if(!ok){if(s.id)lapse(s.id);if((s.re||0)<2){const c={...s,p:null,re:(s.re||0)+1,o:shuf(s.o)};const end=v.st.findIndex((x,i)=>i>v.i&&!['mc','word','wr','dict','ti','use'].includes(x.k));v.st.splice(Math.min(v.i+4,end<0?v.st.length:Math.max(end,v.i+1)),0,c)}}les();if(ok)burst(at);reading(s.fb)},
+ opt({n},el){const v=view.les,s=cur();if(s.p!=null)return;s.p=+n;const ok=s.p===0,at=el?.getBoundingClientRect();save(1);if(!ok){if(s.id)lapse(s.id);if((s.re||0)<2){const c={...s,p:null,re:(s.re||0)+1,o:shuf(s.o)};const end=v.st.findIndex((x,i)=>i>v.i&&(x.sec!==s.sec||!['mc','word','wr','dict','ti','use'].includes(x.k)));v.st.splice(Math.min(v.i+4,end<0?v.st.length:Math.max(end,v.i+1)),0,c)}}les();if(ok)burst(at);reading(s.fb)},
  dchk(_,el){const s=cur();s.v=$('#dv')?.value||s.v;if(!s.v.trim())return;const at=el?.getBoundingClientRect();s.r=score2(s,s.v);s.ok=s.r.pct>=90;if(!s.ok&&s.id&&s.r.pct<60)lapse(s.id);save(1);les();if(s.ok)burst(at);say(s.en)},
  dre(){const s=cur();s.ok=null;s.r=null;les();$('#dv')?.focus()},
  dvi(){const s=cur();s.vi^=1;les()},
@@ -186,8 +196,8 @@ const redo=id=>S.done[id]?`<div class="note row"><span class="grow">You finished
 
 /* ---------- Vẽ từng loại bước ---------- */
 const STEP={
- intro(s,v){const d=s.d,L=DAYBY[d];if(!L)return{b:`${say2('wave',`Day ${d}: review of week ${weekOf(d)}`,'No new words today. Let’s bring the week together.')}${redo('d'+d)}<div class="tip"><h3>Today</h3><ul><li>Grammar and common mistakes</li><li>Mixed words, idioms, synonyms and opposites</li><li>Sentence building and dictation</li><li>Real situations: say one sentence with a word you know</li><li>A full conversation, a scene at real American speed, and one free talk</li></ul></div>`,f:{t:'Start review'}};
-  return{b:`${say2(d%7===1?'hatch':'wave',esc(L.t),esc(L.vi))}${redo('d'+d)}<div class="tip"><h3>After this lesson you can</h3><p>${esc(L.m)}</p></div><div class="tip"><h3>Today</h3><ul><li>8 words with synonyms, opposites and word forms: ${L.w.map(w=>`<b>${ttl(w[0])}</b>`).join(', ')}</li><li>2 idioms: ${L.id.map(w=>`<b>${ttl(w[0])}</b>`).join(', ')}</li><li>Grammar: ${esc(L.g.t)}</li><li>Say it yourself: 5 real situations with these words</li><li>A full conversation, then your part in it</li><li>Dictation with new sentences, a dialogue and a listening</li><li>One speaking or writing task with Claude</li></ul></div>`,f:{t:S.done['d'+d]?'Learn again':'Start'}}},
+ intro(s,v){const d=s.d,L=DAYBY[d];if(!L)return{b:`${say2('wave',`Day ${d}: review of week ${weekOf(d)}`,'No new words today. Let’s bring the week together.')}${redo('d'+d)}${partList(v,{Grammar:'Formulas and common mistakes',Words:'Mixed words, idioms, synonyms, and real situations','Listen and write':'Sentence building and dictation',Conversation:'A full conversation, then a scene at real American speed',Speak:'One free talk about your week'})}`,f:{t:'Start review'}};
+  return{b:`${say2(d%7===1?'hatch':'wave',esc(L.t),esc(L.vi))}${redo('d'+d)}<div class="tip"><h3>After this lesson you can</h3><p>${esc(L.m)}</p></div>${partList(v,{Words:`8 words: ${L.w.map(w=>esc(w[0])).join(', ')}. 2 idioms: ${L.id.map(w=>esc(w[0])).join(', ')}`,Conversation:'Listen, read, then say your part',Grammar:esc(L.g.t),'Listen and write':'Dictation with new sentences','Speak':'A dialogue, a listening, and one task with Claude'})}`,f:{t:S.done['d'+d]?'Learn again':'Start'}}},
  pi(s){const g=PAT[s.n-1];return{b:`${say2('wave',esc(g.t),esc(g.s))}${redo('p'+s.n)}<div class="tip"><h3>${g.i.length} patterns</h3>${g.i.map(x=>`<div class="li"><b>${esc(x[0])}</b><p class="dim sm">${esc(x[1])}</p></div>`).join('')}</div>`,f:{t:S.done['p'+s.n]?'Learn again':'Start'}}},
  word(s,v){const c=CARD[s.id],k=wkey(sayOf(c));if(c.pt)return{b:vcard({pos:'pattern',en:c.pt,k:c.en,r:'.75',vi:c.pv,n:v.i,h:ht(sentK(c.en),{v:c.vi}),more:`<div class="vcx"><p>${esc(c.en)}</p><p class="dim">${esc(c.vi)}</p></div>`}),go:()=>auto(c.en),f:{t:'Got it'}};
   return{b:`${vcard({pos:posOf(c.pos),en:c.en,ipa:c.ipa,k,df:c.df,vi:c.vi,c:c.pos==='idiom'?'idm':'',n:v.i,more:pvc(c)})}${(l=>l.length?`<div class="lst"><div class="tip exs"><h3>${l.length>1?'Examples':PV[c.en]?'One more example':'Example'}</h3>${l.map(e=>eg(e[0],e[1])).join('')}</div></div>`:'')(ex2(c))}${c.fam?.length?famSets(c,'tip'):''}`,go:()=>auto(k),f:{t:'Got it'}}},

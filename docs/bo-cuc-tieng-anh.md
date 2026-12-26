@@ -1,0 +1,40 @@
+# Bố cục mới của app tiếng Anh (12/2026)
+
+**Vì sao:** mở app ra phải biết ngay hôm nay học gì và bài nằm ở đâu. Trước đây trang Today có 9 việc ngang nhau, chủ đề hằng ngày nằm ở 4 nơi, bài thêm không gắn với tuần nào, một bài gần 50 bước không chia phần.
+
+**Đã chốt:** sửa ngay trên bản web. `xuat-ban.py` không ghi đè `tieng-anh/` nữa. Bản trên Claude giữ bố cục cũ.
+
+**Không đổi:** nội dung, mã bài, tiến độ, mục yêu thích, màu sắc, file tiếng (`a2/`, `a3/`).
+
+## Trên màn hình
+
+| Trang | Có gì |
+|---|---|
+| Today | 3 bước theo thứ tự: ôn thẻ, bài hôm nay, một bài thêm ngắn. Nút lớn luôn là bước kế tiếp |
+| Course | Weeks (giai đoạn → tuần → bài chính + bài thêm cùng chủ đề), Everyday, Work, Grammar, IELTS |
+| Practice | Listen, Speak (gồm trò chuyện với Claude), Words, Grammar, Write |
+| Review | Cards, Mistakes, Favorites |
+| Look up | Như cũ |
+
+- Hội thoại mở từ nút Conversation dưới bài của nó. 18 hội thoại không thuộc bài nào nằm ở Practice → Speak.
+- Bài ngày, bài ôn tuần và chủ đề hằng ngày chia thành phần có tên, bấm để nhảy phần. Câu bị nhảy qua tính là "skipped".
+- 282 bài thêm, mỗi bài thuộc đúng một tuần: `data/course/plan.js`.
+
+## Folder
+
+```
+tieng-anh/
+  js/core/      lõi, vịt, mảnh giao diện, học không mạng
+  js/lessons/   từng loại bài học và bài tập
+  js/pages/     mỗi trang một tệp; app.js nối tất cả
+  data/course/  w01..w12 và plan.js (bài thêm của từng tuần)
+  data/everyday/ work/ grammar/ listening/ speaking/ ielts/
+  tools/        goi.js (cập nhật mã tệp), kiem-tra.js (kiểm tra)
+```
+
+Sửa tệp nào trong `js/` hay `data/` thì chạy `node tieng-anh/tools/goi.js`, rồi `node tieng-anh/tools/kiem-tra.js`.
+
+## Hai cách đã cân nhắc
+
+1. Sửa ở kho riêng rồi xuất ra: hai bản luôn giống nhau, nhưng phải cấp quyền kho.
+2. Sửa trên bản web (đã chọn): làm được ngay, đổi lại hai bản tách nhau.
