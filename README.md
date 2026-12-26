@@ -15,6 +15,6 @@ Hai thư mục app do `xuat-ban.py` tạo ra từ kho nguồn. Đừng sửa tay
 
 Không dùng cho mục đích thương mại.
 
-- Tiếng Anh: Pocket TTS của Kyutai (CC BY 4.0), từ bản thu của bộ dữ liệu EARS (CC BY-NC 4.0); từ đơn dùng Kokoro.
+- Tiếng Anh: Pocket TTS của Kyutai (CC BY 4.0), từ bản thu của bộ dữ liệu EARS (CC BY-NC 4.0); từ đơn dùng Kokoro; một giọng nữ trong hội thoại dùng Kokoro v1.1, giọng Maple (Apache 2.0).
 - Tiếng Trung: từ đơn của Yue Tan và Chen Wang, dự án audio-cmn (CC BY-SA); câu và bài nghe dùng Kokoro v1.1 (Apache 2.0).
 - Nét chữ: Hanzi Writer, Make Me a Hanzi, phông Arphic; giấy phép ở `tieng-trung/strokes-license.txt`.
