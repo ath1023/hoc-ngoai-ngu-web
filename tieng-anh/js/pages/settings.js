@@ -1,0 +1,10 @@
+/* Nền trang và màn Cài đặt */
+/* Nền trắng là mặc định; người dùng có thể chọn theo máy hoặc tối */
+function skin(){const b=S.set.bg||'l',c=document.documentElement.classList;c.toggle('lt',b==='l');c.toggle('dk',b==='d')}
+function settings(){const o=$('#over'),s=S.set,row=(t,h)=>`<div class="srw"><h3>${t}</h3><div>${h}</div></div>`;show();view.set=1;
+ o.innerHTML=`<div class="top"><button class="xb" data-a="setx" aria-label="Close settings">${ic('x')}</button><h1>Settings</h1><claude-share style="min-width:46px"></claude-share></div><div class="scr"><div class="in"><section class="grp">
+ ${row('Background',segm('sbg',s.bg||'l',[['l','White'],['a','Auto'],['d','Dark']]))}${row('Voice speed',segm('srate',s.rate,[[.8,'Slow'],[1,'Normal'],[1.15,'Fast']]))}${row('Voice for new sentences',segm('snv',s.nv||'ai',[['ai','Claude'],['sys','Phone']]))}${row('IPA',segm('sipa',s.ipa,[[1,'Show'],[0,'Hide']]))}${row('Cards per day',segm('cap',s.cap,[[20,'20'],[40,'40'],[60,'60'],[100,'100'],[0,'All']]))}
+ ${row('Sound',`<p class="dim">If you can’t hear anything, check your phone’s silent switch and volume.</p>${sv('Test the voice','say',{i:'spk',at:'data-t="Right, let\'s get started."'.replace("'",'&#39;')})}`)}
+ ${row('Offline',`<p class="dim">Save the sound, or take MP3s and texts with you.</p>${sv('Learn offline','off',{i:'dn'})}`)}
+ ${row('Your progress',`<p class="dim">${store?'Saved to your Claude account, so you’ll see it on any device.':'Saved on this device only. <span id="sl-moc"></span> <a href="tien-do.html" style="color:inherit;font-weight:700">Move it to another device</a><button class="sv" style="margin-top:8px;min-height:44px" onclick="SL.nut()">Save a backup file</button>'}</p>${sv('Erase progress and start over','wipe',{i:'retry'})}`)}</section><p class="dim" style="font-size:13px;margin:14px 4px 0">Sentence voices are made with Pocket TTS by Kyutai (CC BY 4.0) from the acted recordings in the EARS dataset (CC BY-NC 4.0). Single words use Kokoro.</p></div></div>`}
+let wipeT=0;

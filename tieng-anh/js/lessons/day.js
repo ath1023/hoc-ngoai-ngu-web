@@ -16,11 +16,11 @@ Object.assign(Q,{
  rep:([n,j])=>{const t=EVD[n-1],a=t.d[j],b=t.d[j+1],o=cut(EVD.filter(x=>x.g!==t.g).flatMap(x=>x.d.slice(1).map(l=>l[1])).filter(x=>nw(x)>=5&&!GENR.test(x)),3);return mc({t:'rep',h:'What would you say?',sub:'Choose the reply that fits',ln:a[1],lv:a[2],op:[b[1],...o],fb:{s:[b[1],b[2]],say:b[1]}})}});
 const replies=n=>[0,1,2,3,4].map(j=>[n,j]);
 const evQ=(id,pool,i)=>{const c=CARD[id],n=i%5;return n===0?Q.hear(id,pool):n===1?Q.gap(id):n===2?Q.pick(id,pool):n===3?(hardOK([c.en])?Q.hard(c.en,c.vi,id):Q.prod(id)):Q.ck(id)};
-function topicLesson(n){const t=EVD[n-1],ids=t.s.map(sid),pool=EVD.filter(x=>x.g===t.g).flatMap(x=>x.s.map(sid)),st=[{k:'hi',n,vi:1,on:-1},{k:'dia',h:n,on:-1,vi:0}];
- [[0,5],[5,10],[10,14]].forEach(([a,z],g)=>{st.push({k:'hs',n,a,z});shuf(ids.slice(a,z)).forEach((id,i)=>st.push(evQ(id,pool,i+g*2)))});
+function topicLesson(n){const t=EVD[n-1],ids=t.s.map(sid),pool=EVD.filter(x=>x.g===t.g).flatMap(x=>x.s.map(sid)),st=[{k:'hi',n,vi:1,on:-1},{k:'dia',h:n,on:-1,vi:0}];part_(st,'Listen');
+ [[0,5],[5,10],[10,14]].forEach(([a,z],g)=>{st.push({k:'hs',n,a,z});shuf(ids.slice(a,z)).forEach((id,i)=>st.push(evQ(id,pool,i+g*2)))});part_(st,'Practice');
  cut(replies(n),3).forEach(x=>st.push(Q.rep(x)));cut(ids,3).forEach(id=>st.push(Q.prod(id)));
  /* Ghép các câu vừa học thành một hội thoại hoàn chỉnh: nghe, đọc, rồi nói phần của mình */
- st.push(...fresh_(['h'+n],3).map(Q.fd),...cvSteps('h'+n),{k:'end',d:0});return[st,ids]}
+ st.push(...fresh_(['h'+n],3).map(Q.fd));part_(st,'Use it');st.push(...cvSteps('h'+n));part_(st,'Conversation');st.push({k:'end',d:0});return[st,ids]}
 /* Câu để luyện thêm: đã học đứng trước, thiếu thì lấy từ chủ đề chưa học */
 const evMine=n=>{const a=learnt(k=>CARD[k].ck).slice(0,n*2),l=cut(a,Math.min(n,a.length));if(l.length<n){const t=EVD[(nextH()||1)-1].s.map(sid).filter(k=>!l.includes(k));l.push(...cut(t,n-l.length))}return l};
 const nextH=()=>EVD.findIndex((_,i)=>!S.done['h'+(i+1)])+1;
@@ -36,9 +36,8 @@ Object.assign(STEP,{
 Object.assign(A,{
  async hplay(){const s=cur(),L=EVD[s.n-1].s;if(s.on>=0){hush();s.on=-1;les();return}await saySeq(L.map(x=>bare(x[0])),i=>{if(view.les&&cur()!==s)return;s.on=i;les();if(i>=0)$$('.evl .eg')[i]?.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})});if(view.les&&cur()===s&&s.on!==-1){s.on=-1;les()}},
  hrp({n}){const t=EVD[n-1],tab=exTab();if(view.les)A.lx();startChat(t.t,t.r,t.o||t.d[0][1],{cv:'h'+n,tab,use:t.s.map(x=>chunk({ck:x[0]}))})}});
-/* Trang Daily trong Path, và phần Everyday trong Look up, AI talk */
+/* Mục Everyday trong Course, và phần Everyday trong Look up */
 const evOf=g=>EVD.map((t,i)=>[t,i+1]).filter(x=>x[0].g===g);
-function dayPath(){const nx=nextH(),l=EVG.map(g=>{const T_=evOf(g),d=T_.filter(x=>S.done['h'+x[1]]).length;return lz(esc(g),`${d}/${T_.length} done. ${esc(T_.map(x=>x[0].t).slice(0,3).join(', '))}…`,()=>T_.map(([t,n])=>stop('h'+n,n,t.t,t.vi,n===nx)).join(''),T_.some(x=>x[1]===nx))}),h=4;
- return`<div class="cols two2c"><div>${grp('cup','Topics',`${doneH().length}/${EVD.length} done`,l.slice(0,h).join(''))}</div><div>${grp('heart','More topics','',l.slice(h).join(''))}${grp('star','Quick practice','',drl(['say','rep','evs']))}</div></div>`}
+function dayPath(){const nx=nextH(),l=EVG.map(g=>{const T_=evOf(g),d=T_.filter(x=>S.done['h'+x[1]]).length;return lz(esc(g),`${d}/${T_.length} done. ${esc(T_.map(x=>x[0].t).slice(0,3).join(', '))}…`,()=>T_.map(([t,n])=>stop('h'+n,n,t.t,t.vi,n===nx,chips('h'+n,1))).join(''),T_.some(x=>x[1]===nx))}),h=4;
+ return`<div class="cols two2c"><div>${grp('cup','Topics',`${doneH().length}/${EVD.length} done`,l.slice(0,h).join(''))}</div><div>${grp('heart','More topics','',l.slice(h).join(''))}</div></div>`}
 const evBody=(t,n,l=t.s)=>`<div class="exs">${evLines(l)}</div><details class="gx"><summary>Dialogue</summary><div class="exs">${t.d.map(x=>`<div class="eg"><p>${x[0]}: ${esc(x[1])}</p><p>${esc(x[2])}</p>${ps(x[1],x[2])}</div>`).join('')}</div>${sv('Full conversation','go',{i:'chat',at:`data-id="vh${n}"`})}</details><div class="x2">${btn('Practice','go',{i:'next',g:1,at:`data-id="h${n}"`})}${btn('Role-play','hrp',{i:'chat',g:1,at:`data-n="${n}"`})}</div>`;
-const dayTalk=()=>grp('cup','Everyday topics',`${EVD.length} role-plays`,EVG.map(g=>lz(esc(g),esc(evOf(g).map(x=>x[0].t).slice(0,3).join(', '))+'…',()=>evOf(g).map(([t,n])=>hrow(scene(ICON[t.i]?t.i:'chat',esc(t.t),esc(t.vi),'hrp',`data-n="${n}"`),'L:vh'+n)).join(''))).join(''));

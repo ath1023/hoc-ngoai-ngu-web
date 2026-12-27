@@ -7,9 +7,10 @@ Hai app web tĩnh cho người Việt, chạy trên GitHub Pages: https://ath102
 
 Tiến độ học nằm trong trình duyệt của người dùng, không gửi lên máy chủ nào. Trò chuyện với AI chỉ có trong bản chạy trên Claude.
 
-Hai thư mục app do `xuat-ban.py` tạo ra từ kho nguồn. Đừng sửa tay trong đó.
+- `tieng-trung/` do `xuat-ban.py` tạo ra từ kho nguồn. Đừng sửa tay trong đó.
+- `tieng-anh/` sửa thẳng ở đây, `xuat-ban.py` không ghi đè. Bố cục và cách sửa: [docs/bo-cuc-tieng-anh.md](docs/bo-cuc-tieng-anh.md).
 
-`mau-sao-luu.js` là phần chỉ có ở bản web: nhắc sao lưu tiến độ, và nút tải hết tiếng của app tiếng Trung. `xuat-ban.py` chép nó vào từng app.
+`mau-sao-luu.js` là phần chỉ có ở bản web: nhắc sao lưu tiến độ, và nút tải hết tiếng của app tiếng Trung. `xuat-ban.py` chép nó vào app tiếng Trung; bản của app tiếng Anh là `tieng-anh/sao-luu.js`.
 
 ## Nguồn tiếng và dữ liệu
 

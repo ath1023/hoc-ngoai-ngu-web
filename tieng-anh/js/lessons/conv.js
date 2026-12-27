@@ -63,9 +63,8 @@ Object.assign(A,{
  cvr({id}){const k=id,n=+k.slice(1);if(k[0]==='t')return A.sc({n:n-1});if(k[0]==='h')return A.hrp({n});if(k[0]==='c'&&wk(k).rp)return A.rp({id:k});const tab=exTab();if(view.les)A.lx();startChat(cvT(k),`the person who opens a conversation like this one: "${CONV[k].l[0][1]}" Stay in that setting`,CONV[k].l[0][1],{cv:k,tab,...(k[0]==='p'?{use:PAT[n-1].i.map(x=>x[0])}:k[0]==='d'?{use:[...words(n),...idioms(n)].map(x=>gen(CARD[x].en))}:{})})}});
 /* Vừa học xong bài thì vào thẳng phần tự nói, còn lại thì mở phần mẫu trước */
 const exTab=()=>view.les?.fin?'me':'ex';
-/* Danh sách hội thoại trong Practice */
+/* Nhóm hội thoại trong Look up */
 const CVG=[['d','Daily lessons','book'],['c','At work','bag'],['h','Everyday topics','cup'],['p','Sentence patterns','heart'],['t','Stories, problems and debates','star']];
-const cvList=()=>CVG.map(([p,t])=>{const l=CKEY.filter(k=>k[0]===p),row=k=>stop('v'+k,k.slice(1),cvT(k),CONV[k].l[0][1]);return lz(t,`${l.filter(k=>S.done['v'+k]).length}/${l.length} done`,()=>p==='h'?EVG.map(g=>`<h3 class="gh">${esc(g)}</h3>${evOf(g).map(x=>row('h'+x[1])).join('')}`).join(''):p==='d'?WEEKS.map((_,w)=>`<h3 class="gh">Week ${w+1}: ${esc(ENW[w])}</h3>${l.filter(k=>weekOf(+k.slice(1))===w+1).map(row).join('')}`).join(''):l.map(row).join(''))}).join('');
 
 /* ---------- Một tình huống, nhiều cách nói ---------- */
 for(const k in WAYS)WAYS[k].forEach(s=>s.w.forEach(([e,v])=>CARD['s:'+e]??={en:e,ipa:'',pos:'sentence',vi:v,ex:[]}));
