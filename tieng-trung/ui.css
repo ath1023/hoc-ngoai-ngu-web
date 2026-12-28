@@ -219,3 +219,17 @@ form .btn{margin:0;min-height:52px;border-radius:18px;box-shadow:0 4px 0 var(--l
 .grc>summary::after{content:"+";font-size:22px}.grc[open]>summary::after{content:"−"}
 .gri{display:grid;gap:8px;padding:12px 0}.gri+.gri{border-top:2px dotted var(--line)}.gri p{margin:0}.gre .a{gap:2px}.tip .gre .zh{font-size:22px}.gre .lnf{display:flex;align-items:center;gap:2px}.gre .slo{margin:-6px 0 -6px -10px}
 .alr{display:grid!important;grid-template-columns:minmax(0,1fr) 56px;gap:10px;width:100%}
+/* Tim và rùa thành một cột cạnh chữ; ẩn nghĩa thì câu nằm giữa cột, không chừa dòng trống */
+.ln:has(>.lnf>.slo){grid-template-columns:36px minmax(0,auto);column-gap:2px;row-gap:0;justify-content:start}
+.ln:has(>.lnf>.slo)>:is(.row,.lnf){display:contents}.ln:has(>.lnf>.slo)>details{grid-column:1/-1}
+.ln .row>.ht:has(~.zh),.ln .lnf>.slo{width:36px;height:34px;min-height:0;margin:0 0 0 -8px;grid-column:1}
+.ln:has(>.lnf>.slo) .row>.ht{grid-row:1;align-self:start;margin-top:18px}.ln .lnf>.slo{grid-row:2;align-self:start}
+.ln:has(>.lnf>.slo) .row>.zh{grid-column:2;grid-row:1}.ln .lnf>.slo~.sm{grid-column:2;grid-row:2;align-self:center}
+.ln:has(>.lnf>.slo:only-child) .row>.zh{grid-row:1/3;align-self:center}.ln:has(>.lnf>.slo:only-child) .row>.ht{align-self:end;margin-top:0}
+.slo,.btn.slt:not([aria-pressed=true]){color:light-dark(#d6457a,#ffb3c2)}.ln.me .slo{color:#c22e62}.slo svg .f,.slt svg .f{fill-opacity:.35}
+/* Câu đang đọc: nền xám bo góc thay cho viền hồng. Bong bóng hội thoại và thẻ từ có khung riêng thì vẫn giữ viền */
+:is(.sc,.crw,.row:not(.note),.tip .w,.tip .ph,.gd .ph).snr{outline:0;border-radius:14px;background:var(--snb);box-shadow:0 0 0 8px var(--snb),0 0 0 9.5px var(--line)}
+:root{--snb:light-dark(#f1eced,#363636)}
+.gre{transition:background .15s,box-shadow .15s}.gre{margin-top:8px}.gre+.gre{margin-top:14px}
+.row.snr:not(.note){box-shadow:0 0 0 4px var(--snb),0 0 0 5.5px var(--line)}.nvl+.row{margin-top:6px}
+.ph.sc.snr{border-top-color:transparent}.ph.sc.snr .b{background:var(--card)}
