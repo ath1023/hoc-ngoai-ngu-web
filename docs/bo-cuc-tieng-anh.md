@@ -2,7 +2,7 @@
 
 **Vì sao:** mở app ra phải biết ngay hôm nay học gì và bài nằm ở đâu. Trước đây trang Today có 9 việc ngang nhau, chủ đề hằng ngày nằm ở 4 nơi, bài thêm không gắn với tuần nào, một bài gần 50 bước không chia phần.
 
-**Đã chốt:** sửa ngay trên bản web. `xuat-ban.py` không ghi đè `tieng-anh/` nữa. Bản trên Claude giữ bố cục cũ.
+**Đã chốt:** sửa ngay trên bản web. `xuat-ban.py` không ghi đè `tieng-anh/` nữa. Bản trên Claude dựng từ đây bằng `tools/ban-claude.js`.
 
 **Không đổi:** nội dung, mã bài, tiến độ, mục yêu thích, màu sắc, file tiếng (`a2/`, `a3/`).
 
@@ -38,3 +38,9 @@ Sửa tệp nào trong `js/` hay `data/` thì chạy `node tieng-anh/tools/goi.j
 
 1. Sửa ở kho riêng rồi xuất ra: hai bản luôn giống nhau, nhưng phải cấp quyền kho.
 2. Sửa trên bản web (đã chọn): làm được ngay, đổi lại hai bản tách nhau.
+
+## Chat với Mia (12/2026)
+
+Người bạn AI để trò chuyện mọi chủ đề: `js/lessons/pal.js`, mở từ Today hoặc Practice → Speak. Mia sửa câu ngay dưới tin nhắn, lưu câu sai vào thẻ ôn, nhớ chuyện cũ (60 tin gần nhất, 40 điều đáng nhớ). Chỉ chạy khi mở app trong Claude; ngoài Claude nút chỉ báo như vậy.
+
+Cập nhật bản trong Claude: `node tieng-anh/tools/ban-claude.js <thư mục trống>`, rồi đưa các tệp trong đó lên artifact. Tệp tiếng `a2/`, `a3/` không đổi thì không cần đưa lại.

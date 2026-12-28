@@ -15,6 +15,6 @@ T.home=()=>{const d=nextD(),n=due().length,w=wotd(),h=new Date().getHours(),tw=w
   ${d||ld?(y=>tstep(2,ld?'Today’s lesson':`Today’s lesson: day ${d}`,ld?ltitle(ld):`${dname(d)}. 35 to 50 minutes`,hd?'half':ld?'again':'go',`data-id="${y}"`,ld?'Again':hd?`${pc}%`:'Learn',!!ld,now===2))(ld||'d'+d):''}
   ${xd||x?(y=>tstep(3,'One short extra',ltitle(y),hx&&!xd?'half':xd?'again':'go',`data-id="${y}"`,xd?'Again':hx?`${pc}%`:'Learn',!!xd,now===3))(xd||x):''}</div>
   <button class="more" data-a="wkgo">${ic('route')}See everything in week ${tw}</button>`)}</div>
-  <div>${grp('star','Progress','',stat3())}</div></div>
+  <div>${grp('star','Progress','',stat3())}${palCard()}</div></div>
   <p class="dim sm c">You can stop a lesson halfway any time and pick it up later. Extras are optional.</p></div>`};
 A.wkgo=()=>{hush();view.tab='path';view.sub_p='w';draw(1)};

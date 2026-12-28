@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Speak English B2–C2</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png"><meta name="robots" content="noindex"><script src="sao-luu.js"></script>
-<meta name="claude:search" content="English app for Vietnamese speakers, from B2 to C2: a 12-week path, 70 everyday topics, 203 full conversations, fast American speech, 2 to 3 minute talks, 30 days of talking to your boss, review cards, chats with Claude and IELTS practice. App học tiếng Anh từ B2 lên C2.">
+<meta name="claude:search" content="English app for Vietnamese speakers, from B2 to C2: a 12-week path, 70 everyday topics, 203 full conversations, fast American speech, 2 to 3 minute talks, 30 days of talking to your boss, review cards, chats with an AI friend who fixes your English, role-plays with Claude, and IELTS practice. App học tiếng Anh từ B2 lên C2.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffe68c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,11 +51,12 @@ const LOAD=(()=>{
 ['js/lessons/lesson.js','126v837',40],
 ['js/lessons/hard.js','25d2ea',5],
 ['js/lessons/work.js','1v3izwn',13],
-['js/lessons/talk.js','1r7t1nv',11],
+['js/lessons/talk.js','1j127bl',12],
 ['js/lessons/drill.js','1o1zoo2',8],
 ['js/lessons/day.js','hii1tp',6],
 ['js/lessons/conv.js','6c2ec3',19],
 ['js/lessons/own.js','5dg4or',10],
+['js/lessons/pal.js','1fff5f6',9],
 ['js/lessons/use.js','1rlazj5',11],
 ['js/lessons/fast.js','1grlfh',7],
 ['js/lessons/long.js','w7vw2o',12],
@@ -63,13 +64,13 @@ const LOAD=(()=>{
 ['js/core/off.js','2ot9n7',13],
 ['js/pages/favorites.js','1phf4ng',12],
 ['js/pages/common.js','1bvkx69',3],
-['js/pages/today.js','t8dt6f',4],
+['js/pages/today.js','1l2kx6h',4],
 ['js/pages/course.js','1kj0ceg',4],
-['js/pages/practice.js','wril7e',2],
+['js/pages/practice.js','cbwdg1',2],
 ['js/pages/review.js','1suvkc2',3],
 ['js/pages/lookup.js','16qxm5c',9],
 ['js/pages/settings.js','1p145dx',2],
-['js/pages/app.js','u1ieg2',6]/*/FILES*/];
+['js/pages/app.js','1nivs4a',6]/*/FILES*/];
  /* Nền sáng hay tối theo lựa chọn đã lưu, đặt ngay để không chớp trắng */
  try{const b=JSON.parse(localStorage.getItem('noi-tieng-anh')||'{}').set?.bg||'l',c=document.documentElement.classList;c.toggle('lt',b==='l');c.toggle('dk',b==='d')}catch{}
  const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}),rest=ms=>new Promise(r=>setTimeout(r,ms)),late=(p,ms)=>Promise.race([p,rest(ms).then(()=>{throw Error('late')})]);
