@@ -99,7 +99,6 @@ input[type=search],input[type=text]{border-radius:20px}
 .cardq>span{font-size:14px;color:var(--dim)}.cardq h2{font-size:26px}
 .cardq>.row{flex-direction:column;gap:18px;width:100%;border-top:2px dotted var(--line);padding-top:18px;margin-top:6px}
 .cardq .zh{justify-content:center;font-size:30px;gap:8px 10px}.cardq .zh small{font-size:16px}
-.pl.wide{width:auto;border-radius:18px;padding:0 20px 0 16px;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
 #heard{display:grid;gap:6px;justify-items:center;width:100%}#heard:empty{display:none}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;padding:10px 0 6px}
 .mic{position:relative;width:100px;height:100px;box-shadow:0 6px 0 var(--lip);transition:transform .12s,box-shadow .12s}.mic:active{transform:translateY(6px);box-shadow:0 0 0 var(--lip)}.mic svg{width:42px;height:42px}
@@ -193,3 +192,15 @@ form .btn{margin:0;min-height:52px;border-radius:18px;box-shadow:0 4px 0 var(--l
 .nvb{gap:6px}.nvb .zh{font-size:20px}.nvb .row{display:flex;flex-direction:row;flex-wrap:nowrap;text-align:left}.nvb .row>.zh{flex:1;justify-content:flex-start}.nvb .pl{width:44px;height:44px}.nvb>.zh,.nvb .row>.zh{opacity:.85}
 .nvr{border-color:var(--pk)}.nvr .nvl{background:var(--pk);color:#161616}
 .sg4{grid-template-columns:repeat(6,minmax(0,1fr));border-radius:24px}.sg4 button{grid-column:span 2}.sg4 button:nth-child(n+4){grid-column:span 3}
+
+/* ---- Chạm vào chữ để nghe: nút nghe .tt giấu đi, hàng đang đọc (.snr) có viền. cursor:pointer còn để iPhone nhận cú chạm ---- */
+.pl.tt{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);box-shadow:none;transform:none}
+.pl.tt:focus-visible{width:auto;height:36px;border-radius:12px;padding:0 12px;clip-path:none;z-index:5;font-size:14px;font-weight:800}
+:is(.ln,.w,.crw,.rdl,.sc,.fb,.row,.tip:not(.bkc),.cardq):has(.tt){position:relative}
+:is(.ln,.w,.crw,.rdl,.sc,.fb,.row,.cardq):has(.tt),.tip:has(>.row>.tt,>.row>.ax>.tt){cursor:pointer;-webkit-tap-highlight-color:transparent}
+.w:has(>.tt),.rdl:has(>.tt){grid-template-columns:minmax(0,1fr)}
+.sc .ax{order:2;align-self:flex-start;margin:-4px -6px 0 auto}.sc .a .zh{flex:1}
+.snr{outline:3px solid light-dark(#ff8fa6,#ffc0cd)}.row.snr:not(.note){outline-offset:5px;border-radius:10px}.tip .w.snr,.tip .ph.snr,.gd .ph.snr,.crw.snr{border-radius:16px;outline-offset:3px}.ln.me.snr{outline-color:var(--inv)}
+.fb.snr{outline:0}.fb.snr .mem{outline:3px solid light-dark(#ff8fa6,#ffc0cd)}
+@media(pointer:coarse){.zh button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
+.w .lkb{display:block}

@@ -111,7 +111,7 @@ const enc=t=>t.map(x=>x[1]?x[0]+' '+x[1]:x[0]).join('/');
 const TAB=[['','Tất cả'],['w','Từ'],['s','Câu'],['g','Ngữ pháp'],['l','Bài']];
 const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const txt=k=>{const i=k.slice(2);if(k[0]==='w')return i+' '+WORDS[i].p+' '+WORDS[i].p.replace(/ /g,'')+' '+WORDS[i].vi;if(k[0]==='s'){const x=sen(k);return i+' '+x.t.map(y=>y[1]||'').join('')+' '+x.vi}return k[0]==='g'?GRAMMAR[i].t:lesn(i).title+' '+(lesn(i).sub||'')};
-const frow=k=>{const i=k.slice(2),hd=view.fhd;if(k[0]==='w'){const w=WORDS[i];return`<div class="w" data-fk="${i}"><button class="wo" data-a="card" data-w="${i}"><span lang="zh">${i}</span> <em>${w.p}</em>${hd?'':`<br>${w.vi}`}</button>${ax(play(i),k)}</div>`}
+const frow=k=>{const i=k.slice(2),hd=view.fhd;if(k[0]==='w'){const w=WORDS[i];return`<div class="w" data-fk="${i}"><div><span lang="zh">${i}</span> <em>${w.p}</em>${hd?'':`<br>${w.vi}`}<br><button class="lkb" data-a="card" data-w="${i}">Xem cách dùng, cách viết</button></div>${ax(play(i),k)}</div>`}
  if(k[0]==='s'){const x=sen(k);return`<div class="w" data-fk="${esc(i)}"><div>${zh(x.t)}${hd?'':`<p>${x.vi}</p>`}</div>${ax(play(i),k)}</div>`}
  if(k[0]==='g')return`<details class="gd"><summary><b>${GRAMMAR[i].t}</b><small>Ngữ pháp</small></summary><div class="tip">${gbody(+i)}</div></details>`;
  return`<div class="sr"><button class="scene" data-a="open" data-d="${i}"><b>${lesn(i).title}</b><small>${lesn(i).sub||lesn(i).mission||''}</small></button>${ht(k)}</div>`};
