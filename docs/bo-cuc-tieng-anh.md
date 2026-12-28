@@ -42,6 +42,6 @@ Sửa tệp nào trong `js/` hay `data/` thì chạy `node tieng-anh/tools/goi.j
 
 ## Chat với Mia (12/2026)
 
-Người bạn AI để trò chuyện mọi chủ đề: `js/lessons/pal.js`, có tab Chat riêng (`js/pages/chat.js`). Mia sửa câu ngay dưới tin nhắn, lưu câu sai vào thẻ ôn, nhớ chuyện cũ (60 tin gần nhất, 40 điều đáng nhớ). Chỉ chạy khi mở app trong Claude; ngoài Claude nút chỉ báo như vậy.
+Người bạn AI để trò chuyện mọi chủ đề: `js/lessons/pal.js`, có tab Chat riêng (`js/pages/chat.js`). Bấm tab là vào thẳng chat. Mia nói tối đa 3 câu, hỏi tối đa 1 câu, sửa câu ngay dưới tin nhắn, lưu câu sai vào thẻ ôn, nhớ chuyện cũ (60 tin gần nhất, 40 điều đáng nhớ). Chỉ chạy khi mở app trong Claude; ngoài Claude nút chỉ báo như vậy.
 
 Cập nhật bản trong Claude: `node tieng-anh/tools/ban-claude.js <thư mục trống>`, rồi đưa các tệp trong đó lên artifact. Tệp tiếng `a2/`, `a3/` không đổi thì không cần đưa lại.

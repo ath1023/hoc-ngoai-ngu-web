@@ -51,12 +51,12 @@ const LOAD=(()=>{
 ['js/lessons/lesson.js','126v837',40],
 ['js/lessons/hard.js','25d2ea',5],
 ['js/lessons/work.js','1v3izwn',13],
-['js/lessons/talk.js','1j127bl',12],
+['js/lessons/talk.js','l13tcb',12],
 ['js/lessons/drill.js','1o1zoo2',8],
 ['js/lessons/day.js','hii1tp',6],
 ['js/lessons/conv.js','6c2ec3',19],
 ['js/lessons/own.js','5dg4or',10],
-['js/lessons/pal.js','wci3wx',9],
+['js/lessons/pal.js','m6pdjm',11],
 ['js/lessons/use.js','1rlazj5',11],
 ['js/lessons/fast.js','1grlfh',7],
 ['js/lessons/long.js','w7vw2o',12],
@@ -68,10 +68,10 @@ const LOAD=(()=>{
 ['js/pages/course.js','1kj0ceg',4],
 ['js/pages/practice.js','1xmmuix',2],
 ['js/pages/review.js','1suvkc2',3],
-['js/pages/chat.js','1de328j',1],
+['js/pages/chat.js','1qc01du',1],
 ['js/pages/lookup.js','16qxm5c',9],
-['js/pages/settings.js','1p145dx',2],
-['js/pages/app.js','ugoeea',6]/*/FILES*/];
+['js/pages/settings.js','1ekeu08',2],
+['js/pages/app.js','1ykeujp',6]/*/FILES*/];
  /* Nền sáng hay tối theo lựa chọn đã lưu, đặt ngay để không chớp trắng */
  try{const b=JSON.parse(localStorage.getItem('noi-tieng-anh')||'{}').set?.bg||'l',c=document.documentElement.classList;c.toggle('lt',b==='l');c.toggle('dk',b==='d')}catch{}
  const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}),rest=ms=>new Promise(r=>setTimeout(r,ms)),late=(p,ms)=>Promise.race([p,rest(ms).then(()=>{throw Error('late')})]);
