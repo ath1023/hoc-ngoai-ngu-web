@@ -19,7 +19,7 @@ const palSents=t=>String(t||'').trim().replace(/([.!?…]+["”’')]*)\s+(?=["�
 const palKeep=l=>{const q=l.findIndex(x=>/\?/.test(x));return l.slice(0,Math.min(3,q<0?3:q+1))};
 const palCut=(en,vi='')=>{const e=palSents(en),k=palKeep(e),v=palSents(vi);return{en:k.join(' '),vi:k.length<e.length&&v.length===e.length?v.slice(0,k.length).join(' '):vi}};
 /* Dưới mỗi tin của người học có hai câu gợi ý: Casual (khẩu ngữ) và Natural (đúng ngữ pháp, tự nhiên). Bấm vào câu để xem nghĩa, lý do, nghe và lưu */
-const spk1=t=>`<button class="spk1" data-a="say" data-t="${esc(bare(t))}" aria-label="Listen">${ic('spk')}</button>`;
+const spk1=t=>tt(bare(t));
 const palSame=(a,b)=>kp(a,b)===100&&kp(b,a)===100;
 const palLine=(n,h,why,html)=>`<details class="pfx"><summary><b>${n}</b><span>${html||esc(h.en)}</span></summary><div>${h.vi?`<p>${esc(h.vi)}</p>`:''}${why?`<p>${esc(why)}</p>`:''}<div class="row">${spk1(h.en)}<button class="spk1" data-a="kw" data-en="${esc(h.en)}" data-vi="${esc(h.vi||'')}" aria-label="Save to my cards">${ic(S.my[h.en]&&!S.my[h.en].x?'check':'mark')}</button></div></div></details>`;
 /* m.fix là câu có lỗi thật (đã vào thẻ ôn); m.nat là câu Natural khi tin nhắn vốn đã đúng */

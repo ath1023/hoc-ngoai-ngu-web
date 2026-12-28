@@ -44,7 +44,7 @@ const bareP=s=>s.replace(/^[^\w']+|[^\w']+$/g,'');
 Object.assign(Q,{
  /* Người kia nói, chọn câu đáp lại; đáp án là câu mẫu hoặc một cách nói khác */
  cr:(k,i)=>{const d=CONV[k],p=d.l[i-1],x=d.l[i],a=cut([[x[1],x[2]],...(x[3]||[])],1)[0];return mc({t:'rep',h:'What would you say?',sub:'Choose the reply that fits',ln:p[1],lv:p[2],lk:ckey(d,p),op:[a[0],...cut(cvAll(k),3)],fb:{s:a,say:a[0]===x[1]?ckey(d,x):a[0]}})},
- ch:(k,i)=>{const d=CONV[k],x=d.l[i];return mc({t:'hear',h:'Listen. What does it mean?',sub:'Tap the big speaker to hear it again',say:ckey(d,x),op:[x[2],...cut(d.l.filter(y=>y!==x),3).map(y=>y[2])],fb:{s:[x[1],x[2]],say:ckey(d,x)}})},
+ ch:(k,i)=>{const d=CONV[k],x=d.l[i];return mc({t:'hear',h:'Listen. What does it mean?',sub:'Tap play to hear it again',say:ckey(d,x),op:[x[2],...cut(d.l.filter(y=>y!==x),3).map(y=>y[2])],fb:{s:[x[1],x[2]],say:ckey(d,x)}})},
  /* Nghe câu trong hội thoại, gõ 2 từ còn thiếu */
  cg:(k,i)=>{const d=CONV[k],x=d.l[i],w=x[1].split(' '),c=shuf(w.map((_,j)=>j)).find(j=>j>0&&j<w.length-1&&/^[a-z']+$/i.test(w[j])&&/^[a-z']+[.,?!]?$/i.test(w[j+1])&&(w[j]+w[j+1]).length>=7);if(c===undefined)return null;const a=bareP(w[c]+' '+w[c+1]);return{k:'ti',h:'Listen and fill the gap',sub:x[2],aud:ckey(d,x),q:x[1].replace(a,'___'),ans:[a],ph:'Type the 2 missing words',v:'',ok:null,fb:{s:[x[1],x[2]],say:ckey(d,x)},fbs:ckey(d,x)}}});
 /* Nghe trước, đọc sau, rồi nói phần của mình */

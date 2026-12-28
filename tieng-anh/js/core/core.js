@@ -66,18 +66,22 @@ const clip=h=>{const u=urls.get(h);if(u){urls.delete(h);urls.set(h,u);return Pro
 /* Tải trước tiếng của mấy bước sắp tới, lúc máy rảnh */
 const ahead=l=>(window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>l.forEach(t=>{const h=h36(akey(t));if(AT.has(h))clip(h).catch(()=>{})}));
 let unlocked=false;addEventListener('click',()=>{if(unlocked||!au.paused)return;unlocked=true;au.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';au.play().catch(()=>{})},true);
-const unsnd=()=>{now=null;$$('.snd').forEach(x=>x.classList.remove('snd'))};
+/* Hàng chữ của một nút nghe giấu (.tt): chạm vào đâu trong hàng cũng là nghe câu đó. ttOf: nút nghe của chỗ vừa chạm */
+const ttRow=m=>{let e=m.parentElement;while(e&&e.matches('.ax,.acc,.bts,.ctr'))e=e.parentElement;return e?.matches('.row')&&(e.parentElement.matches('.ln')||!e.querySelector(':scope>p,:scope>b'))?e.parentElement:e};
+const ttOf=t=>{for(let e=t;e&&e!==document.body&&!e.matches('.in,main');e=e.parentElement){const m=[...e.querySelectorAll('.tt')].find(x=>ttRow(x)===e);if(m)return m}};
+const sndOn=el=>{el?.classList.add('snd');if(el?.matches('.tt'))ttRow(el)?.classList.add('snr')};
+const unsnd=()=>{now=null;$$('.snd,.snr').forEach(x=>x.classList.remove('snd','snr'))};
 const hush=()=>{sayN++;au.onended=au.onerror=au.ontimeupdate=null;ends?.(false);ends=null;au.pause();try{speechSynthesis.cancel()}catch{}if(spk){spk=0;try{tts.stop()}catch{}}unsnd()};
 /* Màn vừa vẽ lại lúc đang đọc: nút của câu đang đọc vẫn phải nhấp nháy */
-const resnd=()=>{if(now)$$('[data-a=say]').find(b=>b.dataset.t===now.t&&b.dataset.r===now.r)?.classList.add('snd')};
+const resnd=()=>{if(now)sndOn($$('[data-a=say]').find(b=>b.dataset.t===now.t&&b.dataset.r===now.r))};
 const wkey=t=>AT.has(h36('us:'+t))?'us:'+t:t;
 /* Mã tiếng của một câu: chính nó, từ đơn "us:", hoặc câu hội thoại "1:" đến "4:" (số là giọng) */
 const akey=t=>['','us:','1:','2:','3:','4:'].map(p=>p+t).find(k=>AT.has(h36(k)))||t;
 function playUrl(u,rate){return new Promise((ok,no)=>{ends=ok;au.onended=()=>ok(true);au.onerror=no;au.src=u;au.playbackRate=au.defaultPlaybackRate=rate;au.play().catch(no)})}
 const sysVoice=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)),u=v.filter(x=>/US/.test(x.lang));return u.find(x=>/natural|google|samantha|enhanced|premium/i.test(x.name))||u[0]||v[0]}catch{return null}};
 /* Đọc một câu bằng giọng Mỹ. Từ đơn có khoá "us:" */
-async function say(t,{rate=1,el=null,quiet=0}={}){hush();const n=sayN,r=rate*S.set.rate,k=akey(t),txt=t.replace(/^(us|f|[1-4]):/,'');if(el?.dataset.a==='say')now={t:el.dataset.t,r:el.dataset.r};el?.classList.add('snd');
- if(AT.has(h36(k)))try{const u=await clip(h36(k));if(n!==sayN)return false;const good=await playUrl(u,r);if(n!==sayN)return false;unsnd();return good}catch(e){if(n!==sayN)return false;if(e?.name==='NotAllowedError'){unsnd();if(!quiet)toast('Tap the speaker once more to listen.');return false}}
+async function say(t,{rate=1,el=null,quiet=0}={}){hush();const n=sayN,r=rate*S.set.rate,k=akey(t),txt=t.replace(/^(us|f|[1-4]):/,'');if(el?.dataset.a==='say')now={t:el.dataset.t,r:el.dataset.r};sndOn(el);
+ if(AT.has(h36(k)))try{const u=await clip(h36(k));if(n!==sayN)return false;const good=await playUrl(u,r);if(n!==sayN)return false;unsnd();return good}catch(e){if(n!==sayN)return false;if(e?.name==='NotAllowedError'){unsnd();if(!quiet)toast('Tap once more to listen.');return false}}
  const who=/^[1-4]:/.test(t)?+t[0]:0;
  if(tts&&S.set.nv!=='sys')try{spk=1;const good=await new Promise((ok,no)=>{ends=ok;setTimeout(no,12e3+txt.length*150);tts.speak(txt.slice(0,2000),{language:'en',rate:Math.min(1.5,Math.max(.7,r)),...(who?{voice:who%2?'airy':'rounded'}:{})}).then(()=>ok(true),no)});if(n!==sayN)return false;spk=0;if(good){unsnd();return true}}catch(e){if(n!==sayN)return false;spk=0;try{tts.stop()}catch{}if(e?.code==='not_granted')tts=null}
  const v=sysVoice();if(v){const good=await new Promise(ok=>{const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=.95*r;if(who)u.pitch=who%2?1.08:.82;let on=false;ends=ok;u.onstart=()=>on=true;u.onend=()=>ok(true);u.onerror=()=>ok(on);speechSynthesis.speak(u);setTimeout(()=>{if(!on&&n===sayN){speechSynthesis.cancel();ok(false)}},2500)});if(n!==sayN)return false;if(good){unsnd();return true}}

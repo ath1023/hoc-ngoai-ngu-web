@@ -52,7 +52,9 @@ function party(){if(calm()||$('.party'))return;const p=document.createElement('d
 /* Mảnh dùng chung */
 const btn=(label,a,{i='',g=0,at='',dis=0,c=''}={})=>`<button class="btn${g?' g':''} ${c}" data-a="${a}" ${at} ${dis?'disabled':''}>${i&&i!=='next'?ic(i):''}<span>${label}</span>${i==='next'?ic(i):''}</button>`;
 const sv=(label,a,{i='',at='',on}={})=>`<button class="sv" data-a="${a}" ${at} ${on===undefined?'':`aria-pressed="${!!on}"`}>${i?ic(i):''}${label}</button>`;
-const pl=(t,c='',lab='Listen')=>`<button class="pl ${c}" data-a="say" data-t="${esc(t)}" aria-label="${lab}">${ic(c.includes('slow')?'slow':'spk')}${c.includes('wide')?`<span>${lab}</span>`:''}</button>`;
+/* Không có biểu tượng loa: .tt là nút nghe giấu đi, chạm vào chữ của hàng chứa nó là nghe (xem ttOf ở core.js). Dùng bàn phím tới nó thì nó hiện ra */
+const tt=(t,lab='Listen')=>`<button class="pl tt" data-a="say" data-t="${esc(t)}" aria-label="${lab}">${lab}</button>`;
+const pl=(t,c='',lab='Listen')=>!/wide|slow/.test(c)?tt(t,lab):`<button class="pl ${c}" data-a="say" data-t="${esc(t)}" aria-label="${lab}">${c.includes('slow')?ic('slow'):''}${c.includes('wide')?`<span>${lab}</span>`:''}</button>`;
 const say2=(pose,h,p='')=>`<div class="say2">${bird(pose)}<div class="bub"><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div></div>`;
 const h2=(k,t,s='')=>`<h2>${stk(k)}<span>${t}${s?` <small>${s}</small>`:''}</span></h2>`;
 /* Nhóm: tiêu đề và danh sách nằm chung một thẻ. hero: đầu trang của các tab, vịt đứng cạnh tiêu đề */
@@ -68,7 +70,7 @@ const SLOT={};(()=>{const put=(l,f)=>l.split('|').forEach(t=>SLOT[t]=f(t)),r=(a,
  put('immerse yourself in|pace yourself',r('yourself','yourself / herself / himself …'));SLOT['it dawned on me']='it dawned on {me / her / him …}';SLOT['the joke is on you']='the joke is on {you / me / him …}'})();
 const gen=t=>(SLOT[t]||t).replace(/[{}]/g,''),ttl=t=>SLOT[t]?esc(SLOT[t]).replace(/\{([^}]+)\}/g,'<span class="slt">$1</span>'):esc(t);
 const VDUCK=['wave','listen','speak','hatch','win','read'];
-const ears=(k,r='.7',h='')=>`<div class="acc"><button class="pl" data-a="say" data-t="${esc(k)}" aria-label="Listen">${ic('spk')}</button><button class="pl lo" data-a="say" data-r="${r}" data-t="${esc(k)}" aria-label="Listen slowly">${ic('slow')}</button>${h}</div>`;
+const ears=(k,r='.7',h='')=>`<div class="acc">${tt(k)}<button class="pl lo" data-a="say" data-r="${r}" data-t="${esc(k)}" aria-label="Listen slowly">${ic('slow')}</button>${h}</div>`;
 const vcard=({pos,en,ipa,k,r,df,vi,c='',n=0,more='',h=ht(wordK(en),{v:vi,i:ipa,p:pos})})=>`<div class="vc ${c}"><div class="vct"><span class="pos">${esc(pos)}</span><span class="vcd" aria-hidden="true">${bird(VDUCK[n%VDUCK.length])}</span></div><p class="t${gen(en).length>22?' sm3':en.length>12?' sm2':''}">${ttl(en)}</p>${ipa?`<p class="ipa on">/${esc(ipa)}/</p>`:''}${k?ears(k,r,h):''}${df||vi?`<div class="vcm">${df?`<p class="df">${esc(df)}</p>`:''}${vi?`<p class="vn">${esc(vi)}</p>`:''}</div>`:''}${more}</div>`;
 const cols=(l,n=3)=>{const T=l.reduce((a,x)=>a+x[0],0)/n,c=Array.from({length:n},()=>'');let i=0,w=0;l.forEach(([k,h])=>{if(c[i]&&i<n-1&&w+k/2>T*(i+1))i++;c[i]+=h;w+=k});return`<div class="cols">${c.filter(Boolean).map(x=>`<div>${x}</div>`).join('')}</div>`};
 /* Mỗi loại việc một màu kẹo: y vàng, p hồng đào, m bạc hà, b xanh trời, l tím nhạt */

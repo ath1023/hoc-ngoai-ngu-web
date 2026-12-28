@@ -146,7 +146,7 @@ form{display:flex;gap:8px;align-items:center}form input{flex:1}form .btn{width:a
 @media(max-width:480px){.seg button{padding:8px 7px;font-size:14.5px}.say2{--b0:74px;gap:13px}.big .t{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.party{display:none}}
 /* Câu bấm để nghe trong phần công sở */
-.ens{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;align-items:start;text-align:left;width:100%;padding:9px 6px;min-height:44px;border-radius:12px;font-weight:700;line-height:1.45}.ens .ic{width:20px;height:20px;margin-top:2px;color:var(--dim)}.ens.snd .ic{color:var(--ink);animation:talk .5s ease-in-out infinite alternate}@media(hover:hover){.ens:hover{background:var(--soft)}}
+.ens{display:grid;gap:9px;align-items:start;text-align:left;width:100%;padding:9px 6px;min-height:44px;border-radius:12px;font-weight:700;line-height:1.45}.ens .ic{width:20px;height:20px;margin-top:2px;color:var(--dim)}.ens.snd{background:var(--oks)}@media(hover:hover){.ens:hover{background:var(--soft)}}
 .li+.li{border-top:2px dotted var(--line);padding-top:8px}.lvl .ens{padding:2px 4px;min-height:36px}.lvl>div>div{font-weight:700}
 @media(max-width:480px){.lvl>div{grid-template-columns:92px minmax(0,1fr)}}
 /* IELTS. Màu chuỗi số liệu đã kiểm bằng bộ kiểm mù màu, sáng và tối chọn riêng */
@@ -293,6 +293,11 @@ nav:empty{display:none}.wait .in{padding-top:max(18vh,40px);padding-bottom:36px;
 .pts{display:flex;gap:6px;max-width:640px;width:100%;margin:0 auto;padding:0 16px 8px;position:relative;left:calc(var(--sc)/-2)}.pts button{min-width:44px;min-height:36px;padding:4px 10px;border-radius:18px;background:var(--soft);color:var(--dim);font-weight:800;font-size:14.5px;display:grid;place-items:center;position:relative}.pts button::after{content:"";position:absolute;inset:-4px 0}.pts .on{flex:1;background:var(--yy);color:#161616}.pts .d{background:var(--oks);color:var(--ok)}.pts .ic{width:18px;height:18px}
 .ptl{gap:0}.ptl h3{padding-bottom:8px}.ptl button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;padding:9px 0;border-radius:0;border-top:2px dotted var(--line)}.ptl i{width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;font:800 16px/1 var(--h)}.ptl small{display:block;color:var(--dim);font-size:14px;line-height:1.4;font-weight:500}.ptl em{font-style:normal;font-size:13.500px;font-weight:700;color:var(--dim)}
 @media(min-width:700px){.pts{max-width:720px}}
+/* Chạm vào chữ để nghe: nút nghe .tt giấu đi, hàng đang đọc (.snr) sáng lên. cursor:pointer còn để iPhone nhận cú chạm */
+.pl.tt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);box-shadow:none}.pl.tt:focus-visible{width:auto;height:36px;border-radius:12px;padding:0 12px;clip-path:none;z-index:5}
+.ax{position:relative}:has(>.tt),:has(>:is(.ax,.acc,.bts)>.tt),:has(>.row>:is(.ax,.bts)>.tt),.wtap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.snr:not(.vc,.cardq,.pm,.sen,.ln){background:var(--oks);border-radius:12px;box-shadow:0 0 0 6px var(--oks);border-color:#0000}.sen.snr,.ln.snr,.pm.snr>.ln{background:var(--oks)}.ln.me.snr{background:var(--lip)}:is(.vc,.cardq).snr>.t{background:var(--oks);border-radius:12px;box-shadow:0 0 0 6px var(--oks)}.sv.snd{background:var(--oks)}
+@media(pointer:coarse){.wtap{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
 /* Chat với Mia: bong bóng như app nhắn tin */
 .in.palc{gap:10px;padding-top:12px}.pm{display:flex;align-items:center;gap:4px;max-width:86%;justify-self:start}.pm.me{display:grid;justify-items:end;justify-self:end}.pm .ln{max-width:100%;border:0;background:var(--soft);padding:10px 14px}.pm .ln.me{background:var(--y)}
 .spk1{width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--dim);border-radius:50%}.spk1 .ic{width:19px;height:19px}.spk1.snd{color:var(--ink);background:var(--soft)}

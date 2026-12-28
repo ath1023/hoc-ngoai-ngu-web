@@ -17,7 +17,7 @@ const unz=d=>{const f=d?.dataset.z!==undefined&&LZ[d.dataset.z];if(f){LZ[d.datas
 const FD=new Map,fold=s=>{s=String(s??'');let r=FD.get(s);if(r===undefined){r=s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');FD.set(s,r)}return r};
 const stat3=()=>`<div class="stats"><div>${ic('book')}<b>${Object.keys(S.done).length}</b><span>lessons done</span></div><div>${ic('mark')}<b>${Object.keys(S.srs).filter(k=>CARD[k]).length}</b><span>words and phrases</span></div><div>${ic('heart')}<b>${known()}</b><span>remembered well</span></div></div>`;
 const drl=k=>k.map(x=>hrow(scene(DR[x][0],DR[x][1],DR[x][2],'dr',`data-n="${x}"`),'D:'+x)).join('');
-const wbtn=(k,t,c='')=>`<button class="sv ${c}" data-a="say" data-t="${esc(k)}">${ic('spk')}${esc(t)}</button>`;
+const wbtn=(k,t,c='')=>`<button class="sv ${c}" data-a="say" data-t="${esc(k)}">${esc(t)}</button>`;
 /* Nút nhỏ dưới một bài: hội thoại của bài đó, và đóng vai với Claude (rp) */
 const chip=(i,t,a,at,ok)=>`<button class="chp ${ok?'ok':''}" data-a="${a}" ${at}>${ic(ok?'check':i)}${t}</button>`;
 const chips=(id,rp)=>{const k=id[0]==='v'?id.slice(1):id,c=(k!==id||!CONV[k]?'':chip('head','Conversation','go',`data-id="v${k}"`,S.done['v'+k]))+(rp?chip('chat','Role-play','cvr',`data-id="${k}"`):'');return c&&`<div class="chs">${c}</div>`};
