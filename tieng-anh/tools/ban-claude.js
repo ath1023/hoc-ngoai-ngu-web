@@ -6,6 +6,9 @@ const thay=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Không thấy đúng 
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(36)};
 let h=rd('index.html');h=thay(h,'<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png"><meta name="robots" content="noindex"><script src="sao-luu.js"></script>\n','');
 const F='js/pages/settings.js',cu=rd(F),moi=thay(cu,cu.match(/Saved on this device only\. .*?Save a backup file<\/button>/)[0],'Saved on this device only. Sign in to claude.ai to sync across devices.');
-h=thay(h,`['${F}','${hash(cu)}'`,`['${F}','${hash(moi)}'`);
-const l=[...h.matchAll(/^\['([^']+\.js)','/gm)].map(m=>m[1]);l.forEach(f=>wr(f,f===F?moi:rd(f)));['css/app.css','css/vit.css'].forEach(f=>wr(f,rd(f)));wr('index.html',h);
-console.log(`Xong: ${l.length+3} tệp`);
+/* Một artifact chứa tối đa 512 tệp, nên gộp các trang trong js/pages thành một tệp, đúng thứ tự chạy */
+const l=[...h.matchAll(/^\['([^']+\.js)','/gm)].map(m=>m[1]),G=l.filter(f=>f.startsWith('js/pages/')),i=l.indexOf(G[0]);if(G.some((f,k)=>l[i+k]!==f))throw Error('Các tệp js/pages phải đứng liền nhau trong FILES');
+const gop=G.map(f=>f===F?moi:rd(f)).join('\n'),P='js/pages.js';
+h=h.replace(new RegExp(`\\['${G[0]}'[\\s\\S]*?\\['${G.at(-1)}'[^\\]]*\\]`),()=>`['${P}','${hash(gop)}',${Math.round(gop.length/1024)}]`);
+l.filter(f=>!G.includes(f)).forEach(f=>wr(f,rd(f)));wr(P,gop);['css/app.css','css/vit.css'].forEach(f=>wr(f,rd(f)));wr('index.html',h);
+console.log(`Xong: ${l.length-G.length+4} tệp`);
