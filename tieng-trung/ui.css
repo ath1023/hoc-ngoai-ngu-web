@@ -199,7 +199,12 @@ form .btn{margin:0;min-height:52px;border-radius:18px;box-shadow:0 4px 0 var(--l
 :is(.ln,.w,.crw,.rdl,.sc,.fb,.row,.tip:not(.bkc),.cardq):has(.tt){position:relative}
 :is(.ln,.w,.crw,.rdl,.sc,.fb,.row,.cardq):has(.tt),.tip:has(>.row>.tt,>.row>.ax>.tt){cursor:pointer;-webkit-tap-highlight-color:transparent}
 .w:has(>.tt),.rdl:has(>.tt){grid-template-columns:minmax(0,1fr)}
-.sc .ax{order:2;align-self:flex-start;margin:-4px -6px 0 auto}.sc .a .zh{flex:1}
+/* Trái tim đứng trước chữ, ngang hàng chữ Hán của dòng đầu */
+.sc .a:has(>.ax){gap:4px}.sc .ax{align-self:flex-start;margin:10px 0 0 -10px}
+.w:has(>.ax){grid-template-columns:44px minmax(0,1fr);gap:4px}.w>.ax{order:-1;align-self:start;margin:-4px 0 0 -8px}
+.crw:has(>.ax){grid-template-columns:44px minmax(0,1fr);gap:2px}.crw>.ax{order:-1;align-self:start;margin:6px 0 0 -10px}
+.tip>.row:has(>.ax){justify-content:flex-start!important;gap:4px}.tip>.row>.ax{order:-1;align-self:flex-start;margin:2px 0 0 -10px}
+.ln .row>.ht{align-self:flex-start;margin:10px 0 0 -12px}.ln .row:has(>.ht){gap:2px}.sc .a .zh{flex:1}
 .snr{outline:3px solid light-dark(#ff8fa6,#ffc0cd)}.row.snr:not(.note){outline-offset:5px;border-radius:10px}.tip .w.snr,.tip .ph.snr,.gd .ph.snr,.crw.snr{border-radius:16px;outline-offset:3px}.ln.me.snr{outline-color:var(--inv)}
 .fb.snr{outline:0}.fb.snr .mem{outline:3px solid light-dark(#ff8fa6,#ffc0cd)}
 @media(pointer:coarse){.zh button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
