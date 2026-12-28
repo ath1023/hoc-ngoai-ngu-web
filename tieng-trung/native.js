@@ -172,12 +172,58 @@
  lines:[['B','经理 jīng lǐ/，/您 nín/现在 xiàn zài/方便 fāng biàn/吗 ma/？','Sếp ơi, giờ sếp có tiện không ạ?'],['A','进来 jìn lái/吧 ba/，/什么 shén me/事儿 shìr/？','Vào đi, có việc gì?'],['B','报告 bào gào/写 xiě/好 hǎo/了 le/，/您 nín/看看 kàn kan/行 xíng/不 bu/行 xíng/。','Báo cáo xong rồi ạ, sếp xem được chưa.'],['A','嗯 èn/，/不错 bú cuò/，/这儿 zhèr/再 zài/改改 gǎi gai/。','Ừ, khá đấy, chỗ này sửa thêm chút.'],['B','好 hǎo/的 de/，/我 wǒ/这就 zhè jiù/去 qù/改 gǎi/。','Vâng, em đi sửa ngay.'],['A','不 bù/急 jí/，/明天 míng tiān/给 gěi/我 wǒ/就 jiù/行 xíng/。','Không gấp, mai đưa tôi là được.'],['B','对了 duì le/，/后天 hòu tiān/我 wǒ/想 xiǎng/请 qǐng/个 ge/假 jià/。','À, ngày kia em muốn xin nghỉ một hôm ạ.'],['A','行 xíng/，/走 zǒu/之前 zhī qián/把 bǎ/活儿 huór/交代 jiāo dài/好 hǎo/。','Được, trước khi nghỉ nhớ bàn giao việc.']],
  swap:['您 nín/看 kàn/□/行 xíng/不 bu/行 xíng/？','Sếp xem … được không ạ?',[['明天 míng tiān','ngày mai','Sếp xem ngày mai được không ạ?'],['这个 zhè ge/时间 shí jiān','giờ này','Sếp xem giờ này được không ạ?'],['这个 zhè ge/价格 jià gé','giá này','Sếp xem giá này được không ạ?'],['先 xiān/这么 zhè me/办 bàn','tạm làm thế này','Sếp xem tạm làm thế này được không ạ?']]]}
 ];
+/* Mẫu ngữ pháp đứng đầu mỗi bài: [công thức, cách dùng, câu ví dụ]. Ví dụ chỉ trỏ tới câu có sẵn trong bài nên luôn có tiếng:
+   s câu đời thường, q câu hỏi, a lời đáp, l hội thoại, w câu thay từ; số đếm từ 0. Công thức viết như grammar.js: " + " tách ô, " ; " xuống dòng. */
+const NGR={
+'k-sha':[['Chủ ngữ + động từ + 啥','啥 thay cho 什么 và đứng đúng chỗ của câu trả lời, sau động từ. Đừng đưa lên đầu câu như "cái gì bạn ăn".',['l5','q2']],
+ ['咋 + động từ ; 咋 + 才 / 不 + động từ','咋 ngay trước động từ là hỏi cách làm. Có 才 hoặc 不 xen vào giữa thì thành "sao giờ mới", "sao không".',['s3','q0']],
+ ['Chủ ngữ + 在 + 干嘛 + 呢 ; Chủ ngữ + 干嘛 + 呢','呢 cuối câu cho biết việc đang diễn ra. Khi nói nhanh hay bỏ 在.',['s2','l0']]],
+'k-xing':[['帮我 + động từ + đồ vật + 呗{bei}','Nhờ bạn bè một việc nhỏ. 呗{bei} làm câu nhẹ như "nhé", không dùng với sếp.',['w1','w3']],
+ ['Động từ + 不了','Không làm được vì hoàn cảnh: bận, xa, hết giờ. Từ chối kiểu này đỡ mất lòng hơn 我不去.',['s3']],
+ ['Động từ + 不{bu} + động từ ; 行不行{xíng bu xíng}','Lặp lại động từ, chèn 不{bu} vào giữa là thành câu hỏi. Đã hỏi kiểu này thì không thêm 吗.',['q0','q2']]],
+'k-juele':[['快 + tính từ + 死了','Than "sắp … chết rồi". Đổi tính từ là có câu mới: đói, buồn ngủ, nóng, bận.',['s1','w0']],
+ ['也太 + tính từ + 了吧','Ngạc nhiên vì quá mức mình nghĩ, khen hay chê đều được. Mạnh hơn 太…了.',['s3','s5']],
+ ['又 + động từ + 了','Chuyện lặp lại lần nữa, thường kèm ý than phiền. Việc chưa xảy ra thì dùng 再, không dùng 又.',['l1']]],
+'k-yue':[['要不 + 咱们 + động từ + 吧','Đưa ra gợi ý "hay là mình…". 吧 cuối câu để người nghe dễ đồng ý hoặc đổi ý.',['w0','s1']],
+ ['Động từ + 不','Thêm 不 vào cuối câu là thành câu hỏi có hay không, thay cho 吗.',['s0','q1']],
+ ['别 + 又 + động từ + 啊','别 là "đừng". Thêm 又 khi người kia đã làm vậy trước đó: "đừng có lại…".',['l6']]],
+'k-chi':[['来 + số + lượng từ + món','Gọi món dùng 来. Giữa số và món luôn có lượng từ: 份 phần, 碗 bát, 瓶 chai, 杯 cốc.',['w0','w1']],
+ ['别 / 少 + 放 + gia vị','Dặn bếp: 别放 là đừng cho, 少放 là cho ít. 少 đứng trước động từ.',['s2','a0']],
+ ['Câu + 不 ; 有 + danh từ + 没','Người bán hay hỏi gọn bằng 不 hoặc 没 ở cuối câu. Hỏi bằng 有 thì đi với 没.',['l4','q2']]],
+'k-ban':[['Người + 来 + động từ','来 trước động từ là tự nhận việc: "để mình làm". Không mang nghĩa "đến".',['s1']],
+ ['懒得 + động từ + 了','Không muốn làm vì lười. Sau 懒得 là động từ, không thêm 不.',['w0','w1']],
+ ['Động từ + 啥 + 呢','Hỏi đồng nghiệp đang làm gì. 忙啥呢 cũng là câu bắt chuyện, không cần trả lời kỹ.',['q0']]],
+'k-nage':[['说实话 + 我 + 不太 + động từ / tính từ','不太 là "không … lắm", mềm hơn 不. Mở bằng 说实话 để nói thật mà không gắt.',['w0','w2']],
+ ['Câu hỏi + 来着','Hỏi lại điều đã biết mà quên, như "ấy nhỉ". 来着 luôn ở cuối câu.',['q1','s2']],
+ ['反正 + chủ ngữ + 不 + động từ','"Dù sao thì", chốt ý của mình bất kể người khác nói gì.',['s5','l5']]],
+'k-fule':[['别 + động từ + 了','Bảo người ta dừng việc đang làm: "đừng … nữa". Bỏ 了 thì chỉ còn là "đừng".',['w0','s3']],
+ ['Động từ / tính từ + 点儿','Nhích lên một chút theo hướng đó. 想开点儿 là "nghĩ thoáng ra chút".',['s1']],
+ ['又 + động từ + 了','Lại xảy ra lần nữa, thường là chuyện không vui.',['q0','q2']]],
+'k-lu':[['去 + nơi đến ; 就停 + chỗ + 吧','Lên xe chỉ cần 去 và nơi đến. Lúc xuống dùng 就停这儿吧.',['w0','s3']],
+ ['Nơi + 咋走','Hỏi đường: nói nơi muốn đến trước, 咋走 sau. Câu lịch sự hơn là 怎么走.',['s0']],
+ ['A + 离 + B + 远不远{yuǎn bu yuǎn}','离 là "cách". Hai địa điểm đứng hai bên 离, tính từ ở cuối.',['s2']]],
+'k-zhu':[['Đồ vật + 坏了 + 来人看看呗{lái rén kàn kan bei}','Báo hỏng: nói tên đồ trước, 坏了 sau. Muốn lịch sự thì mở đầu bằng 麻烦.',['s1','w0']],
+ ['Điều muốn xin + 行不','Nói điều mình muốn trước, rồi hỏi 行不 ở cuối: "được không?".',['s4']],
+ ['Động từ + 不着{bu zháo}','Cố làm mà không đạt được. 睡不着 là muốn ngủ mà không ngủ được.',['s3']]],
+'k-guang':[['有 + 啥 + tính từ + 的','Hỏi "có gì … không". Phải có 的 ở cuối: 好吃的 là đồ ngon, 好看的 là thứ đẹp.',['w0','w1']],
+ ['也太 + tính từ + 了吧','Khen cảnh, khen món, chê giá đều dùng được. Chỉ thay tính từ ở giữa.',['s1']],
+ ['Động từ + 不动 + 了','Hết sức để làm tiếp. 走不动了 là đi hết nổi rồi.',['s3','l5']]],
+'k-hui':[['Việc + 先 + 放一放','Hoãn lại một chút. Tên việc đứng đầu câu, 先 đứng trước động từ.',['w0','s2']],
+ ['说白了 + 就是 + vấn đề','Tóm lại cho thẳng: "nói trắng ra là…".',['s1','l3']],
+ ['Người + 来 + động từ + 吧','Nhận việc trong họp. 吧 làm lời đề nghị nhẹ đi.',['a1']]],
+'k-jindu':[['帮我 + động từ + 一下 + 呗{bei}','一下 làm lời nhờ nhẹ đi: "… giúp mình chút". Với khách hàng thì bỏ 呗{bei}.',['w0','w1']],
+ ['差不多了 + 就 + 差 / 剩 + phần còn lại','Báo sắp xong rồi nói rõ còn thiếu gì, người nghe đỡ phải hỏi lại.',['s1','l1']],
+ ['来得及 ; 来不及','Kịp và không kịp. Đổi 得 thành 不 là thành phủ định.',['l5','s2']]],
+'k-shang':[['您看 + đề xuất + 行不行{xíng bu xíng}','Đưa đề xuất và để sếp quyết. Đã có 行不行{xíng bu xíng} thì không thêm 吗.',['w0','w2']],
+ ['我这就去 + động từ','Nhận việc và làm ngay. Sốt sắng hơn 我会做.',['s1','l4']],
+ ['Thời gian + 我想 + 请个假','Thời gian đứng trước động từ, không để cuối câu như tiếng Việt.',['l6','s5']]]};
 const T=s=>s.split('/').map(x=>{const i=x.indexOf(' ');return i<0?[x]:[x.slice(0,i),x.slice(i+1)]});
 for(const c of NAT.sort((a,b)=>'ldw'.indexOf(a.k||'l')-'ldw'.indexOf(b.k||'l'))){const o={...c,g:'n',k:c.k||'l',
   say:c.say.map(([t,vi,n,b])=>({t:T(t),vi,n,b:T(b)})),
   ask:c.ask.map(([q,qv,a,av])=>({q:{t:T(q),vi:qv},a:{t:T(a),vi:av}})),
   lines:c.lines.map(([who,t,vi])=>({who,t:T(t),vi})),
   swap:(([f,vi,xs])=>({f:T(f),vi,xs:xs.map(([w,m,v])=>({t:T(f).flatMap(x=>x[0]==='□'?T(w):[x]),vi:v,w:T(w),m}))}))(c.swap)};
+ {const at=r=>{const i=+r.slice(1),x=o.ask[i];return{s:o.say,l:o.lines,w:o.swap.xs}[r[0]]?.[i]||(r[0]==='q'?x.q:x.a)};o.gr=(NGR[c.id]||[]).map(([f,x,e])=>({f,x,e:e.map(at)}))}
  GT.push(o);
  for(const x of[...o.say,...o.say.map(x=>({t:x.b})),...o.ask.flatMap(y=>[y.q,y.a]),...o.lines,...o.swap.xs])for(const[h,p]of x.t)if(p&&h.length>1)LEX[h]??=p;
  PHRASES.push({id:'gt-'+o.id,title:o.title,g:'life',s:'gtn',gt:1,items:[...o.say.map(x=>({t:x.t,vi:x.vi,n:x.n,b:x.b})),...o.ask.map(x=>({t:x.a.t,vi:x.a.vi,n:'Đáp khi người ta nói: '+x.q.vi}))]})}}

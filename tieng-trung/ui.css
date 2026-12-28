@@ -209,3 +209,13 @@ form .btn{margin:0;min-height:52px;border-radius:18px;box-shadow:0 4px 0 var(--l
 .fb.snr{outline:0}.fb.snr .mem{outline:3px solid light-dark(#ff8fa6,#ffc0cd)}
 @media(pointer:coarse){.zh button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
 .w .lkb{display:block}
+
+/* ---- Nút rùa đọc chậm, mẫu ngữ pháp đầu bài khẩu ngữ ---- */
+.slo svg .f,.slt svg .f{fill:currentColor;fill-opacity:.25}
+.ln .lnf{justify-content:flex-start;gap:2px}.ln .lnf>.slo{margin:-8px 0 -8px -12px}.ln.me .slo{color:#161616}
+.two.thr{grid-template-columns:minmax(0,1fr) 52px minmax(0,1.15fr);gap:8px}.two.thr .slt{width:52px!important}@media(max-width:480px){.two.thr .btn{font-size:16px;padding-inline:6px;gap:6px;white-space:nowrap}}.slt{padding:0!important;width:56px!important;flex:none!important;display:grid;place-items:center}
+.slt svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.slt[aria-pressed=true]{background:var(--pk);color:#161616}
+.grc{gap:0}.grc>summary{cursor:pointer;font-size:17px;font-weight:800;color:var(--ink)!important;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}.grc>summary::-webkit-details-marker{display:none}
+.grc>summary::after{content:"+";font-size:22px}.grc[open]>summary::after{content:"−"}
+.gri{display:grid;gap:8px;padding:12px 0}.gri+.gri{border-top:2px dotted var(--line)}.gri p{margin:0}.gre .a{gap:2px}.tip .gre .zh{font-size:22px}.gre .lnf{display:flex;align-items:center;gap:2px}.gre .slo{margin:-6px 0 -6px -10px}
+.alr{display:grid!important;grid-template-columns:minmax(0,1fr) 56px;gap:10px;width:100%}

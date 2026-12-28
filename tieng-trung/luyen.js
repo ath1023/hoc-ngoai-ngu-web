@@ -97,11 +97,14 @@ function fixPage(){const l=fixes();if(!l.length)return`${mas('改','gǎi','sửa
  return`<h1>Sổ lỗi của tôi</h1><p>${l.length} câu AI đã sửa cho bạn. Câu nào thuộc rồi thì bỏ ra.</p><button class="btn" data-a="lugo" data-k="fix">Luyện lại ${Math.min(10,l.length)} câu</button><div class="lul">${l.slice(0,view.fixn||30).map(([k,m])=>`<div class="tip luf"><div class="lux"><span class="sm">Bạn nói</span>${H.test(m.b)?zh(SK.rub(m.b)):`<p>${esc(m.b)}</p>`}</div><div class="row">${zh(m.t)}${play(rawT(m.t))}</div><p>${esc(m.vi)}</p>${m.w?`<p class="sm">${esc(m.w)}</p>`:''}<button class="sv" data-a="fixrm" data-k="${esc(k)}">Bỏ khỏi sổ</button></div>`).join('')}</div>${l.length>(view.fixn||30)?'<button class="btn g" data-a="fixmore">Xem thêm</button>':''}`}
 
 /* ---------- Mục yêu thích ---------- */
+const SLOW='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 15.500a6.500 6.500 0 0 1 13 0z"/><path d="M17 15.500h1.500a2.500 2.500 0 1 0-2.200-3.700M7 15.500V18M14 15.500V18"/></svg>';
 const FMAX=500,HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20z"/></svg>';
 const LIVE=new Map,fav=k=>{const x=S().fav?.[k];return!!x&&!x.x};
 // Câu nào vẽ ra thì nhớ lại chữ, pinyin, nghĩa, để bấm tim là lưu được
 const sk=(t,vi)=>{const k='s:'+rawT(t);if(!LIVE.has(k))LIVE.set(k,{t,vi});return k};
 const ht=(k,l='')=>`<button class="ht${l?' w':''}" data-a="fav" data-k="${esc(k)}" aria-pressed="${fav(k)}" aria-label="${l||'Yêu thích'}">${HEART}${l?`<span>${l}</span>`:''}</button>`;
+// Nút rùa: đọc chậm đúng câu đó
+const slo=t=>`<button class="ht slo" data-a="slow" data-t="${esc(t)}" aria-label="Nghe chậm">${SLOW}</button>`;
 const ax=(p,k)=>`<span class="ax">${p}${ht(k)}</span>`;
 let IDX=null;const idx=()=>{if(IDX)return IDX;IDX=new Map;const add=x=>{if(x?.t&&x.vi)IDX.set(rawT(x.t),x)};for(const w in EXAMPLES)EXAMPLES[w].forEach(add);for(const L of DAYS)(L.lines||[]).forEach(l=>ways(l).forEach(add));for(const k in PHR)if(!S().my?.[k])add(PHR[k]);for(const g of GT)g.lines.forEach(l=>ways(l).forEach(add));return IDX};
 const sen=k=>{const x=S().fav?.[k];return x?.t?{t:tz(x.t),vi:x.v||''}:idx().get(k.slice(2))||LIVE.get(k)};
@@ -141,4 +144,4 @@ const A={lmic,lhint(){const s=st();if(s){s.h=s.k==='use'?s.h||getU(s).d<15?2:1:1
  lugo(e){go(e.k)},rvt(e){hush();view.rv=e.k;view.fq='';view.flip=false;view.rc=null;c.draw();$('#main').scrollTop=0;if(!e.k)c.rsay()},fav:favTo,ftab(e){view.ff=e.k;view.fn=0;c.draw()},fhide(){view.fhd=!view.fhd;c.draw()},favmore(){view.fn=(view.fn||40)+60;$('#fvl').innerHTML=flist()},fixmore(){view.fixn=(view.fixn||30)+30;c.draw()},
  fixrm(e){const k=e.k,m=S().my?.[k];if(!m)return;S().my[k]={del:1,at:Date.now()};S().srs[k]=[-1,9e9,Date.now()];delete PHR[k];save();const y=$('#main').scrollTop;c.draw();$('#main').scrollTop=y;toast('Đã bỏ câu này khỏi sổ lỗi.')},
  async fplay(e,b){const lab=t=>{if(b.isConnected)b.lastChild.textContent=t};if(b.dataset.on){hush();b.dataset.on='';lab('Nghe hết');return}const q=c.seq();b.dataset.on=1;lab('Dừng');for(const x of[...document.querySelectorAll('[data-fk]')]){if(q!==c.seq()||!b.isConnected)break;document.querySelectorAll('[data-fk]').forEach(y=>y.classList.toggle('on',y===x));x.scrollIntoView({block:'nearest'});await say(x.dataset.fk);if(q===c.seq())await new Promise(r=>setTimeout(r,450))}document.querySelectorAll('[data-fk]').forEach(y=>y.classList.remove('on'));b.dataset.on='';lab('Nghe hết')}};
-return{A,use,is:s=>s.k==='use'||s.k==='rec',draw:s=>s.k==='use'?[usev(s),usef(s)]:[recv(s),recf(s)],box,res,fixOf,best,way,alts,ht,ax,sk,page,keepFix,fixes,go,name:k=>NM[k.slice(0,3)],t:{has,sim,judge,let_,getU,favs,build,idx}}}
+return{A,use,is:s=>s.k==='use'||s.k==='rec',draw:s=>s.k==='use'?[usev(s),usef(s)]:[recv(s),recf(s)],box,res,fixOf,best,way,alts,ht,slo,SLOW,ax,sk,page,keepFix,fixes,go,name:k=>NM[k.slice(0,3)],t:{has,sim,judge,let_,getU,favs,build,idx}}}
