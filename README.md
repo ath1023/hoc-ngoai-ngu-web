@@ -5,7 +5,7 @@ Hai app web tĩnh cho người Việt, chạy trên GitHub Pages: https://ath102
 - `tieng-anh/`: Speak English B2–C2
 - `tieng-trung/`: Nói tiếng Trung HSK 1-4
 
-Tiến độ học nằm trong trình duyệt của người dùng, không gửi lên máy chủ nào. Trò chuyện với AI chỉ có trong bản chạy trên Claude.
+Tiến độ học nằm trong trình duyệt của người dùng, không gửi lên máy chủ nào. Trò chuyện với AI chỉ có trong bản chạy trên Claude, trừ Mia ở app tiếng Anh: bản web dùng Google Gemini với key của người dùng, nên nội dung chat được gửi tới Google.
 
 - `tieng-trung/` do `xuat-ban.py` tạo ra từ kho nguồn. Đừng sửa tay trong đó.
 - `tieng-anh/` sửa thẳng ở đây, `xuat-ban.py` không ghi đè. Bố cục và cách sửa: [docs/bo-cuc-tieng-anh.md](docs/bo-cuc-tieng-anh.md).

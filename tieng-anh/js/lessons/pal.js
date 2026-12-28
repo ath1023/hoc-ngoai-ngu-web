@@ -13,7 +13,7 @@ Promise.all([use('db'),use('user')]).then(async([db,user])=>{const id=db&&user&&
  d.onSnapshot(s=>{if(s.metadata?.fromCache)return;palDb=d;const r=palMix(s.exists?JSON.parse(JSON.stringify(s.data())):{},{}),o=palSig(PAL);PAL=palMix(PAL,r);if(palSig(PAL)!==palSig(r))palPut();else if(palSig(PAL)!==o)try{localStorage.setItem(PKEY,JSON.stringify(PAL))}catch{}
   const c=view.chat;if(palSig(PAL)!==o&&c?.pal&&!c.w&&!c.fin){c.log=palMix({x:PAL.x,log:c.log},PAL).log;chat()}},()=>{})}).catch(()=>{});
 
-const PHI=['Finally! I was about to file a missing person report.','Hey, you. Got any gossip, or should I make some up?','Oh, look who remembered I exist. What’s up?'],palOn=()=>!!window.claude?.use;
+const PHI=['Finally! I was about to file a missing person report.','Hey, you. Got any gossip, or should I make some up?','Oh, look who remembered I exist. What’s up?'],palOn=()=>!!window.claude?.use/*WEB*/||GEM.on()/*/WEB*/;
 /* Mia nói tối đa 3 câu và chỉ hỏi 1 câu, kể cả khi Claude lỡ viết dài hơn. Trả về các câu được giữ */
 const palSents=t=>String(t||'').trim().replace(/([.!?…]+["”’')]*)\s+(?=["“‘']?\p{Lu})/gu,(m,x,i,s)=>/\b(Mr|Mrs|Ms|Dr|St|vs|[ap]\.m)\.$/i.test(s.slice(0,i+1))?m:x+'\n').split('\n');
 const palKeep=l=>{const q=l.findIndex(x=>/\?/.test(x));return l.slice(0,Math.min(3,q<0?3:q+1))};
@@ -72,7 +72,7 @@ Check their last message and always rewrite the whole of it in two ways, even wh
 /* open: Mia nhắn trước (chào lại hoặc mở chủ đề). Không có open: trả lời tin cuối và xem lại tiếng Anh của tin đó */
 async function palTurn(open){const c=view.chat;if(c.w)return;c.w=1;c.e='';c.hl=0;c.open=open||'';c.sent=1;chat();const u=open?null:c.log.at(-1);let a=null;
  const early=t=>{if(a||view.chat!==c||!/"vi"\s*:/.test(t))return;const en=palCut(loose(t)?.en).en;if(!en)return;a={r:'a',en,part:1,t:Date.now()};c.log.push(a);chat()};
- try{const r=await ask(PALASK(c,open),true,early),{en,vi}=palCut(r.en,r.vi);if(!en)throw Error('Claude’s answer was empty. Please try again.');
+ try{const r=/*WEB*/GEM.on()?await GEM.ask(PALASK(c,open),early):/*/WEB*/await ask(PALASK(c,open),true,early),{en,vi}=palCut(r.en,r.vi);if(!en)throw Error('Claude’s answer was empty. Please try again.');
   /* Đã xóa lịch sử trong lúc chờ thì bỏ câu trả lời này */if(PAL.x>c.at)return;
   if(u)palTwo(u,r);if(!a)c.log.push(a={r:'a',en,t:Date.now()});delete a.part;Object.assign(a,{en,vi:String(vi||''),hint:arr(r.hint).filter(h=>h.en).slice(0,3)});
   const now=Date.now();if(u)PAL.mem.push(...arr(r.mem).filter(m=>typeof m==='string'&&m.trim()).slice(0,2).map((m,i)=>({en:m.trim().slice(0,140),t:now+i})));

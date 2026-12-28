@@ -42,6 +42,10 @@ Sửa tệp nào trong `js/` hay `data/` thì chạy `node tieng-anh/tools/goi.j
 
 ## Chat với Mia (12/2026)
 
-Người bạn AI để trò chuyện mọi chủ đề: `js/lessons/pal.js`, có tab Chat riêng (`js/pages/chat.js`). Bấm tab là vào thẳng chat. Mia nói tối đa 3 câu, hỏi tối đa 1 câu, dưới mỗi tin của bạn có hai câu gợi ý: Casual (khẩu ngữ) và Natural (đúng ngữ pháp, tự nhiên hơn), lưu câu sai vào thẻ ôn, nhớ chuyện cũ (60 tin gần nhất, 40 điều đáng nhớ). Chỉ chạy khi mở app trong Claude; ngoài Claude nút chỉ báo như vậy.
+Người bạn AI để trò chuyện mọi chủ đề: `js/lessons/pal.js`, có tab Chat riêng (`js/pages/chat.js`). Bấm tab là vào thẳng chat. Mia nói tối đa 3 câu, hỏi tối đa 1 câu, dưới mỗi tin của bạn có hai câu gợi ý: Casual (khẩu ngữ) và Natural (đúng ngữ pháp, tự nhiên hơn), lưu câu sai vào thẻ ôn, nhớ chuyện cũ (60 tin gần nhất, 40 điều đáng nhớ). Trong Claude, Mia dùng Claude.
+
+Ở bản web, Mia dùng Google Gemini (`js/lessons/gemini.js`). Người học tự dán key miễn phí ở tab Chat; key chỉ nằm trong localStorage `noi-tieng-anh-gemini` của máy đó, không vào file sao lưu. Tên model ở `ML` trong tệp này: model đầu hết lượt hoặc bận thì thử model sau. Các phần AI khác (đóng vai, chấm bài) vẫn chỉ chạy trong Claude.
+
+Đoạn chỉ dành cho bản web đặt giữa `/*WEB*/` và `/*/WEB*/`; `ban-claude.js` bỏ các đoạn này và cả `gemini.js` khi dựng bản Claude.
 
 Cập nhật bản trong Claude: `node tieng-anh/tools/ban-claude.js <thư mục trống>`, rồi đưa các tệp trong đó lên artifact. Tệp tiếng `a2/`, `a3/` không đổi thì không cần đưa lại.
