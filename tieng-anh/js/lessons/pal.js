@@ -17,9 +17,9 @@ Promise.all([use('db'),use('user')]).then(async([db,user])=>{const id=db&&user&&
 const PTOP=[['Surprise me','something fun, odd or thought-provoking of your choice, not one you talked about recently'],['My day','how their day is really going'],['Movies and music','movies, shows or music'],['Food','food, cooking or a craving'],['Love and dating','love, crushes, dating or marriage'],['Work drama','work, coworkers and bosses'],['Travel dreams','places they want to see'],['Family','family and growing up'],['Money','money, saving and spending'],['Hot takes','a playful, harmless opinion people love to argue about'],['Deep talk','a big question about life, fear, change or happiness'],['Just venting','whatever is bothering them; listen first, no quick advice']];
 const PHI=['Hey, you! I was hoping you’d show up. So, what’s going on with you today?','Hey! Good timing, I’m in the mood to talk. What’s new?','There you are! Okay, tell me one good thing and one annoying thing from today.'];
 const palOn=()=>!!window.claude?.use;
-const palCard=()=>grp('heart','Chat with a friend','',scene('chat','Chat with Mia',palOn()?PAL.log.length?'Pick up where you left off':'Talk about anything. She fixes your English as you go':'Works when you open this app in Claude','pal'));
+const ptopics=dis=>`<div class="ptp">${PTOP.map((t,i)=>`<button class="chp" data-a="palt" data-n="${i}" ${dis?'disabled':''}>${t[0]}</button>`).join('')}</div>`;
 /* Phần dưới cuộc chat: các chủ đề, hiện lúc mới vào hoặc khi bấm New topic */
-const palFoot=c=>c.w||c.fin||!(c.tp||!c.log.some(m=>m.r==='u'&&m.t>=c.at))?'':`<div class="tip"><h3>Talk about…</h3><div class="ptp">${PTOP.map((t,i)=>`<button class="chp" data-a="palt" data-n="${i}">${t[0]}</button>`).join('')}</div></div>`;
+const palFoot=c=>c.w||c.fin||!(c.tp||!c.log.some(m=>m.r==='u'&&m.t>=c.at))?'':`<div class="tip"><h3>Talk about…</h3>${ptopics()}</div>`;
 const palTop=c=>`<div class="ctr palh"><p class="dim sm">Mia is an AI friend. Write in English, and use Vietnamese when you get stuck. Your chats are saved ${palDb?'to your Claude account':'on this device'}.</p>${PAL.log.length>1?sv('Delete our chats','palx',{i:'x'}):''}</div>`;
 const PALASK=(c,open)=>{const lv=LVL[S.set.lv]||LVL.c1,d=new Date,h=c.log.slice(-30).map(m=>(m.r==='a'?'MIA: ':'FRIEND: ')+m.en).join('\n'),mem=PAL.mem.map(m=>'- '+m.en).join('\n');
  return`You are Mia, chatting by text with your best friend, a Vietnamese adult who is improving their English (CEFR B2, aiming for C2). You two are close: relaxed, honest, funny, warm.
@@ -53,10 +53,11 @@ async function palTurn(open){const c=view.chat;if(c.w)return;c.w=1;c.e='';c.hl=0
  catch(e){c.w=0;if(a){delete a.part;c.open='';toast('Mia’s notes on that message didn’t arrive. You can keep talking.')}else c.e=e.message;palSave(c);if(view.chat===c)chat()}}
 let palXT=0;
 Object.assign(A,{
- pal(){if(!palOn()){toast('Mia needs Claude. Open this app in Claude to chat with her.');return}hush();S.start||=Date.now();const l=PAL.log.map(m=>({...m})),last=l.at(-1),at=Date.now(),c=view.chat={title:'Mia',role:'',pal:1,log:l,vi:0,at,tab:'me',sd:1};
-  if(!last){c.log.push({r:'a',en:PHI[at%PHI.length],t:at});chat(true);auto(c.log[0].en);return}
+ /* q: vào thẳng một chủ đề nên bỏ câu chào */
+ pal(_,el,q){if(!palOn()){toast('Mia needs Claude. Open this app in Claude to chat with her.');return}hush();S.start||=Date.now();const l=PAL.log.map(m=>({...m})),last=l.at(-1),at=Date.now(),c=view.chat={title:'Mia',role:'',pal:1,log:l,vi:0,at,tab:'me',sd:1};
+  if(q)return;if(!last){c.log.push({r:'a',en:PHI[at%PHI.length],t:at});chat(true);auto(c.log[0].en);return}
   if(last.r==='u'){c.e='Mia hasn’t answered your last message yet.';chat(true);return}
   chat(true);if(at-last.t>216e5)palTurn('It has been a while since your last chat, so say hi again. If it fits, follow up on something they told you before.')},
- palt({n}){palTurn(`Your friend wants to talk about ${PTOP[n][1]}. Start that topic the way a close friend would, with your own thought or a fun question.`)},
+ palt({n}){if(!view.chat?.pal)A.pal(0,0,1);if(!view.chat)return;palTurn(`Your friend wants to talk about ${PTOP[n][1]}. Start that topic the way a close friend would, with your own thought or a fun question.`)},
  paln(){view.chat.tp^=1;chat()},
  palx(_,el){const c=view.chat;if(c.w)return;if(Date.now()-palXT>5000){palXT=Date.now();el.lastChild.textContent='Tap again to delete everything';return}palXT=0;hush();PAL={x:Date.now(),log:[],mem:[]};palPut();view.chat=null;chat();draw();toast('Your chats with Mia are deleted.')}});
