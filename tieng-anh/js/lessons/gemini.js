@@ -23,8 +23,9 @@ const GEM=(()=>{
  <ol style="margin:10px 0 12px;padding-left:22px;display:grid;gap:8px"><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Google AI Studio</a> and sign in with your Google account.</li><li>Create an API key and copy it. To keep it free, don’t turn on billing for its project.</li><li>Paste the key here.</li></ol>
  <form data-f="gkey"><label class="vh" for="gk">Your Gemini API key</label><input type="text" id="gk" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your key"><button class="btn"><span>Connect</span></button></form><div class="note" id="gke" role="alert" style="margin-top:12px" hidden></div></section>
  <div class="note">Your key stays in this browser. On the free plan, Google can use your chats to improve its products, so don’t share anything private with Mia.</div></div>`;
- const row=f=>f('Mia',key?`<p class="dim">Mia runs on Google Gemini with your own key. On the free plan, Google can use your chats to improve its products.</p>${sv('Remove or change the key','gemx',{i:'x'})}`:`<p class="dim">Chat with Mia for free with a Google Gemini key.</p>${sv('Set up Mia','gemx',{i:'mic'})}`);
- A.gemx=()=>{put('');view.set=0;shut();view.tab='talk';view.sub_t='g';draw(1)};
+ /* Tab Speak đã bỏ, key không còn dùng: ai từng lưu key thì có nút gỡ */
+ const row=f=>key?f('Gemini key',`<p class="dim">The chat with Mia is gone, so this app no longer uses your key.</p>${sv('Remove the key','gemx',{i:'x'})}`):'';
+ A.gemx=()=>{put('');settings();toast('Your key is removed.')};
  F.gkey=async()=>{const i=$('#gk'),k=i.value.trim(),e=$('#gke'),b=$('form[data-f=gkey] .btn'),say=m=>{e.textContent=m;e.hidden=!m};if(b.disabled)return;if(!k){say('Paste your key first.');return}
   /* key chỉ gồm chữ ASCII không dấu cách; khác đi là chép nhầm, và trình duyệt cũng không gửi được */if(!/^[\x21-\x7e]+$/.test(k)){say('That doesn’t look like a key. Copy it again.');return}
   say('');b.disabled=true;b.firstChild.textContent='Checking…';try{await check(k);put(k);if(i.isConnected)A.pal()}catch(x){say(x.message)}finally{b.disabled=false;b.firstChild.textContent='Connect'}};

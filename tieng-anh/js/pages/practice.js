@@ -1,4 +1,4 @@
-/* Trang Practice: chia theo kỹ năng. Phần nói nằm ở tab Speak (speak.js) */
+/* Trang Practice: chia theo kỹ năng */
 /* 18 hội thoại không thuộc bài nào, xếp theo nhóm của tình huống AI */
 const storyList=()=>uniq(TALK.map(t=>t[0]),x=>x).map(g=>{const l=TALK.map((t,i)=>[t,i+1]).filter(x=>x[0][0]===g);return lz(esc(g),`${l.filter(x=>S.done['vt'+x[1]]).length}/${l.length} done. ${esc(l.slice(0,2).map(x=>ENT[x[1]-1]).join(', '))}…`,()=>l.map(([t,n])=>stop('vt'+n,n,ENT[n-1],t[3])).join(''))}).join('');
 const EXS={

@@ -41,7 +41,7 @@ Object.assign(A,{
  rvp({n}){hush();view.rvp=n;view.fq='';draw(1)},ffl({n}){hush();view.ff=n;view.fall=0;draw(1)},fvall(){view.fall=1;draw()},fvi(){view.fhd=!view.fhd;draw()},
  async fvplay(){if(fvOn){hush();return}const l=$$('#fvl [data-fk]');if(!l.length)return;fvOn=1;fvBtn();
   await saySeq(l.map(e=>e.dataset.fk),i=>{l.forEach((e,j)=>e.classList.toggle('on',i===j));if(i>=0)l[i].scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})});l.forEach(e=>e.classList.remove('on'));fvOn=0;fvBtn()},
- fvgo(){const l=favs().filter(x=>favG(x)==='l');if((view.ff||'a')==='l'||l.length===favN()){const g=rot('fvl',l.map(x=>x.k),1)[0];if(g)favOpen(g);return}runDrill('fav')},
+ fvgo(){const l=favs().filter(x=>favHas(x)&&favG(x)==='l');if((view.ff||'a')==='l'||l.length===favN()){const g=rot('fvl',l.map(x=>x.k),1)[0];if(g)favOpen(g);return}runDrill('fav')},
  fvopen({k}){favOpen(k)}});
 let fvOn=0;const fvBtn=()=>{const b=$('[data-a=fvplay]');if(b)b.innerHTML=`${ic(fvOn?'stop':'head')}<span>${fvOn?'Stop':'Play all'}</span>`};
 
@@ -59,7 +59,9 @@ function favLes(k){const t=k[0],id=k.slice(2);try{
 /* ---------- Trang danh sách ---------- */
 const favG=x=>/^[wikf]/.test(x.k)?'w':x.k[0]==='s'?'s':/^[GY]/.test(x.k)?'g':'l';
 const onFav=()=>view.tab==='rv'&&view.rvp==='f';
-const favHas=x=>{const t=x.k[0];return'wik'.includes(t)?!!CARD[x.k]:t==='G'?!!gob2(x.k.slice(2)):t==='Y'?!!sndOf(x.k.slice(2)):t==='s'||t==='f'?true:!!favLes(x.k)};
+/* Mục thuộc phần nói đã bỏ: vẫn lưu, chỉ không hiện */
+const favTalk=k=>/^(O:|L:l\d|E:(p|1|xs):)/.test(k)||k[0]==='D'&&SAYD.includes(k.slice(2));
+const favHas=x=>{const t=x.k[0];if(favTalk(x.k))return false;return'wik'.includes(t)?!!CARD[x.k]:t==='G'?!!gob2(x.k.slice(2)):t==='Y'?!!sndOf(x.k.slice(2)):t==='s'||t==='f'?true:!!favLes(x.k)};
 const gob2=k=>{try{return gob(k)}catch{return null}};
 /* Chữ để tìm trong một mục */
 const favTx=x=>{const t=x.k[0],id=x.k.slice(2),c=CARD[x.k];return c?[c.en,c.vi,c.df]:t==='G'?[gob2(id)?.t,gob2(id)?.x]:t==='Y'?[sndOf(id)?.[0]]:t==='s'||t==='f'?[id,x.v]:favLes(x.k)||[]};
@@ -67,7 +69,7 @@ const favSen=x=>{const en=x.k.slice(2),p=CARD['p:'+en],vi=x.v||CARD[x.k]?.vi||p?
 const favWord=x=>{const c=CARD[x.k],k=wkey(sayOf(c));return`<div class="fvw" data-fk="${esc(k)}">${trow(c.en,c.ipa,c.fv?x.p||'':posOf(c.pos),view.fhd?'':c.df,view.fhd?'':c.vi,k)}${pvl(c)}</div>`};
 const favGram=x=>{const id=x.k.slice(2);if(x.k[0]==='Y'){const s=sndOf(id);return hgd(lz(s[0],'',s[1]),x.k)}const g=gob2(id);return hgd(lz(esc(g.t),'',()=>`${gbox(g)}${btn(S.done[id]?'Learn again':'Learn this','go',{i:S.done[id]?'retry':'next',g:1,at:`data-id="${id}"`})}`),x.k)};
 const favRow=x=>{const[i,t,s]=favLes(x.k),id=x.k.slice(2);return`<div class="hrw">${scene(ICON[i]?i:'book',esc(t),esc(s),'fvopen',`data-k="${esc(x.k)}"`,S.done[id]?1:0)}${ht(x.k)}</div>`};
-const FGR=[['w','book','Words and idioms',favWord],['s','cup','Sentences',favSen],['g','star','Grammar and sounds',favGram],['l','egg','Lessons and talks',favRow]];
+const FGR=[['w','book','Words and idioms',favWord],['s','cup','Sentences',favSen],['g','star','Grammar and sounds',favGram],['l','egg','Lessons',favRow]];
 function favList(){const f=view.ff||'a',q=fold((view.fq||'').trim()),all=favs().filter(favHas),l=all.filter(x=>(f==='a'||favG(x)===f)&&(!q||favTx(x).some(y=>fold(y).includes(q)))),M=view.fall?1e9:f==='a'?20:60;
  if(!all.length)return`<div class="tip fve"><h3>Nothing saved yet</h3><p>Tap the heart next to any word, sentence, grammar point, conversation or lesson. It will wait for you here, on every device where you use this app.</p><div class="acc l">${sv('Browse words','fvto',{i:'look',at:'data-n="w"'})}${sv('Browse sentences','fvto',{i:'chat',at:'data-n="m"'})}</div></div>`;
  if(!l.length)return`<div class="note">${q?'Nothing found in your favorites. Try another word.':'Nothing here yet. Tap a heart to add something.'}</div>`;
