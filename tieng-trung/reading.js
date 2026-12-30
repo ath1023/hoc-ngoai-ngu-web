@@ -15,7 +15,7 @@ let D=null,wait=null,seq=0,tick=0;
 const load=()=>D?Promise.resolve(D):wait??=fetch('read.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{for(const p in d.A){AUDIO[p]=d.A[p];for(const t of d.A[p])AT[t]??=p}return D=d}).catch(e=>{wait=null;throw e});
 const sec=r=>{const w=parseInt(r[0]);return Math.min(LVS.length-1,w<9?0:w<17?1:2)},lv=id=>sec([id]);
 const best=id=>c.S().rd?.[id],xbest=id=>c.S().mk?.[id];
-const put=(f,id,v)=>{const S=c.S(),o=S[f]??={};if(!(o[id]>=v))o[id]=v;c.act();c.save()};
+const put=(f,id,v)=>{const S=c.S(),o=S[f]??={};if(!(o[id]>=v))o[id]=v;S.xt=c.today();c.act();c.save()};
 const nh=t=>(t.join('').match(/\p{Script=Han}/gu)||[]).length;
 // Từ trong câu bấm được để xem nghĩa
 const tz=t=>{const o=[];let pv='';for(const[h,p]of t){const x=p==='_'?'<span class="gap" role="img" aria-label="chỗ trống"></span>':p?`<button data-a="rdw" data-w="${h}" data-p="${p}">${c.syw(h,p)}</button>`:`<span data-np${c.puk(pv)}>${h}</span>`;pv=p;if(!p&&o.length)o[o.length-1]=`<span class="g">${o[o.length-1]}${x}</span>`;else o.push(x)}return`<div class="zh" lang="zh">${o.join('')}</div>`};

@@ -233,3 +233,20 @@ form .btn{margin:0;min-height:52px;border-radius:18px;box-shadow:0 4px 0 var(--l
 .gre{transition:background .15s,box-shadow .15s}.gre{margin-top:8px}.gre+.gre{margin-top:14px}
 .row.snr:not(.note){box-shadow:0 0 0 4px var(--snb),0 0 0 5.5px var(--line)}.nvl+.row{margin-top:6px}
 .ph.sc.snr{border-top-color:transparent}.ph.sc.snr .b{background:var(--card)}
+
+/* ---------- Các phần của bài, mục lục, việc hôm nay, từ liên quan, tự viết ---------- */
+.pts,.sbt{position:relative;left:calc(var(--sc)/-2);display:flex;gap:6px;max-width:640px;width:100%;margin:0 auto;padding:0 14px 8px;overflow-x:auto;scrollbar-width:none;flex:none}
+.pts::-webkit-scrollbar,.sbt::-webkit-scrollbar{display:none}
+.pts button{flex:1 0 auto;display:grid;gap:5px;justify-items:center;min-height:44px;padding:7px 9px 6px;border-radius:16px;background:var(--card);font-size:14px;font-weight:800;white-space:nowrap}
+.pts button>i{display:block;width:100%;min-width:26px;height:5px;border-radius:3px;background:var(--soft);overflow:hidden}.pts u{display:block;height:100%;background:var(--pk);border-radius:3px}
+.pts [aria-pressed=true]{background:var(--inv);color:var(--invt)}.pts [aria-pressed=true]>i{background:#80808080}
+.sbt button{flex:none;min-width:44px;min-height:44px;padding:6px 13px;border-radius:16px;font-size:14px;font-weight:700;white-space:nowrap;border:2px solid var(--line)}
+.sbt [aria-pressed=true]{border-color:var(--ink);background:var(--card)}.sbt .y{background:var(--oks)}.sbt .n{border-style:dashed;border-color:var(--dim)}
+.ptl{padding:4px 14px;gap:0}.ptl button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%;min-height:60px;padding:9px 0;border-radius:0}.ptl button+button{border-top:2px dotted var(--line)}
+.ptl i{width:40px;height:40px;border-radius:14px;background:var(--pk);color:#161616;display:grid;place-items:center;font:800 17px/1 "Baloo 2",Nunito,sans-serif}.ptl small{display:block;color:var(--dim);font-size:14px;line-height:1.45}.ptl small [lang=zh]{margin-right:5px;white-space:nowrap}
+.todo .bnow i{box-shadow:0 0 0 3px var(--edge)}.todo .bnow em{background:var(--inv);color:var(--invt)}#more{scroll-margin-top:12px}
+.rls{gap:14px}.rlg{display:grid;gap:8px}.rlg>b{font-size:14px;color:var(--dim)}.rlg>div{display:flex;flex-wrap:wrap;gap:8px}
+.rl{display:grid;justify-items:start;text-align:left;gap:1px;padding:8px 14px;border-radius:18px;background:var(--soft);min-height:44px;max-width:100%}.rl b{font-size:21px;line-height:1.25}.rl em{font:600 14px/1.3 var(--py);color:var(--hot)}.rl span{font-size:14px;line-height:1.35}
+.wta{width:100%;border:3px solid var(--line);border-radius:22px;background:var(--card);color:inherit;padding:12px 16px;font-family:inherit;font-size:20px;line-height:1.6;resize:vertical}.wrt{font-size:21px;margin:0;overflow-wrap:anywhere}
+.wks{display:flex;flex-wrap:wrap;gap:8px}.wks span{border:2px dashed var(--line);border-radius:14px;padding:4px 10px;font-size:14px}.wks .y{border-style:solid;border-color:var(--pk);background:var(--oks)}
+.mis{display:grid;gap:10px}.mis .tabs button{background:var(--card);min-height:44px}
