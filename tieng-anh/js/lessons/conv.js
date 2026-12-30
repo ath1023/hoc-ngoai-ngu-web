@@ -37,34 +37,46 @@ const cvBtns=s=>`<div class="acc"><button class="pl wide" data-a="cvp">${ic(s.on
 const cvRow=x=>[x.r==='A'?'A':'B',String(x.en),String(x.vi||''),arr(x.alt).filter(y=>y.en).slice(0,3).map(y=>[String(y.en),String(y.vi||'')]),{s:String(x.s||'').slice(0,30),...(x.bad&&toks(String(x.bad)).join(' ')!==toks(String(x.en)).join(' ')?{b:String(x.bad),w:String(x.why||'')}:{})}];
 /* Bước học và tab Example trong AI talk dùng chung các nút này */
 const cvS=()=>view.les?cur():view.chat?.ex,cvDraw=()=>view.les?les():chat(),cvd=()=>cvD(view.les?cur():view.chat);
-const cvBody=k=>{const d=CONV[k];return`<div class="exs">${d.l.map(x=>`<div class="eg"><p>${x[0]}: ${mkT(x[1],d)}</p><p>${esc(x[2])}</p>${ps(x[1],x[2],ckey(d,x))}</div>${x[3]?`<div class="alt">${x[3].map(y=>altRow(y,d)).join('')}</div>`:''}`).join('')}</div><div class="x2">${btn('Practice','go',{i:'next',g:1,at:`data-id="v${k}"`})}${btn('Role-play','cvr',{i:'chat',g:1,at:`data-id="${k}"`})}</div>`};
+const cvBody=k=>{const d=CONV[k];return`<div class="exs">${d.l.map(x=>`<div class="eg"><p>${x[0]}: ${mkT(x[1],d)}</p><p>${esc(x[2])}</p>${ps(x[1],x[2],ckey(d,x))}</div>${x[3]?`<div class="alt">${x[3].map(y=>altRow(y,d)).join('')}</div>`:''}`).join('')}</div>${btn('Practice','go',{i:'next',g:1,at:`data-id="v${k}"`})}`};
 const cvMine=d=>d.l.map((x,i)=>[x,i]).filter(([x,i])=>i&&x[0]===cvMe(d)),CKEY=Object.keys(CONV);
-const cvAll=cut=>CKEY.filter(k=>k!==cut).flatMap(k=>cvMine(CONV[k]).map(([x])=>x[1])).filter(x=>nw(x)>=5&&nw(x)<=20&&!GENR.test(x));
 const bareP=s=>s.replace(/^[^\w']+|[^\w']+$/g,'');
 Object.assign(Q,{
- /* Người kia nói, chọn câu đáp lại; đáp án là câu mẫu hoặc một cách nói khác */
- cr:(k,i)=>{const d=CONV[k],p=d.l[i-1],x=d.l[i],a=cut([[x[1],x[2]],...(x[3]||[])],1)[0];return mc({t:'rep',h:'What would you say?',sub:'Choose the reply that fits',ln:p[1],lv:p[2],lk:ckey(d,p),op:[a[0],...cut(cvAll(k),3)],fb:{s:a,say:a[0]===x[1]?ckey(d,x):a[0]}})},
- ch:(k,i)=>{const d=CONV[k],x=d.l[i];return mc({t:'hear',h:'Listen. What does it mean?',sub:'Tap play to hear it again',say:ckey(d,x),op:[x[2],...cut(d.l.filter(y=>y!==x),3).map(y=>y[2])],fb:{s:[x[1],x[2]],say:ckey(d,x)}})},
  /* Nghe câu trong hội thoại, gõ 2 từ còn thiếu */
  cg:(k,i)=>{const d=CONV[k],x=d.l[i],w=x[1].split(' '),c=shuf(w.map((_,j)=>j)).find(j=>j>0&&j<w.length-1&&/^[a-z']+$/i.test(w[j])&&/^[a-z']+[.,?!]?$/i.test(w[j+1])&&(w[j]+w[j+1]).length>=7);if(c===undefined)return null;const a=bareP(w[c]+' '+w[c+1]);return{k:'ti',h:'Listen and fill the gap',sub:x[2],aud:ckey(d,x),q:x[1].replace(a,'___'),ans:[a],ph:'Type the 2 missing words',v:'',ok:null,fb:{s:[x[1],x[2]],say:ckey(d,x)},fbs:ckey(d,x)}}});
-/* Nghe trước, đọc sau, rồi nói phần của mình */
-const cvSteps=k=>[{k:'cl',c:k,on:-1,p:null,o:shuf([0,1,2])},{k:'cv',c:k,on:-1,vi:1,op:[]},{k:'role',c:k,i:0,r:null,log:[]}];
-function convLesson(k){const d=CONV[k],[a,b,r]=cvSteps(k),m=shuf(cvMine(d).map(x=>x[1])),all=shuf(d.l.map((_,i)=>i)),j=cvMine(d).map(x=>x[0]).find(x=>hardOK([x[1]]));
- return[a,b,...m.slice(0,3).map(i=>Q.cr(k,i)),Q.ch(k,all[0]),...all.map(i=>Q.cg(k,i)).filter(Boolean).slice(0,2),...(j?[Q.hard(j[1],j[2])]:[]),r,{...cvSteps(k)[2],sw:1},{k:'end',d:0}]}
+/* Nghe trước, đọc sau, rồi tự nói về mình */
+/* Một hội thoại có 1 hoặc nhiều câu hỏi nghe hiểu */
+const cvQs=d=>Array.isArray(d.q[0])?d.q:[d.q],cvQ0=d=>cvQs(d).map(()=>({o:shuf([0,1,2]),p:null}));
+const cvSteps=k=>[{k:'cl',c:k,on:-1,q:cvQ0(CONV[k])},{k:'cv',c:k,on:-1,vi:1,op:[]},{k:'you',c:k,v:'',r:null,ok:null}];
+function convLesson(k){const d=CONV[k],[a,b,y]=cvSteps(k),all=shuf(d.l.map((_,i)=>i)),j=cvMine(d).map(x=>x[0]).find(x=>hardOK([x[1]]));
+ return[a,b,...all.map(i=>Q.cg(k,i)).filter(Boolean).slice(0,2),...(j?[Q.hard(j[1],j[2])]:[]),y,{k:'end',d:0}]}
 const nextV=()=>{const seen=k=>S.done['v'+k],l=CKEY.filter(k=>S.done[k]);return cut(l.filter(k=>!seen(k)),1)[0]||cut(CKEY.filter(k=>!seen(k)&&/^[th]/.test(k)),1)[0]||cut(CKEY,1)[0]};
 Object.assign(STEP,{
- cl(s){const d=CONV[s.c],q=d.q,dn=s.p!=null;return{b:`${say2('listen',esc(cvT(s.c)),dn?'Next, read it and see other ways to say each line':'Listen to the whole conversation first, then answer')}<div class="tip cvq">${cvBtns(s)}</div><div class="cvd" aria-hidden="true">${d.l.map((x,i)=>`<i class="${x[0]===cvMe(d)?'me':''} ${s.on===i?'on':''}"></i>`).join('')}</div></div><h3>${esc(q[0])}</h3>${opts({op:q.slice(1),o:s.o,p:s.p},'cvq')}`,f:{t:dn?'Read the conversation':'Answer to continue',dis:!dn,skip:!dn}}},
+ cl(s){const d=CONV[s.c],qs=cvQs(d);if(s.q?.length!==qs.length)s.q=cvQ0(d);/* bài học dở từ bản cũ */const dn=s.q.every(q=>q.p!=null);return{b:`${say2('listen',esc(cvT(s.c)),dn?'Next, read it and see other ways to say each line':'Listen to the whole conversation first, then answer')}<div class="tip cvq">${cvBtns(s)}</div><div class="cvd" aria-hidden="true">${d.l.map((x,i)=>`<i class="${x[0]===cvMe(d)?'me':''} ${s.on===i?'on':''}"></i>`).join('')}</div></div>${qs.map((q,j)=>`<h3>${esc(q[0])}</h3>${opts({op:q.slice(1),o:s.q[j].o,p:s.q[j].p},'cvq',`data-q="${j}"`)}`).join('')}`,f:{t:dn?'Read the conversation':qs.length>1?`Answer all ${qs.length} questions`:'Answer to continue',dis:!dn,skip:!dn}}},
  cv(s){return{b:`${say2('read',esc(cvT(s.c)),'Tap a line to hear it. The yellow lines are yours')}${cvBtns(s)}${sv(s.vi?'Hide meaning':'Show meaning','dvi',{i:'eye'})}</div>${cvLines(CONV[s.c],s)}`,f:{}}}});
 Object.assign(A,{
  async cvp(){const s=cvS(),d=cvd();if(s.on>=0){hush();s.on=-1;cvDraw();return}const st=()=>cvS()===s;await saySeq(d.l.map(x=>ckey(d,x)),i=>{if(!st())return;s.on=i;cvDraw();if(i>=0)$$('#over .ln')[i]?.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})});if(st()&&s.on!==-1){s.on=-1;cvDraw()}},
  cvo({n}){const s=cvS(),i=+n;s.op=s.op.includes(i)?s.op.filter(x=>x!==i):[...s.op,i];cvDraw()},
- cvq({n},el){const s=cur();if(s.p!=null)return;s.p=+n;const at=el.getBoundingClientRect();save(1);les();if(s.p===0)burst(at)},
+ cvq({q,n},el){const s=cur().q[q];if(s.p!=null)return;s.p=+n;const at=el.getBoundingClientRect();save(1);les();if(s.p===0)burst(at)},
  /* Đóng vai với Claude theo đúng hội thoại này */
  cvr({id}){const k=id,n=+k.slice(1);if(k[0]==='t')return A.sc({n:n-1});if(k[0]==='h')return A.hrp({n});if(k[0]==='c'&&wk(k).rp)return A.rp({id:k});const tab=exTab();if(view.les)A.lx();startChat(cvT(k),`the person who opens a conversation like this one: "${CONV[k].l[0][1]}" Stay in that setting`,CONV[k].l[0][1],{cv:k,tab,...(k[0]==='p'?{use:PAT[n-1].i.map(x=>x[0])}:k[0]==='d'?{use:[...words(n),...idioms(n)].map(x=>gen(CARD[x].en))}:{})})}});
 /* Vừa học xong bài thì vào thẳng phần tự nói, còn lại thì mở phần mẫu trước */
 const exTab=()=>view.les?.fin?'me':'ex';
 /* Nhóm hội thoại trong Look up */
 const CVG=[['d','Daily lessons','book'],['c','At work','bag'],['h','Everyday topics','cup'],['p','Sentence patterns','heart'],['t','Stories, problems and debates','star']];
+
+/* ---------- Now about you: câu hỏi mới cùng chủ đề, người học tự trả lời về chính mình ---------- */
+const youP=d=>(d.h||[]).slice(0,4);
+STEP.you=s=>{const d=CONV[s.c],[q,qv,a,av]=d.y,ty=s.ty||micBad;
+ const ask_=`<div class="ln"><div class="row"><p class="grow">${wrapw(q)}</p>${ps(q,qv)}</div>${s.sh||s.vi?`<p class="dim sm">${esc(qv)}</p>`:sv('Show meaning','yvi',{i:'eye'})}</div>`;
+ const tips=youP(d).length?`<p class="dim sm c">Try to use: ${youP(d).map(x=>`<b>${esc(x)}</b>`).join(', ')}</p>`:'';
+ if(!s.sh)return{b:`${say2('speak','Now about you','Answer in your own words, two or three sentences')}${ask_}${tips}${ty?`${micBad?`<div class="note">${MICNO}</div>`:''}<label class="vh" for="uv">Your answer</label><textarea id="uv" class="uv" placeholder="Type your answer">${esc(s.v)}</textarea>`:`${micbox('ymic')}<div class="ctr">${sv('Type instead','utype',{i:'pen'})}</div>`}`,go:()=>auto(q),f:ty?{t:'Done',a:'ychk',i:'check',skip:1}:{t:'Show an example',a:'ysh',i:'eye',skip:1}};
+ return{b:`${say2(s.v?'cheer':'right','Now about you',s.v?'Compare yours with this example':'Listen to one answer, then try your own')}${ask_}${s.v?`<div class="ln me"><p>${esc(s.v)}</p></div>`:''}<div class="tip wys"><div class="wy"><div><small class="dim">One possible answer</small><p><b>${mkT(a,d,wrapw)}</b></p><p class="dim sm">${esc(av)}</p></div>${ps(a,av,'','up')}</div></div><div class="acc l">${sv(s.v?'Try again':'Answer now','yagain',{i:'retry'})}${s.v&&!s.r&&!s.w?sv('Check mine with Claude','yai',{i:'chat'}):''}</div>${s.w?grading:s.r?review(s.r):''}${s.e?`<div class="note">${esc(s.e)}</div>`:''}`,f:{}}};
+const yDone=(s,x)=>{s.v=x.trim();s.ok=s.v?true:null;s.sh=1;save(1);les(true)};
+Object.assign(A,{
+ yvi(){cur().vi=1;les()},ysh(){noMic();yDone(cur(),'')},ychk(){noMic();yDone(cur(),$('#uv')?.value||'')},
+ ymic(){const s=cur();listen({long:1,start:()=>$('.mic')?.classList.add('on'),part:x=>{const h=$('#heard');if(h)h.textContent=x},done:x=>{if(view.les&&cur()===s)yDone(s,x)},fail:()=>les()})},
+ yagain(){hush();Object.assign(cur(),{sh:0,v:'',r:null,e:'',ok:null});les(true)},
+ async yai(){const s=cur(),[q]=CONV[s.c].y;s.w=1;s.e='';les();try{s.r=await ask(`${COACH}\nSpeaking practice. The learner was asked a personal question: "${q}"\nThe learner said (speech transcript, ignore punctuation): """${s.v.slice(0,1500)}"""\nJudge grammar, word choice and naturalness, and whether it answers the question. Return JSON only: {"level":"CEFR level of the answer","good":"one specific strength, in simple English","fix":[{"bad":"exact words","good":"better version","why":"short reason in simple English"${FIXVI}}] (up to 4),"better":"the learner's own answer, corrected: keep their idea and their words where they are right, 2-3 sentences","up":[{"en":"useful phrase from it","vi":"meaning in Vietnamese"}] (2 to 3)}`);s.r.sv=keepFix(s.r.fix)}catch(e){s.e=e.message}s.w=0;if(view.les&&cur()===s)les()}});
 
 /* ---------- Một tình huống, nhiều cách nói ---------- */
 for(const k in WAYS)WAYS[k].forEach(s=>s.w.forEach(([e,v])=>CARD['s:'+e]??={en:e,ipa:'',pos:'sentence',vi:v,ex:[]}));
@@ -80,7 +92,7 @@ function waySteps(key,cards){const rep=WREP.includes(key),all=WAYS[key].map((_,i
   if(i%3===2||i===l.length-1){const g=shuf(l.slice(i-i%3,i+1)),px=g.find(y=>wys(y).x);st.push(px?Q.wx(px):Q.wr(g[0]));if(g[1]){const w=cut(wys(g[1]).w.filter(w=>nw(w[0])<=18),1)[0];if(w)st.push(i%2?Q.prod('s:'+w[0]):Q.hear('s:'+w[0],l.flatMap(y=>wys(y).w.map(z=>'s:'+z[0]))))}if(g[2])st.push(Q.wr(g[2]))}});
  return st}
 STEP.way=s=>{const w=wys(s.x),key=s.x.slice(0,s.x.lastIndexOf('.')),rep=WREP.includes(key),n=WAYS[key].length;
- return{b:`${rep?say2('listen',esc(w.t),'Listen, then tap the mic and copy the speaker'):say2(s.sh?'right':w.b?'boss':'speak',esc(w.t),s.sh?`${w.w.length} good ways. Listen, then say each one`:w.b?'They say this. Answer out loud before you look':'What would you say? Try it out loud before you look')}${w.n?`<div class="note">${esc(w.n)}</div>`:''}${w.b?`<div class="ln"><div class="row"><p class="grow">${esc(w.b[0])}</p>${ps(w.b[0],w.b[1])}</div>${s.sh?`<p class="dim sm">${esc(w.b[1])}</p>`:''}</div>`:''}${w.x?`<div class="tip"><p class="dim sm">${s.sh?'Too direct':'Too direct. How can you say it better?'}</p><p class="bad">${esc(w.x)}</p></div>`:''}${s.sh?`${s.v?`<div class="ln me"><p>${esc(s.v)}</p></div>`:''}<div class="tip wys">${w.w.map(([e,v],i)=>`<div class="wy ${s.best===i?'on':''}"><div><p><b>${esc(e)}</b></p><p class="dim sm">${esc(v)}</p>${s.m[i]!=null?`<small class="pct ${s.m[i]>=70?'y':''}">${s.m[i]}% match</small>`:s.best===i?'<small class="pct y">Closest to yours</small>':''}</div>${ps(e,v,'','up')}${micBad?'':`<button class="pl s mc" data-a="wm" data-n="${i}" aria-label="Say this one">${ic('mic')}</button>`}</div>`).join('')}</div>${s.v?s.w?grading:s.r?review(s.r):sv('Check mine with Claude','wai',{i:'chat'}):''}${s.e?`<div class="note">${esc(s.e)}</div>`:''}${s.all&&n>1?`<details class="gx"><summary>See all ${n} situations</summary>${wyBody(WAYS[key])}</details>`:''}`:micBad?`<div class="note">${MICNO} Say your answer out loud, then tap the button below.</div>`:micbox('wmic')}`,
+ return{b:`${s.rd?say2('read',esc(w.t),w.w.length>1?`${w.w.length} good ways to say it. Tap one to hear it`:'Tap it to hear it'):rep?say2('listen',esc(w.t),'Listen, then tap the mic and copy the speaker'):say2(s.sh?'right':w.b?'boss':'speak',esc(w.t),s.sh?`${w.w.length} good ways. Listen, then say each one`:w.b?'They say this. Answer out loud before you look':'What would you say? Try it out loud before you look')}${w.n?`<div class="note">${esc(w.n)}</div>`:''}${w.b?`<div class="ln"><div class="row"><p class="grow">${esc(w.b[0])}</p>${ps(w.b[0],w.b[1])}</div>${s.sh?`<p class="dim sm">${esc(w.b[1])}</p>`:''}</div>`:''}${w.x?`<div class="tip"><p class="dim sm">${s.sh?'Too direct':'Too direct. How can you say it better?'}</p><p class="bad">${esc(w.x)}</p></div>`:''}${s.sh?`${s.v?`<div class="ln me"><p>${esc(s.v)}</p></div>`:''}<div class="tip wys">${w.w.map(([e,v],i)=>`<div class="wy ${s.best===i?'on':''}"><div><p><b>${esc(e)}</b></p><p class="dim sm">${esc(v)}</p>${s.m[i]!=null?`<small class="pct ${s.m[i]>=70?'y':''}">${s.m[i]}% match</small>`:s.best===i?'<small class="pct y">Closest to yours</small>':''}</div>${ps(e,v,'','up')}${s.rd||micBad?'':`<button class="pl s mc" data-a="wm" data-n="${i}" aria-label="Say this one">${ic('mic')}</button>`}</div>`).join('')}</div>${s.v?s.w?grading:s.r?review(s.r):sv('Check mine with Claude','wai',{i:'chat'}):''}${s.e?`<div class="note">${esc(s.e)}</div>`:''}${s.all&&n>1?`<details class="gx"><summary>See all ${n} situations</summary>${wyBody(WAYS[key])}</details>`:''}`:micBad?`<div class="note">${MICNO} Say your answer out loud, then tap the button below.</div>`:micbox('wmic')}`,
  go:()=>{const t=s.sh?w.w[0][0]:w.b?.[0];if(t)auto(t)},f:s.sh?{}:{t:'Show answers',a:'wsh',i:'eye',skip:1}}};
 Object.assign(A,{
  wsh(){const s=cur();noMic();s.sh=1;save(1);les(true)},
@@ -90,7 +102,7 @@ Object.assign(A,{
 
 /* ---------- Bài tập thêm ---------- */
 Object.assign(DR,{
- conv:['chat','Full conversation','Listen, answer, then play your part',()=>convLesson(nextV()).slice(0,-1)],
+ conv:['chat','Full conversation','Listen, answer, then read it',()=>convLesson(nextV()).slice(0,-1)],
  ways:['duo','Many ways to answer','One situation, several natural replies',()=>{const d=WKEY.filter(x=>S.done[x.split('.')[0]]),l=rot('wd',d.length>5?d:WKEY,5);return[...l.map(x=>({k:'way',x,v:'',r:null,m:{}})),...cut(l,4).map(x=>wys(x).x?Q.wx(x):Q.wr(x))]}],
  dict:['pen','Listen and write','New sentences with words you know',()=>{const l=rot('fr',fkeys(FK()),10);return l.map(Q.fd)}],
  dgap:['head','Listen and fill the gap','New sentences, type the missing part',()=>rot('fg',fkeys(FK()),10).map(Q.fg)],

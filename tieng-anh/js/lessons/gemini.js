@@ -24,7 +24,7 @@ const GEM=(()=>{
  <form data-f="gkey"><label class="vh" for="gk">Your Gemini API key</label><input type="text" id="gk" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your key"><button class="btn"><span>Connect</span></button></form><div class="note" id="gke" role="alert" style="margin-top:12px" hidden></div></section>
  <div class="note">Your key stays in this browser. On the free plan, Google can use your chats to improve its products, so don’t share anything private with Mia.</div></div>`;
  const row=f=>f('Mia',key?`<p class="dim">Mia runs on Google Gemini with your own key. On the free plan, Google can use your chats to improve its products.</p>${sv('Remove or change the key','gemx',{i:'x'})}`:`<p class="dim">Chat with Mia for free with a Google Gemini key.</p>${sv('Set up Mia','gemx',{i:'mic'})}`);
- A.gemx=()=>{put('');view.set=0;shut();view.tab='talk';draw(1)};
+ A.gemx=()=>{put('');view.set=0;shut();view.tab='talk';view.sub_t='g';draw(1)};
  F.gkey=async()=>{const i=$('#gk'),k=i.value.trim(),e=$('#gke'),b=$('form[data-f=gkey] .btn'),say=m=>{e.textContent=m;e.hidden=!m};if(b.disabled)return;if(!k){say('Paste your key first.');return}
   /* key chỉ gồm chữ ASCII không dấu cách; khác đi là chép nhầm, và trình duyệt cũng không gửi được */if(!/^[\x21-\x7e]+$/.test(k)){say('That doesn’t look like a key. Copy it again.');return}
   say('');b.disabled=true;b.firstChild.textContent='Checking…';try{await check(k);put(k);if(i.isConnected)A.pal()}catch(x){say(x.message)}finally{b.disabled=false;b.firstChild.textContent='Connect'}};

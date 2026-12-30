@@ -58,10 +58,9 @@ const useAll=()=>learned().flatMap(d=>SITS['d'+d.d].map((_,i)=>`d${d.d}.${i}`));
 DR.use=['mic','Say it with your words','A situation, and a word you know. Say one sentence',()=>useSteps(useAll(),8,1)];
 
 /* ---------- Ô trả lời của thẻ ôn ---------- */
-const recBox=s=>`${micBad?'':micbox('rcm',s.nt?esc(s.nt):'')}<form class="rcf" data-f="rck"><label class="vh" for="rcv">Your answer</label><input type="text" id="rcv" value="${esc(s.v||'')}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="${micBad?'Type your answer':'Or type your answer'}"><button class="btn">Check</button></form>${s.hn?'':`<div class="ctr">${sv('First letters','rch',{i:'bulb'})}</div>`}`;
-const recRes=s=>{if(!s.a)return'';const[c,t]=GRT[s.a.g],k=CARD[s.id];return`<div class="rcr ${c}"><b>${s.a.sp?'Right word, check the spelling':t}</b>${s.a.r?marks(s.a.r):''}<p class="sm">You said: ${esc(s.v)}</p>${s.a.r&&s.a.g!=='joy'?'<p class="dim sm">A different sentence with the same meaning is fine too. Grade it yourself below.</p>':''}</div>`};
+const recBox=s=>`<form class="rcf" data-f="rck"><label class="vh" for="rcv">Your answer</label><input type="text" id="rcv" value="${esc(s.v||'')}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Type your answer"><button class="btn">Check</button></form>${s.hn?'':`<div class="ctr">${sv('First letters','rch',{i:'bulb'})}</div>`}`;
+const recRes=s=>{if(!s.a)return'';const[c,t]=GRT[s.a.g],k=CARD[s.id];return`<div class="rcr ${c}"><b>${s.a.sp?'Right word, check the spelling':t}</b>${s.a.r?marks(s.a.r):''}<p class="sm">You wrote: ${esc(s.v)}</p>${s.a.r&&s.a.g!=='joy'?'<p class="dim sm">A different sentence with the same meaning is fine too. Grade it yourself below.</p>':''}</div>`};
 Object.assign(A,{
- rcm(){const s=cur();listen({start:()=>$('.mic')?.classList.add('on'),part:x=>{const h=$('#heard');if(h)h.textContent=x},done:x=>{if(!view.les||cur()!==s)return;const a=recall(s,x);s.v=x;if(a.g==='joy')return rcEnd(s,a);/* máy có thể nghe nhầm, nên cho nói lại hoặc sửa bằng tay trước khi lật */s.nt=`I heard “${x}”. Say it again, type it, or flip the card.`;les()},fail:()=>les()})},
  rch(){const s=cur();s.v=$('#rcv')?.value||s.v;s.hn=1;les()},
  rck(){const s=cur(),x=($('#rcv')?.value||'').trim();if(!x||s.sh)return;noMic();s.v=x;rcEnd(s,recall(s,x))},
  rvx(){startReview(0,fixes().map(k=>'m:'+k).filter(k=>CARD[k]).sort((a,b)=>(S.srs[a]?.[1]||0)-(S.srs[b]?.[1]||0)).slice(0,15))}});
