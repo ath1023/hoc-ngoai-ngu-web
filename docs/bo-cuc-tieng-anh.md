@@ -50,6 +50,7 @@ Phần Listen của mỗi bài ngày là một bài nghe 3–4 phút về đời
 - Thứ tự: nghe và làm 8–11 câu hỏi kiểu IELTS → chấm, nghe lại đúng chỗ có đáp án → lời bài và nút hiện nghĩa → Dictation, mỗi lượt 10 câu.
 - Mã: `js/lessons/story.js` (bước `ls` và `sd`). Dữ liệu: `data/listening/story.js`, cách đọc ghi ở đầu tệp mã. Mốc giây tính từ đầu bài.
 - Tiếng: `a4/st01.mp3`…`st12.mp3`, mỗi tệp là 7 bài của một tuần ghép liền (32 kbps, 24 kHz), bảng byte nằm ở đầu tệp dữ liệu, cùng kiểu với `audio-index.js`.
+- Bản Claude: một artifact chứa tối đa 256 MB, nên tiếng ở đó là `a4/stNN.mp4` (HE-AAC mono 12 kbps, mã hoá bằng `fdkaac -p 5 -b 12000 --moov-before-mdat`, mỗi bài một hộp mp4 rồi ghép liền). Bảng byte ở `tools/a4-claude.json`, `ban-claude.js` tự thay vào. Đổi tiếng một bài thì phải làm lại cả hai bản. Artifact chỉ còn trống khoảng 1 MB.
 - Thay một bài: sửa lời, nghĩa, câu hỏi trong tệp dữ liệu; nếu đổi tiếng thì ghép lại tệp tuần đó và sửa bảng byte. `kiem-tra.js` soát đủ 84 ngày: mốc giây tăng dần, đáp án nằm trong câu chứng cứ, câu chép khớp lời bài.
 
 ## Chat với Mia (12/2026)
