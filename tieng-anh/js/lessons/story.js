@@ -3,8 +3,8 @@
    STORY[d]: t tên, vi tên tiếng Việt, u trang gốc, n số giây, s câu [người nói, chữ, giây đầu, giây cuối, nghĩa],
    q câu hỏi ["g" điền, "c" chọn, "m" nối], qv nghĩa câu hỏi, dc câu dùng để chép [số câu, giây đầu, giây cuối, tên riêng cần gợi ý] */
 const stK=d=>h36('st:'+d);
-/* Tốc độ mặc định là nhanh, nút Medium (s.md) thì chậm lại. VOA (ls) đọc chậm nên cả hai mức đều nhanh hơn bản gốc; Short talk (lis) đọc ở tốc độ thường */
-const stSp=s=>s.k==='lis'?s.md?1:1.2:s.md?1.15:1.3;
+/* Tốc độ mặc định là nhanh; s.md 1 là Medium (chậm lại), 2 là Faster (nhanh hơn nữa). VOA (ls) đọc chậm nên cả ba mức đều nhanh hơn bản gốc; Short talk (lis) đọc ở tốc độ thường */
+const stSp=s=>(s.k==='lis'?[1.2,1,1.4]:[1.3,1.15,1.6])[+s.md||0];
 /* Khung nghe dùng chung cho Real story và Short talk. Short talk đổi sang cùng dạng với STORY: t tên, n số giây, s câu */
 const stLk=d=>'L'+String(d).padStart(2,'0'),stTk={};
 const stDt=s=>s.k==='lis'?stTk[s.d]??=(()=>{const L=DAYBY[s.d].lis,M=LTM[stLk(s.d)];return{t:L.t,n:Math.floor(M.s),s:L.s.map((x,i)=>['',x,...M.m[i],L.v[i]])}})():STORY[s.d];
@@ -43,11 +43,11 @@ const stSubI=s=>Math.max(0,stDt(s).s.findLastIndex(x=>x[2]<=s.at+.15));
 const stSubH=(s,i)=>{const x=stDt(s).s[i];return`<p>${wrapw(x[1])}</p>${s.vi?`<p class="dim" lang="vi">${esc(x[4])}</p>`:''}`};
 function stSub(s){const e=$('#ssu');if(!e)return;e.hidden=!s.su;const i=stSubI(s);if(e.dataset.k===String(i))return;e.dataset.k=i;e.scrollTop=0;e.innerHTML=stSubH(s,i)}
 /* Khung nghe nằm ngay trong bong bóng cạnh vịt và dính trên đầu khi cuộn; tên bài chỉ để máy đọc màn hình đọc */
-const stBox=(s,pose)=>{const T=stDt(s);return`<div class="say2 stp_">${bird(pose)}<div class="bub"><h1 class="vh">${esc(T.t)}</h1><div class="stc_"><button class="pl s" id="stb" data-a="stb" data-on="false" aria-label="Play the audio">${ic('play')}</button><div><input type="range" id="stk" min="0" max="${T.n}" step="1" value="${s.at}" aria-label="Position in the audio"><small id="stt">${mmss(s.at)} / ${mmss(T.n)}</small></div>${s.k==='ls'&&NOTE[s.d]?stIc('note','snt',s.nt,'Words from this story'):''}</div><div class="stm"><button class="sti stf" data-a="sts" aria-pressed="${!!s.md}">Medium</button>${stIc('eye','dvi',s.vi,'Vietnamese meaning')}${stIc('sub','ssu',s.su,'Subtitles')}</div></div><div class="ssu${s.vi?' vi':''}" id="ssu" data-k="${stSubI(s)}" ${s.su?'':'hidden'}>${stSubH(s,stSubI(s))}</div></div>`};
+const stBox=(s,pose)=>{const T=stDt(s);return`<div class="say2 stp_">${bird(pose)}<div class="bub"><h1 class="vh">${esc(T.t)}</h1><div class="stc_"><button class="pl s" id="stb" data-a="stb" data-on="false" aria-label="Play the audio">${ic('play')}</button><div><input type="range" id="stk" min="0" max="${T.n}" step="1" value="${s.at}" aria-label="Position in the audio"><small id="stt">${mmss(s.at)} / ${mmss(T.n)}</small></div>${s.k==='ls'&&NOTE[s.d]?stIc('note','snt',s.nt,'Words from this story'):''}</div><div class="stm">${['Medium','Faster'].map((t,i)=>`<button class="sti stf" data-a="sts" data-n="${i+1}" aria-pressed="${+s.md===i+1}">${t}</button>`).join('')}${stIc('eye','dvi',s.vi,'Vietnamese meaning')}${stIc('sub','ssu',s.su,'Subtitles')}</div></div><div class="ssu${s.vi?' vi':''}" id="ssu" data-k="${stSubI(s)}" ${s.su?'':'hidden'}>${stSubH(s,stSubI(s))}</div></div>`};
 /* Ghi chú từ vựng (data/listening/notes.js): từ có trong bài kèm câu gốc để nghe lại, rồi từ cùng chủ đề. Mở ghi chú thì câu hỏi tạm ẩn, câu trả lời vẫn giữ */
 const NTT={i:'idiom',p:'phrasal verb',c:'phrase',w:'word'};
-const stNote=s=>{const T=STORY[s.d],l=NOTE[s.d],row=([en,t,vi,n])=>`<div class="ntr"><div class="nth"><div><b>${esc(en)}</b> <span class="tag">${NTT[t]}</span><p lang="vi">${esc(vi)}</p></div>${ax(ht(wordK(en),{v:vi,p:NTT[t]}),pl(en,'s'))}</div>${n>=0?`<div class="ntx"><button class="stpl" data-a="stl" data-n="${n}" data-one="1" aria-label="Hear it in the story">${ic('play')}</button><p class="dim sm">${wrapw(T.s[n][1])}</p></div>`:''}</div>`,a=l.filter(x=>x[3]>=0),b=l.filter(x=>!(x[3]>=0));
- return`<div class="tip ntb"><h2>In this story (${a.length})</h2>${a.map(row).join('')}</div>${b.length?`<div class="tip ntb"><h2>Same topic (${b.length})</h2>${b.map(row).join('')}</div>`:''}${btn('Back to the questions','snt',{g:1})}`};
+const stNote=s=>{const T=STORY[s.d],l=NOTE[s.d],row=([en,t,vi,n])=>`<div class="ntr"><div class="nth"><div><b>${esc(en)}</b> <small class="dim">${NTT[t]}</small><p lang="vi">${esc(vi)}</p></div>${ax(ht(wordK(en),{v:vi,p:NTT[t]}),pl(en,'s'))}</div>${n>=0?`<div class="ntx"><button class="stpl" data-a="stl" data-n="${n}" data-one="1" aria-label="Hear it in the story">${ic('play')}</button><p class="dim sm">${wrapw(T.s[n][1])}</p></div>`:''}</div>`,a=l.filter(x=>x[3]>=0),b=l.filter(x=>!(x[3]>=0));
+ return`<div class="tip ntb"><h2>In this story (${a.length})</h2><p class="dim sm">Tap a word to hear it. Tap the triangle to hear the sentence.</p>${a.map(row).join('')}</div>${b.length?`<div class="tip ntb"><h2>Same topic (${b.length})</h2>${b.map(row).join('')}</div>`:''}${btn('Back to the questions','snt',{g:1})}`};
 Object.assign(STEP,{
  lis(s){s.at??=0;const L=DAYBY[s.d].lis,T=stDt(s),all=s.q.every(q=>q.p!=null),ok=s.q.filter(q=>q.p===0).length;return{b:`${stBox(s,all?ok?'cheer':'think':'listen')}
   ${all?`<div class="tip stsc"><h2>${ok} of ${s.q.length} correct</h2><p class="dim sm">Listen again while you read the script</p></div>`:''}
@@ -78,7 +78,7 @@ Object.assign(A,{
  stb(){const s=cur();if(stOn(s))stStop();else stPlay(s,s.at>=stDt(s).n-1?0:s.at,0,stSp(s))},
  ssu(_,el){const s=cur();s.su=s.su?0:1;$('#over [data-a=ssu]').setAttribute('aria-pressed',!!s.su);stSub(s);keep()},
  snt(){const s=cur();s.nt=s.nt?0:1;les();stUi();$('#over .scr').scrollTop=0},
- sts(){const s=cur();s.md=s.md?0:1;if(stOn(s))au.playbackRate=stSp(s);$('#over [data-a=sts]').setAttribute('aria-pressed',!!s.md);keep()},
+ sts({n}){const s=cur();s.md=+s.md===+n?0:+n;if(stOn(s))au.playbackRate=stSp(s);$$('#over [data-a=sts]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===s.md));keep()},
  /* Nghe từ một câu; one: chỉ nghe lại câu có đáp án */
  stl({n,one}){const s=cur(),x=stDt(s).s[n];stPlay(s,Math.max(0,x[2]-.2),one?x[3]+.3:0,stSp(s))},
  sta({q,n}){const s=cur();s.a[q]=+n;$$(`#over [data-a=sta][data-q="${q}"]`).forEach(b=>{const on=b.dataset.n===n;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});keep()},
