@@ -3,7 +3,9 @@
    STORY[d]: t tên, vi tên tiếng Việt, u trang gốc, n số giây, s câu [người nói, chữ, giây đầu, giây cuối, nghĩa],
    q câu hỏi ["g" điền, "c" chọn, "m" nối], qv nghĩa câu hỏi, dc câu dùng để chép [số câu, giây đầu, giây cuối, tên riêng cần gợi ý] */
 const stK=d=>h36('st:'+d);
-const stSteps=d=>STORY[d]?[{k:'ls',d,a:{},f:0,vi:0,sp:1,at:0},stDict(d,0)]:[];
+/* Tốc độ nghe: VOA đọc chậm nên không có mức gốc 1. Bước dở từ bản cũ còn ghi 1 thì tính là mức đầu */
+const ST_SP=[[1.15,'Medium'],[1.3,'Fast']],stSp=s=>Math.max(s.sp,ST_SP[0][0]);
+const stSteps=d=>STORY[d]?[{k:'ls',d,a:{},f:0,vi:0,sp:ST_SP[0][0],at:0},stDict(d,0)]:[];
 /* Dòng tả hai phần Listen và Dictation ở mục lục đầu bài */
 const stSec=d=>STORY[d]?{Listen:`${isRev(d)?'A':'A dialogue, a short listening, then a'} real recording: ${esc(STORY[d].t)}`,Dictation:'Write 10 sentences from the recording'}:{};
 /* Mỗi lượt chép 10 câu trải đều cả bài; lượt sau là 10 câu khác */
@@ -39,7 +41,7 @@ Object.assign(STEP,{
    const hd=q[0]!==last?`<h3 class="qh">${STH[last=q[0]]}</h3>`:'';
    return`${hd}<div class="qx ${dn?y?'y':'n':''}">${b}${dn?`<div class="ke"><b>${ic(y?'check':'x')}${y?'Correct':`Answer: ${esc(key)}`}</b><p>${esc(T.s[q.at(-1)][1])}</p>${sv('Hear this part','stl',{i:'play',at:`data-n="${q.at(-1)}" data-one="1"`})}</div>`:''}</div>`}).join('');
   return{b:`${s.f?say2(ok/n>=.7?'cheer':'think',`${ok} of ${n} correct`,'Check each answer, then listen again while you read the script'):say2('listen',esc(T.t),'Read the questions, then answer them while you listen')}
-  <div class="tip stp_"><div class="row"><button class="pl big" id="stb" data-a="stb" data-on="false" aria-label="Play the audio">${ic('play')}</button><div class="grow lst"><div class="row"><input type="range" id="stk" min="0" max="${T.n}" step="1" value="${s.at}" aria-label="Position in the audio"><small id="stt">${mmss(s.at)} / ${mmss(T.n)}</small></div><div class="seg soft">${[[1,'Normal'],[1.15,'Faster'],[1.3,'Fast']].map(([k,t])=>`<button data-a="sts" data-n="${k}" aria-pressed="${s.sp===k}">${t}</button>`).join('')}</div></div></div></div>
+  <div class="tip stp_"><div class="row"><button class="pl big" id="stb" data-a="stb" data-on="false" aria-label="Play the audio">${ic('play')}</button><div class="grow lst"><div class="row"><input type="range" id="stk" min="0" max="${T.n}" step="1" value="${s.at}" aria-label="Position in the audio"><small id="stt">${mmss(s.at)} / ${mmss(T.n)}</small></div><div class="seg soft">${ST_SP.map(([k,t])=>`<button data-a="sts" data-n="${k}" aria-pressed="${stSp(s)===k}">${t}</button>`).join('')}</div></div></div></div>
   <div class="acc l">${sv(s.vi?'Hide meaning':'Show meaning','dvi',{i:'eye'})}${s.f?sv('Try again','str',{i:'retry'}):''}</div>
   <div class="qs">${Q_}</div>${s.f?`<div class="tip rd stx"><h2>Script</h2><p class="dim sm">Tap the triangle to play from that line. Hold a word to see its meaning.</p>${T.s.map((_,i)=>stLi(s,i)).join('')}</div>`:''}<p class="dim sm">Audio and text: <a href="${esc(T.u)}" target="_blank" rel="noopener">VOA Learning English</a>.</p>`,
   go:()=>{ahead_(s.d);stUi()},f:s.f?{t:'Continue'}:{t:'Check my answers',a:'stc',i:'check',skip:1}}},
@@ -54,10 +56,10 @@ Object.assign(STEP,{
 /* Tải trước cả bài lúc người học đang đọc câu hỏi */
 const ahead_=d=>clip(stK(d)).catch(()=>{});
 Object.assign(A,{
- stb(){const s=cur();if(stOn(s))stStop();else stPlay(s,s.at>=STORY[s.d].n-1?0:s.at,0,s.sp)},
+ stb(){const s=cur();if(stOn(s))stStop();else stPlay(s,s.at>=STORY[s.d].n-1?0:s.at,0,stSp(s))},
  sts({n}){const s=cur();s.sp=+n;if(stOn(s))au.playbackRate=+n;$$('#over [data-a=sts]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n))},
  /* Nghe từ một câu; one: chỉ nghe lại câu có đáp án */
- stl({n,one}){const s=cur(),x=STORY[s.d].s[n];stPlay(s,Math.max(0,x[2]-.2),one?x[3]+.3:0,s.sp)},
+ stl({n,one}){const s=cur(),x=STORY[s.d].s[n];stPlay(s,Math.max(0,x[2]-.2),one?x[3]+.3:0,stSp(s))},
  sta({q,n}){const s=cur();s.a[q]=+n;$$(`#over [data-a=sta][data-q="${q}"]`).forEach(b=>{const on=b.dataset.n===n;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});keep()},
  stc(){const s=cur(),n=STORY[s.d].q.findIndex((_,j)=>s.a[j]==null||s.a[j]==='');if(n>=0&&!s.wn){s.wn=1;toast(`Question ${n+1} is still empty. Tap Check again to finish anyway.`);($('#sq'+n)||$(`#over [data-a=sta][data-q="${n}"]`))?.scrollIntoView({block:'center'});return}s.f=1;S.done['s'+s.d]=Date.now();save(3);les();$('#over .scr').scrollTop=0;stUi();if(stN(s)/STORY[s.d].q.length>=.7)party()},
  str(){const s=cur();hush();Object.assign(s,{a:{},f:0,wn:0,at:0});les(true)},
