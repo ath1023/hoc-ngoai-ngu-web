@@ -1,4 +1,5 @@
-/* Ra đề cho tab Bài tập. Mỗi bài 30 câu: 18 câu nghe âm và thanh, 6 câu nghe hiểu, 6 câu nói.
+/* Ra đề cho tab Bài tập. Mỗi bài 24 câu: 18 câu nghe âm và thanh, 6 câu nghe hiểu.
+   Phần thứ ba, 6 câu nói, mở riêng từ tab Nói (build(d,2)).
    Chỉ dùng từ và câu đã có giọng đọc ghi sẵn. Phần hiển thị nằm trong index.html, mục "Bài tập theo bài".
    Các loại câu:
      pq  m=tone|pair|type  một âm tiết (dùng chung với phần Pinyin)
@@ -87,6 +88,6 @@ function speaking(ds,ss,cs){
  return[...sh.map(x=>({k:'role',sh:1,say:raw(x.t),ls:[line(x,'B')],me:'B',i:0,log:[],solo:true,show:true})),
   ...rx.map(c=>({k:'role',ear:1,ls:[line(c.q,'A'),line(c.a,'B')],me:'B',i:0,log:[]})),{k:'sit',d:shuf(ds)[0]}]}
 
-// pt: 0, 1, 2 là một phần; bỏ trống là cả bài
-function build(d,pt){const ds=daysOf(d),ss=sents(ds),cs=chats(ds),P=[()=>sound(ds,ss),()=>hearing(ds,ss,cs),()=>speaking(ds,ss,cs)];return P.flatMap((f,i)=>pt==null||pt===i?f().map(q=>({...q,pt:i})):[])}
+// pt: 0, 1, 2 là một phần; bỏ trống là hai phần đầu, không có phần nói
+function build(d,pt){const ds=daysOf(d),ss=sents(ds),cs=chats(ds),P=[()=>sound(ds,ss),()=>hearing(ds,ss,cs),()=>speaking(ds,ss,cs)];return P.flatMap((f,i)=>pt==null&&i<2||pt===i?f().map(q=>({...q,pt:i})):[])}
 return{build,surf,word,qwt,qws,qst,sents}}

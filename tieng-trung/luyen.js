@@ -18,7 +18,8 @@ const has=(w,x)=>{if(!x)return false;if(x.includes(w))return true;const b=let_(x
 const ini=t=>t.filter(x=>x[1]).map(x=>x[1].split(' ').map(y=>y[0]).join(' ')).join(' ');
 
 /* ---------- Ô nói hoặc gõ, dùng chung ---------- */
-const askbox=(v,ph,nt='')=>`<div class="tip c lu" id="turn">${SR&&!c.micBad()?`<button class="mic" id="mic" data-a="lmic" aria-label="Bấm rồi nói">${I.mic}</button><span class="sm dim">Bấm rồi nói, hoặc gõ ở ô dưới</span>`:`<p class="note">${MICMSG} Bạn gõ câu trả lời ở ô dưới nhé.</p>`}<div id="heard" aria-live="polite">${nt?esc(nt):''}</div></div><form id="lf"><input type="text" id="lt" aria-label="Câu trả lời của bạn" placeholder="${ph}" value="${esc(v||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200"><button class="btn">Xem kết quả</button></form>`;
+// sp: có micro. Chỉ bước "nói một câu" ở tab Nói dùng; ôn tập và sổ lỗi thì gõ
+const askbox=(v,ph,nt='',sp=0)=>`${sp?`<div class="tip c lu" id="turn">${SR&&!c.micBad()?`<button class="mic" id="mic" data-a="lmic" aria-label="Bấm rồi nói">${I.mic}</button><span class="sm dim">Bấm rồi nói, hoặc gõ ở ô dưới</span>`:`<p class="note">${MICMSG} Bạn gõ câu trả lời ở ô dưới nhé.</p>`}<div id="heard" aria-live="polite">${nt?esc(nt):''}</div></div>`:''}<form id="lf"><input type="text" id="lt" aria-label="Câu trả lời của bạn" placeholder="${ph}" value="${esc(v||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200"><button class="btn">Xem kết quả</button></form>`;
 const put=t=>{const h=$('#heard');if(h)h.textContent=t},on=b=>$('#mic')?.classList.toggle('on',b);
 
 /* ---------- Bước "nói một câu với từ này" ---------- */
@@ -31,7 +32,7 @@ function useAll(){const l=[];for(const d of Object.keys(S().done).map(Number)){i
 const wcard=(w,x='')=>{const W=WORDS[w];return`<div class="tip luw"><div class="row"><div><b class="luh" lang="zh" data-np>${w}</b> <span class="py">${W?.p||''}</span><p>${W?.vi||''}</p></div>${ax(play(w),'w:'+w)}</div>${x}</div>`};
 function usev(s){const u=getU(s);if(!u)return'<h2>Câu này không còn trong bài</h2><p>Bấm Tiếp tục để học phần sau.</p>';
  const q=u.sit||`Nói câu này bằng tiếng Trung: “${u.vi}”`,hint=s.h||u.d<15?`<p class="luhi">${s.h===2?u.t.filter(x=>x[1]).map(x=>x[1]).join(' '):ini(u.t)}</p>`:'';
- if(!s.d)return`<h2>Nói một câu với từ này</h2><p>${q}</p>${wcard(u.w,hint?`<div><small class="dim">${s.h===2?'Cả câu đọc là':'Câu mẫu bắt đầu bằng các chữ'}</small>${hint}</div>`:'')}${askbox(s.v,'Gõ chữ Hán hoặc pinyin',s.nt)}`;
+ if(!s.d)return`<h2>Nói một câu với từ này</h2><p>${q}</p>${wcard(u.w,hint?`<div><small class="dim">${s.h===2?'Cả câu đọc là':'Câu mẫu bắt đầu bằng các chữ'}</small>${hint}</div>`:'')}${askbox(s.v,'Gõ chữ Hán hoặc pinyin',s.nt,1)}`;
  return`<h2>${s.ok?'Nói được rồi!':s.v?'Thử thêm từ vào câu nhé':'Nghe câu mẫu rồi nói theo'}</h2><p>${q}</p>${s.v?`<div class="ln me">${H.test(s.v)?zh(SK.rub(s.v)):`<p>${esc(s.v)}</p>`}</div><p class="lur ${s.ok?'y':'n'}">${s.ok?`Bạn đã dùng đúng từ <b lang="zh">${u.w}</b>.`:`Câu của bạn chưa có từ <b lang="zh">${u.w}</b> (${WORDS[u.w]?.p||''}).`}</p>`:''}
  <div class="tip luy"><small class="dim">Một cách nói hay</small><div class="row">${zh(u.t)}${ax(play(rawT(u.t)),sk(u.t,u.vi))}</div><p>${u.vi}</p></div>${aiv(s)}`}
 const usef=s=>s.d&&getU(s)?`<button class="btn g" data-a="lagain">Nói lại</button>${s.v&&!s.r&&!s.wait?'<button class="btn g" data-a="lai">Nhờ AI sửa câu của tôi</button>':''}<button class="btn" data-a="nx">Tiếp tục</button>`:getU(s)?`${s.h===2?'':'<button class="btn g" data-a="lhint">Gợi ý pinyin</button>'}<button class="btn g" data-a="lshow">Xem câu mẫu</button>`:'<button class="btn" data-a="nx">Tiếp tục</button>';
@@ -47,10 +48,10 @@ Trả lời đúng một dòng JSON, không thêm chữ nào khác: {"t":"ok ho�
 function useDone(s,x){const u=getU(s);s.v=x.trim();s.nt='';s.d=1;s.ok=has(u.w,s.v);if(s.v){act();save()}c.fx();c.les();say(rawT(u.t))}
 
 /* ---------- Bước "nhớ và nói lại cả câu" khi luyện sổ lỗi và mục yêu thích ---------- */
-const bad=b=>`<div class="note lub"><b>Bạn từng nói</b>${H.test(b)?zh(SK.rub(b)):`<p>${esc(b)}</p>`}</div>`;
-function recv(s){const h=s.h?`<p class="luhi">${ini(s.t)}</p>`:'';if(!s.d)return`<h2>${s.b?'Nói lại cho đúng':'Nói câu này bằng tiếng Trung'}</h2><p>${esc(s.vi)}</p>${s.b?bad(s.b):''}${h}${askbox(s.v,'Gõ chữ Hán hoặc pinyin',s.nt)}`;
+const bad=b=>`<div class="note lub"><b>Câu cũ của bạn</b>${H.test(b)?zh(SK.rub(b)):`<p>${esc(b)}</p>`}</div>`;
+function recv(s){const h=s.h?`<p class="luhi">${ini(s.t)}</p>`:'';if(!s.d)return`<h2>${s.b?'Viết lại cho đúng':'Viết câu này bằng tiếng Trung'}</h2><p>${esc(s.vi)}</p>${s.b?bad(s.b):''}${h}${askbox(s.v,'Gõ chữ Hán hoặc pinyin',s.nt)}`;
  return`<h2>${s.ok?'Nhớ rồi!':'Xem lại câu này nhé'}</h2><p>${esc(s.vi)}</p>${s.v?`<div class="lur ${s.ok?'y':'n'}">Bạn trả lời: <span lang="zh">${esc(s.v)}</span>. Khớp ${s.pct}%.</div>`:''}<div class="tip luy"><div class="row">${zh(s.t)}${play(rawT(s.t))}</div>${s.why?`<p class="sm">${esc(s.why)}</p>`:''}</div>`}
-const recf=s=>s.d?'<button class="btn g" data-a="lagain">Nói lại</button><button class="btn" data-a="nx">Tiếp tục</button>':`${s.h?'':'<button class="btn g" data-a="lhint">Gợi ý chữ đầu</button>'}<button class="btn g" data-a="lshow">Xem đáp án</button>`;
+const recf=s=>s.d?'<button class="btn g" data-a="lagain">Làm lại</button><button class="btn" data-a="nx">Tiếp tục</button>':`${s.h?'':'<button class="btn g" data-a="lhint">Gợi ý chữ đầu</button>'}<button class="btn g" data-a="lshow">Xem đáp án</button>`;
 function recDone(s,x){s.v=x.trim();s.nt='';s.d=1;s.pct=s.v?sim(s.t,s.v):0;s.ok=s.pct>=80;const V=view.les;
  if(!s.ok&&!s.re)V.st.splice(V.st.length-1,0,{k:'rec',t:s.t,vi:s.vi,b:s.b,why:s.why,re:1});act();save();c.fx();c.les();say(rawT(s.t))}
 const recS=(t,vi,b,w)=>({k:'rec',t,vi,b:b||'',why:w||''});
@@ -93,8 +94,8 @@ function keepFix(f){const s=S(),my=s.my??={},one=(x,n)=>String(x??'').replace(/[
  my[k]={t:SK.rub(z,f.py),vi:one(f.vi,200),at:Date.now(),b,w:one(f.w,220)};PHR[k]=null;delete PHR[k];SK.reg();if(!(s.srs[k]?.[0]>0))s.srs[k]=[1,today()+1,Date.now()];
  if(all.length>=MAXN)for(const[q]of all.sort((x,y)=>s.srs[y[0]][0]-s.srs[x[0]][0]||x[1].at-y[1].at).slice(0,all.length-MAXN+1)){my[q]={del:1,at:Date.now()};s.srs[q]=[-1,9e9,Date.now()];delete PHR[q]}
  save();return 1}
-function fixPage(){const l=fixes();if(!l.length)return`${mas('改','gǎi','sửa')}<h1>Sổ lỗi đang trống</h1><p>Khi AI sửa câu của bạn trong phần Giao tiếp hoặc bài tập nói, câu đó tự vào đây kèm câu sai và lý do. Mỗi ngày tối đa ${DAYN} câu, và từ hôm sau chúng vào thẻ ôn.</p><button class="btn" data-a="tab" data-k="talk" data-tm="ai">Nói với AI</button>`;
- return`<h1>Sổ lỗi của tôi</h1><p>${l.length} câu AI đã sửa cho bạn. Câu nào thuộc rồi thì bỏ ra.</p><button class="btn" data-a="lugo" data-k="fix">Luyện lại ${Math.min(10,l.length)} câu</button><div class="lul">${l.slice(0,view.fixn||30).map(([k,m])=>`<div class="tip luf"><div class="lux"><span class="sm">Bạn nói</span>${H.test(m.b)?zh(SK.rub(m.b)):`<p>${esc(m.b)}</p>`}</div><div class="row">${zh(m.t)}${play(rawT(m.t))}</div><p>${esc(m.vi)}</p>${m.w?`<p class="sm">${esc(m.w)}</p>`:''}<button class="sv" data-a="fixrm" data-k="${esc(k)}">Bỏ khỏi sổ</button></div>`).join('')}</div>${l.length>(view.fixn||30)?'<button class="btn g" data-a="fixmore">Xem thêm</button>':''}`}
+function fixPage(){const l=fixes();if(!l.length)return`${mas('改','gǎi','sửa')}<h1>Sổ lỗi đang trống</h1><p>Khi AI sửa câu của bạn trong tab Nói, câu đó tự vào đây kèm câu sai và lý do. Mỗi ngày tối đa ${DAYN} câu, và từ hôm sau chúng vào thẻ ôn.</p>`;
+ return`<h1>Sổ lỗi của tôi</h1><p>${l.length} câu AI đã sửa cho bạn. Câu nào thuộc rồi thì bỏ ra.</p><button class="btn" data-a="lugo" data-k="fix">Luyện lại ${Math.min(10,l.length)} câu</button><div class="lul">${l.slice(0,view.fixn||30).map(([k,m])=>`<div class="tip luf"><div class="lux"><span class="sm">Câu cũ</span>${H.test(m.b)?zh(SK.rub(m.b)):`<p>${esc(m.b)}</p>`}</div><div class="row">${zh(m.t)}${play(rawT(m.t))}</div><p>${esc(m.vi)}</p>${m.w?`<p class="sm">${esc(m.w)}</p>`:''}<button class="sv" data-a="fixrm" data-k="${esc(k)}">Bỏ khỏi sổ</button></div>`).join('')}</div>${l.length>(view.fixn||30)?'<button class="btn g" data-a="fixmore">Xem thêm</button>':''}`}
 
 /* ---------- Mục yêu thích ---------- */
 const SLOW='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 15.500a6.500 6.500 0 0 1 13 0z"/><path d="M17 15.500h1.500a2.500 2.500 0 1 0-2.200-3.700M7 15.500V18M14 15.500V18"/></svg>';
@@ -137,7 +138,7 @@ const NM={use:'Nói câu với từ đã học',fix:'Luyện sổ lỗi',fav:'Lu
 function build(k){if(k==='use'){let l=shuf(useAll());if(!l.length)l=[0,1,2].map(g=>({k:'use',u:'1.'+g}));return l.slice(0,8)}
  if(k==='fix'){const s=S();return fixes().sort((a,b)=>s.srs[a[0]][0]-s.srs[b[0]][0]||s.srs[a[0]][1]-s.srs[b[0]][1]).slice(0,10).map(([,m])=>recS(m.t,m.vi,m.b,m.w))}
  if(k==='fav'){const f=view.ff||'',l=shuf(favs().filter(x=>!f||x[0]===f)),g=x=>l.filter(y=>y[0]===x).map(y=>y.slice(2)),w=g('w').slice(0,f==='w'?8:4),s=g('s').slice(0,f==='s'?8:5),r=g('g').slice(0,f==='g'?5:2);
-  return[...wordSteps(w),...w.map(exw).filter(Boolean).slice(0,2),...s.map(t=>{const x=sen('s:'+t);return recS(x.t,x.vi)}),...r.flatMap(d=>shuf(gqs(+d)).slice(0,2))]}
+  return[...wordSteps(w),...s.map(t=>{const x=sen('s:'+t);return recS(x.t,x.vi)}),...r.flatMap(d=>shuf(gqs(+d)).slice(0,2))]}
  const o=S().own?.[k.slice(4)];if(!o?.r)return[];const ls=o.r.map(x=>({who:x.me?'B':'A',t:SK.rub(x.zh,x.py),vi:esc(x.vi)})),me=ls.some(l=>l.who==='B');return[grole(me?ls:ls.map(l=>({...l,who:'B'})),{solo:!ls.some(l=>l.who==='A')||!me})]}
 function go(k){hush();const l=build(k);if(!l.length){toast('Chưa có gì để luyện ở phần này.');return}view.chat=null;view.les={day:'lu',lu:k,i:0,st:[...l,{k:'end'}]};c.les(true)}
 const A={lmic,lhint(){const s=st();if(s){s.h=s.k==='use'?s.h||getU(s).d<15?2:1:1;c.les()}},lshow(){const s=st();c.rec()?.abort?.();if(s.k==='use')useDone(s,'');else recDone(s,'')},lagain(){hush();const s=st();Object.assign(s,{d:0,v:'',r:null,err:'',nt:''});c.les()},lai:ai,rhint(){const r=view.rc;if(r){r.h=1;c.draw()}},
