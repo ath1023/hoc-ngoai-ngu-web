@@ -18,7 +18,7 @@ const has=(w,x)=>{if(!x)return false;if(x.includes(w))return true;const b=let_(x
 const ini=t=>t.filter(x=>x[1]).map(x=>x[1].split(' ').map(y=>y[0]).join(' ')).join(' ');
 
 /* ---------- Ô nói hoặc gõ, dùng chung ---------- */
-// sp: có micro. Chỉ bước "nói một câu" của phần nói cũ dùng; ôn tập và sổ lỗi thì gõ
+// sp: có micro. Chỉ bước "nói một câu" ở tab Nói dùng; ôn tập và sổ lỗi thì gõ
 const askbox=(v,ph,nt='',sp=0)=>`${sp?`<div class="tip c lu" id="turn">${SR&&!c.micBad()?`<button class="mic" id="mic" data-a="lmic" aria-label="Bấm rồi nói">${I.mic}</button><span class="sm dim">Bấm rồi nói, hoặc gõ ở ô dưới</span>`:`<p class="note">${MICMSG} Bạn gõ câu trả lời ở ô dưới nhé.</p>`}<div id="heard" aria-live="polite">${nt?esc(nt):''}</div></div>`:''}<form id="lf"><input type="text" id="lt" aria-label="Câu trả lời của bạn" placeholder="${ph}" value="${esc(v||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200"><button class="btn">Xem kết quả</button></form>`;
 const put=t=>{const h=$('#heard');if(h)h.textContent=t},on=b=>$('#mic')?.classList.toggle('on',b);
 
@@ -94,7 +94,7 @@ function keepFix(f){const s=S(),my=s.my??={},one=(x,n)=>String(x??'').replace(/[
  my[k]={t:SK.rub(z,f.py),vi:one(f.vi,200),at:Date.now(),b,w:one(f.w,220)};PHR[k]=null;delete PHR[k];SK.reg();if(!(s.srs[k]?.[0]>0))s.srs[k]=[1,today()+1,Date.now()];
  if(all.length>=MAXN)for(const[q]of all.sort((x,y)=>s.srs[y[0]][0]-s.srs[x[0]][0]||x[1].at-y[1].at).slice(0,all.length-MAXN+1)){my[q]={del:1,at:Date.now()};s.srs[q]=[-1,9e9,Date.now()];delete PHR[q]}
  save();return 1}
-function fixPage(){const l=fixes();if(!l.length)return`${mas('改','gǎi','sửa')}<h1>Sổ lỗi đang trống</h1><p>Các câu AI từng sửa cho bạn nằm ở đây để luyện lại.</p>`;
+function fixPage(){const l=fixes();if(!l.length)return`${mas('改','gǎi','sửa')}<h1>Sổ lỗi đang trống</h1><p>Khi AI sửa câu của bạn trong tab Nói, câu đó tự vào đây kèm câu sai và lý do. Mỗi ngày tối đa ${DAYN} câu, và từ hôm sau chúng vào thẻ ôn.</p>`;
  return`<h1>Sổ lỗi của tôi</h1><p>${l.length} câu AI đã sửa cho bạn. Câu nào thuộc rồi thì bỏ ra.</p><button class="btn" data-a="lugo" data-k="fix">Luyện lại ${Math.min(10,l.length)} câu</button><div class="lul">${l.slice(0,view.fixn||30).map(([k,m])=>`<div class="tip luf"><div class="lux"><span class="sm">Câu cũ</span>${H.test(m.b)?zh(SK.rub(m.b)):`<p>${esc(m.b)}</p>`}</div><div class="row">${zh(m.t)}${play(rawT(m.t))}</div><p>${esc(m.vi)}</p>${m.w?`<p class="sm">${esc(m.w)}</p>`:''}<button class="sv" data-a="fixrm" data-k="${esc(k)}">Bỏ khỏi sổ</button></div>`).join('')}</div>${l.length>(view.fixn||30)?'<button class="btn g" data-a="fixmore">Xem thêm</button>':''}`}
 
 /* ---------- Mục yêu thích ---------- */
@@ -110,7 +110,7 @@ const ax=(p,k)=>`<span class="ax">${p}${ht(k)}</span>`;
 let IDX=null;const idx=()=>{if(IDX)return IDX;IDX=new Map;const add=x=>{if(x?.t&&x.vi)IDX.set(rawT(x.t),x)};for(const w in EXAMPLES)EXAMPLES[w].forEach(add);for(const L of DAYS)(L.lines||[]).forEach(l=>ways(l).forEach(add));for(const k in PHR)if(!S().my?.[k])add(PHR[k]);for(const g of GT)g.lines.forEach(l=>ways(l).forEach(add));return IDX};
 const sen=k=>{const x=S().fav?.[k];return x?.t?{t:tz(x.t),vi:x.v||''}:idx().get(k.slice(2))||LIVE.get(k)};
 const lesn=id=>byDay[id]||XL[id],favs=()=>Object.entries(S().fav||{}).filter(([k,x])=>!x.x&&ok(k)).sort((a,b)=>b[1].at-a[1].at).map(x=>x[0]);
-const ok=k=>{const i=k.slice(2);return k[0]==='w'?!!WORDS[i]:k[0]==='s'?!!sen(k):k[0]==='g'?!!GRAMMAR[i]:(x=>!!x&&!x.gt&&!x.gmix&&!x.boss&&!x.kd)(lesn(i))};
+const ok=k=>{const i=k.slice(2);return k[0]==='w'?!!WORDS[i]:k[0]==='s'?!!sen(k):k[0]==='g'?!!GRAMMAR[i]:!!lesn(i)};
 const enc=t=>t.map(x=>x[1]?x[0]+' '+x[1]:x[0]).join('/');
 const TAB=[['','Tất cả'],['w','Từ'],['s','Câu'],['g','Ngữ pháp'],['l','Bài']];
 const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');

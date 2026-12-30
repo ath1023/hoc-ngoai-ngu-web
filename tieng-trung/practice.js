@@ -1,5 +1,5 @@
 /* Ra đề cho tab Bài tập. Mỗi bài 24 câu: 18 câu nghe âm và thanh, 6 câu nghe hiểu.
-   Phần thứ ba, 6 câu nói, đã bỏ khỏi app (build(d,2)).
+   Phần thứ ba, 6 câu nói, mở riêng từ tab Nói (build(d,2)).
    Chỉ dùng từ và câu đã có giọng đọc ghi sẵn. Phần hiển thị nằm trong index.html, mục "Bài tập theo bài".
    Các loại câu:
      pq  m=tone|pair|type  một âm tiết (dùng chung với phần Pinyin)
