@@ -117,7 +117,7 @@ function les(fresh){const v=view.les,o=$('#over');if(!v){shut();return}
  show();const q=$('.scr',o),qi=q.firstElementChild;
  /* Màn ít chữ: vịt, nút và ô gõ to hơn một chút để lấp chỗ trống, phần dư còn lại mới chia lên trên. Tính một lần khi mở bước để nút không nhảy chỗ */
  const put=([g,r,t])=>{qi.style.setProperty('--gr',g+'px');qi.style.setProperty('--ro',r+'px');qi.style.setProperty('--pt',t+'px')},room=()=>q.clientHeight-qi.offsetHeight;
- if(fresh){const z=room();v.rm=0;if(z>70&&s.k!=='intro'){v.rm=[Math.min(innerWidth<700?30:50,z*.15)|0,Math.min(18,z*.07)|0,0];put(v.rm);v.rm[2]=Math.max(0,Math.min(['ti','dict','wr','sit','mis'].includes(s.k)?40:110,room()*.36))|0}}
+ if(fresh){const z=room();v.rm=0;if(z>70&&s.k!=='intro'){v.rm=[Math.min(innerWidth<700?30:50,z*.15)|0,Math.min(18,z*.07)|0,0];put(v.rm);v.rm[2]=Math.max(0,Math.min(['ti','dict','wr','rp','sit','mis'].includes(s.k)?40:110,room()*.36))|0}}
  if(v.rm)put(v.rm);
  if(fresh){$$('.scr>.in>*',o).slice(0,8).forEach((e,i)=>{e.style.setProperty('--i',i);e.classList.add('ent')});r.go?.()}else{$('.scr',o).scrollTop=top;const fb=$('.fb',o);if(fb&&r.see)fb.scrollIntoView({block:'end',behavior:calm()?'auto':'smooth'});resnd()}const fk=f?.raw?'raw':(f?.a||'ln')+!!f?.dis;if(fresh||fk!==footK){stepAt=Date.now();footK=fk}if(fresh){ahead(v.st.slice(v.i+1,v.i+4).map(aud).filter(Boolean))}keep()}
 /* Thanh các phần: phần đang học hiện tên, các phần khác hiện số, phần đã qua có dấu xong */

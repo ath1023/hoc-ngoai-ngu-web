@@ -24,7 +24,7 @@ Người dùng đồng ý với cách 1 ngày 30/12/2026.
 - Bài dài chia nhiều lượt: học lại thì gặp phần chưa gặp. Bảng đầy đủ tra ở Look up.
 - Ôn tuần (`c7`, `c14`, `c21`, `c28`): chuỗi tin nhắn của sếp để xử lý. `c29`: kiểm tra nghe và viết. `c30`: viết 10 câu hay dùng (giữ).
 - `m9` chỉ còn nghe và phân biệt âm. `m1`–`m9` không có hội thoại thì mở bằng tình huống.
-- Lối vào đóng vai nói ở trang Work cũng bỏ; mục Practice → Speak giữ nguyên.
+- **Tab Speak** (thêm cùng ngày, commit `1ad5d57`) đã bỏ bước nói khỏi bài học và giữ phần nói của từng bài Work ở đó (`kc1`…). Thiết kế này không đổi tab Speak; chỉ dựng lại bài học Work.
 
 ## Người làm tự quyết
 

@@ -18,7 +18,7 @@ const BLK={
  tpl:b=>`<div class="tip lst">${b.x.map(p=>`<p>${esc(p).replace(/\[[^\]]+\]/g,m=>`<mark>${m}</mark>`)}</p>${WVN[p]?`<p class="dim sm">${esc(WVN[p])}</p>`:''}`).join('')}</div>`,
  sit:b=>`<div class="tip">${b.y?ens(b.y):''}<p class="dim sm">Your boss says</p>${ens(b.q)}</div><div class="tip lst"><p class="dim sm">You can answer</p>${b.r.map(([l,e])=>`<div>${l?`<h3>${esc(l)}</h3>`:''}${ens(e)}</div>`).join('')}</div>`};
 Object.assign(STEP,{
- wi(s){const w=wk(s.id),d=s.id[0]==='c';return{b:`${say2(d?'boss':'read',esc(d?ENC[w.d-1]:ENM[+s.id.slice(1)-1]),d?`Day ${w.d} of 30`:esc(w.s||w.t))}${redo(s.id)}${w.goal?`<div class="tip"><h3>This week’s goal</h3><p>${esc(w.goal)}</p></div>`:''}${(w.tips||[]).map(t=>`<div class="note">${esc(t)}</div>`).join('')}${w.b.length?`<div class="tip"><h3>In this lesson</h3><ul>${w.b.map((b,i)=>`<li>${WAYS[`${s.id}.${i}`]?'Many ways to say it':WLAB[b.k]}${b.t?`: ${esc(b.t)}`:''}</li>`).join('')}${CONV[s.id]?'<li>A full conversation: listen, then read</li>':''}</ul></div>`:`<div class="tip"><p>Nothing new today. Review the sentences, words and situations so far.</p></div>`}`,f:{t:S.done[s.id]?'Learn again':'Start'}}},
+ wi(s,v){const w=wk(s.id),d=s.id[0]==='c',all=officeParts(s.id).length,now=v.st.filter(x=>x.k==='blk'&&x.key).length;return{b:`${say2(d?'boss':'read',esc(d?ENC[w.d-1]:ENM[+s.id.slice(1)-1]),d?`Day ${w.d} of 30`:esc(w.s||w.t))}${redo(s.id)}${w.goal?`<div class="tip"><h3>This week’s goal</h3><p>${esc(w.goal)}</p></div>`:''}${(w.tips||[]).map(t=>`<div class="note">${esc(t)}</div>`).join('')}${partList(v,OFSEC)}${now&&all>now?`<div class="note">This round has ${now} of ${all} phrase sets. Learn it again to get the next ones, or see them all in Look up, Work.</div>`:''}`,f:{t:S.done[s.id]?'Learn again':'Start'}}},
  blk(s){const w=wk(s.id).b[s.n],K=BKEY[w.k],b=s.a==null?w:{...w,[K]:w[K].slice(s.a,s.z)},p=s.pn>1?` (${s.p} of ${s.pn})`:'';return{b:`${say2(b.k==='core'||b.k==='voc'?'listen':'read',b.t?esc(b.t):WLAB[b.k],(b.n?esc(b.n):b.t?WLAB[b.k]:'Tap a line to hear it')+p)}${BLK[b.k](b)}`,f:{}}},
  /* hide: chỉ cho xem nghĩa, nói xong mới hiện câu mẫu */
  sp(s){const r=s.r,ok=r&&r.pct>=70,hd=s.hide&&!r&&!s.sh;return{b:`${s.hide?say2(r?ok?'right':'think':'speak','Say it in English','Say it first, then check the model answer'):say2(r?ok?'right':'think':'speak',s.fs?'Say it at real speed':'Listen and repeat',s.fs?'Run the words together, just like the speaker':'Copy the speaker until it flows')}<div class="cardq">${hd?`<p class="t">${esc(s.vi)}</p>${sv('Show the answer','rhint',{i:'eye'})}`:s.fs?`<p class="t">${fsH(s.fs)}</p>${/\{/.test(s.fs)?`<p class="dim">${esc(s.en)}</p>`:''}<p class="vn">${esc(s.vi)}</p>${spd(s.fs,s.vi)}`:`<p class="t">${esc(s.en)}</p>${s.vi?`<p class="dim">${esc(s.vi)}</p>`:''}${ax(ht(sentK(s.en),{v:s.vi}),pl(s.en))}`}</div>${micBad?`<div class="note">${MICNO}</div>`:micbox('spmic')}${r?`<div class="fb ${ok?'y':'n'}"><div class="fh">${bird(ok?'right':'wrong')}<b>${r.pct}% match</b></div>${marks(r)}</div>`:''}`,see:1,go:()=>{if(!hd)auto(s.ak||s.en)},f:{t:r||micBad?'Continue':'I said it out loud',skip:!r}}},
@@ -38,6 +38,11 @@ const BKEY={core:'i',voc:'i',fix:'i',tbl:'r',list:'i',frm:'i',grp:'g',tpl:'x',si
 const strs=x=>typeof x==='string'?[x]:Array.isArray(x)?x.flatMap(strs):x&&typeof x==='object'?Object.values(x).flatMap(strs):[];
 const phrases=x=>uniq(strs(x).flatMap(t=>segs(lab(t)[1])).map(t=>t.replace(/^— /,'')).filter(t=>WVI[t]&&!/[…\[]/.test(t)&&nw(t)<=16),t=>t);
 const ALLP=()=>phrases([WORK.days,WORK.more].map(l=>l.map(d=>d.b.filter(b=>['tbl','list','grp','frm'].includes(b.k)).map(b=>b[BKEY[b.k]])))).map(t=>'s:'+t);
+/* Hai bảng có câu hỏi riêng: ý thật của sếp, và 4 mức lịch sự */
+function meanQ(b){const L=b.r;if(b.k!=='tbl')return[];
+ if(b.k==='tbl'&&b.h[0]==='Your boss says'&&b.h[1]==='It usually means')return cut(L,3).map(r=>(mc({t:'dec',h:'What does your boss really mean?',sub:'Decode the polite version',q:r[0],op:[r[1],...cut(L.filter(x=>x!==r),2).map(x=>x[1])],fb:{s:[r[0],WVI[r[0]]||WVN[r[0]]||''],n:`It usually means: ${r[1]} What to do: ${r[2].replace('‖',': ')}`,say:r[0]}})));
+ if(b.k==='tbl'&&b.h.length===5&&/^1\./.test(b.h[1]))return cut(L,3).map(r=>(mc({t:'lvl',h:'Which one fits your boss?',sub:r[0],op:[r[3],r[1],r[2]],fb:{s:[r[3],WVI[segs(r[3])[0]]||WVN[segs(r[3])[0]]||''],n:'Very polite: '+r[4],say:segs(r[3])[0]}})));
+ return[]}
 let allp;
 function blockSteps(id,b,n,cards){
  if(b.k==='sit'){const l=phrases([b.r]).slice(0,2);l.forEach(t=>cards.push('s:'+t));return[{k:'sit',b,id,n,v:'',r:null},...l.slice(0,1).map(t=>nw(t)<=18?Q.prod('s:'+t):Q.pick('s:'+t,allp??=ALLP()))]}
@@ -47,14 +52,14 @@ function blockSteps(id,b,n,cards){
   if(['tbl','list','grp','frm'].includes(b.k)){const ids=cut(phrases(part),pn>1?5:6).map(t=>'s:'+t);ids.forEach((x,i)=>{cards.push(x);st.push(i%2&&nw(CARD[x].en)<=18?Q.prod(x):sentQ(x,allp??=ALLP(),i>>1))})}
   if(b.k==='fix')cut(part,4).forEach(r=>{st.push(politeQ(b,r));const t=segs(r[2])[0];if(WVI[t])cards.push('s:'+t)});
   if(b.k==='core'){part.forEach(x=>cards.push('s:'+x[0]));part.filter(x=>speakable(x[0])).slice(0,2).forEach(x=>st.push(Q.say(...x)));part.slice(0,3).forEach(x=>st.push(coreQ(x)));const d=part.filter(x=>speakable(x[0])&&nw(x[0])<=14);cut(d,2).forEach(q=>st.push(Q.prod('s:'+q[0])))}}
- /* Hai bảng có câu hỏi riêng: ý thật của sếp, và 4 mức lịch sự */
- if(b.k==='tbl'&&b.h[0]==='Your boss says'&&b.h[1]==='It usually means')cut(L,3).forEach(r=>st.push(mc({t:'dec',h:'What does your boss really mean?',sub:'Decode the polite version',q:r[0],op:[r[1],...cut(L.filter(x=>x!==r),2).map(x=>x[1])],fb:{s:[r[0],WVI[r[0]]||WVN[r[0]]||''],n:`It usually means: ${r[1]} What to do: ${r[2].replace('‖',': ')}`,say:r[0]}})));
- if(b.k==='tbl'&&b.h.length===5&&/^1\./.test(b.h[1]))cut(L,3).forEach(r=>st.push(mc({t:'lvl',h:'Which one fits your boss?',sub:r[0],op:[r[3],r[1],r[2]],fb:{s:[r[3],WVI[segs(r[3])[0]]||WVN[segs(r[3])[0]]||''],n:'Very polite: '+r[4],say:segs(r[3])[0]}})));
+ st.push(...meanQ(b));
  /* Khung nói: học xong thì tự nói bằng việc thật của mình (mỗi bài một lần) */
  if(b.k==='frm'&&!wk(id).b.some(x=>x.k==='tpl')&&wk(id).b.find(x=>x.k==='frm')===b)st.push({k:'mis',m:`Use this frame to talk about your own work: ${b.i.map(x=>x[0]).join(' → ')}. Say 2 to 5 sentences.`,v:'',r:null});
  if(b.k==='tpl')st.push({k:'mis',wr:1,m:`Write your own version of "${b.t}". Replace the words in brackets with your real work.`,v:'',r:null});
  return st}
+/* Bài học thì dựng ở office.js. Phần dưới dựng đủ bước như trước để tab Speak lấy ra các bước nói */
 function startWork(id){const w=wk(id),n=+id.slice(1),st=[{k:'wi',id}],cards=[],W=WORK.days;
+ if(!saying){open(id,id[0]==='c'?ENC[n-1]:ENM[n-1],[...officeSteps(id,cards),{k:'end',d:0}]);view.les.cards=uniq(cards.filter(x=>CARD[x]),x=>x);return}
  if(w.b.length)w.b.forEach((b,i)=>st.push(...blockSteps(id,b,i,cards)));
  const prev=id[0]==='c'?W.slice(n>28?0:Math.max(0,n-7),n-1).flatMap(d=>d.b):[],by=k=>prev.filter(b=>b.k===k);
  if(id[0]==='c'&&n%7===0){cut(by('core').flatMap(b=>b.i),8).forEach(x=>st.push(coreQ(x)));const v=by('voc').flatMap(b=>b.i.map(x=>'k:'+x[0]));cut(v,6).forEach((x,i)=>st.push([Q.cz,Q.def,Q.hear][i%3](x,v)));cut(by('fix').flatMap(b=>b.i.map(r=>[b,r])),4).forEach(x=>st.push(politeQ(...x)));cut(by('sit'),3).forEach(b=>st.push({k:'sit',b,v:'',r:null}));cut(by('core').flatMap(b=>b.i).filter(x=>speakable(x[0])),4).forEach(x=>st.push(Q.say(...x)))}
