@@ -13,12 +13,13 @@
 | Today | 3 bước theo thứ tự: ôn thẻ, bài hôm nay, một bài thêm ngắn. Nút lớn luôn là bước kế tiếp |
 | Course | Weeks (giai đoạn → tuần → bài chính + bài thêm cùng chủ đề), Everyday, Work, Grammar, IELTS |
 | Practice | Listen, Words, Grammar, Write |
+| Speak | Mọi phần nói: Chat (Mia, đóng vai với Claude), Lessons (phần nói của từng bài), Drills, Talks (bài nói dài), IELTS |
 | Review | Cards, Mistakes, Favorites |
 | Look up | Như cũ |
 
 - Hội thoại mở từ nút Conversation dưới bài của nó. 18 hội thoại không thuộc bài nào nằm ở Practice → Listen.
-- App không còn phần nói: tab Speak đã bỏ ngày 30/12/2026 theo ý chủ app (bản cuối còn tab: commit `3f169ab`). Bài vẫn soạn chung với các bước nói (`isSay` trong `js/lessons/lesson.js`), `noSay` bỏ chúng khi mở bài. Dữ liệu cũ của phần nói (`S.log['sk …']`, lịch sử Mia, hội thoại đã dán, bài nói dài đã học, mục đã thả tim) vẫn lưu, chỉ không hiện.
-- Bài Work (`c1`–`c30`, `m1`–`m9`) dựng ở `js/lessons/office.js`, đi theo tình huống: nghe hội thoại, nhặt câu, chọn cách đáp, tự viết rồi so câu mẫu, nghe chép. Tối đa 24 bước; bảng dài chia nhiều lượt, học lại gặp phần kế tiếp (`S.log.wp`). Phần nói cũ của các bài này còn trong `work.js` nhưng không mở được nữa.
+- Phần nói chỉ nằm ở tab Speak (`js/pages/speak.js`). Các bước nói (`isSay` trong `js/lessons/lesson.js`) vẫn soạn chung với bài, nhưng `noSay` bỏ chúng khi mở bài học; mã bài thêm chữ `k` (`kd12`) mở riêng các bước đó. Nói xong ghi `S.log['sk d12']`, không đụng `S.done`. Muốn bỏ hẳn phần nói thì bỏ tab này: xem ghi chú đầu `speak.js`.
+- Bài Work (`c1`–`c30`, `m1`–`m9`) dựng ở `js/lessons/office.js`, đi theo tình huống: nghe hội thoại, nhặt câu, chọn cách đáp, tự viết rồi so câu mẫu, nghe chép. Tối đa 24 bước; bảng dài chia nhiều lượt, học lại gặp phần kế tiếp (`S.log.wp`). Phần nói của các bài này vẫn dựng ở `work.js` và chỉ mở từ tab Speak.
 - Bài ngày, bài ôn tuần và chủ đề hằng ngày chia thành phần có tên, bấm để nhảy phần. Câu bị nhảy qua tính là "skipped".
 - 282 bài thêm, mỗi bài thuộc đúng một tuần: `data/course/plan.js`.
 
@@ -41,9 +42,7 @@ Sửa tệp nào trong `js/` hay `data/` thì chạy `node tieng-anh/tools/goi.j
 1. Sửa ở kho riêng rồi xuất ra: hai bản luôn giống nhau, nhưng phải cấp quyền kho.
 2. Sửa trên bản web (đã chọn): làm được ngay, đổi lại hai bản tách nhau.
 
-## Chat với Mia (12/2026, đã bỏ cùng tab Speak)
-
-Mã còn trong kho nhưng không trang nào mở được. Cài đặt giữ nút xóa lịch sử chat và gỡ key Gemini cho người từng dùng.
+## Chat với Mia (12/2026)
 
 Người bạn AI để trò chuyện mọi chủ đề: `js/lessons/pal.js`, mở từ tab Speak, mục Chat (`js/pages/chat.js`). Mia nói tối đa 3 câu, hỏi tối đa 1 câu, dưới mỗi tin của bạn có hai câu gợi ý: Casual (khẩu ngữ) và Natural (đúng ngữ pháp, tự nhiên hơn), lưu câu sai vào thẻ ôn, nhớ chuyện cũ (60 tin gần nhất, 40 điều đáng nhớ). Trong Claude, Mia dùng Claude.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Speak English B2–C2</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png"><meta name="robots" content="noindex"><script src="sao-luu.js"></script>
-<meta name="claude:search" content="English app for Vietnamese speakers, from B2 to C2: a 12-week path, 70 everyday topics, 203 full conversations, fast American speech, 30 days of English at work, review cards, and IELTS listening, reading and writing practice. App học tiếng Anh từ B2 lên C2.">
+<meta name="claude:search" content="English app for Vietnamese speakers, from B2 to C2: a 12-week path, 70 everyday topics, 203 full conversations, fast American speech, 2 to 3 minute talks, 30 days of talking to your boss, review cards, chats with an AI friend who fixes your English, role-plays with Claude, and IELTS practice. App học tiếng Anh từ B2 lên C2.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffe68c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@ const LOAD=(()=>{
 ['data/speaking/long.js','17qvad9',259],
 ['data/ielts/ielts.js','wa0ayw',96],
 ['js/core/core.js','5e433i',24],
-['js/lessons/lesson.js','xm6okj',40],
+['js/lessons/lesson.js','12r1yn2',40],
 ['js/lessons/hard.js','145tv7u',5],
 ['js/lessons/work.js','1dcz4ou',13],
 ['js/lessons/talk.js','l13tcb',12],
@@ -58,21 +58,23 @@ const LOAD=(()=>{
 ['js/lessons/office.js','1awampv',11],
 ['js/lessons/own.js','5dg4or',10],
 ['js/lessons/pal.js','1jwe1tm',13],
-['js/lessons/gemini.js','1lwxgb2',5],
+['js/lessons/gemini.js','t0qe8k',5],
 ['js/lessons/use.js','1uz7liz',11],
 ['js/lessons/fast.js','1grlfh',7],
 ['js/lessons/long.js','w7vw2o',12],
-['js/lessons/ielts.js','13kcbxk',33],
+['js/lessons/ielts.js','97qme6',33],
 ['js/core/off.js','154phmj',13],
-['js/pages/favorites.js','18rztm9',13],
+['js/pages/favorites.js','1rb6x7r',12],
 ['js/pages/common.js','1e1micq',3],
 ['js/pages/today.js','nmo993',4],
 ['js/pages/course.js','1qyrymo',4],
-['js/pages/practice.js','1v8631',2],
+['js/pages/practice.js','d9cybg',2],
 ['js/pages/review.js','1suvkc2',3],
+['js/pages/chat.js','1hjqv3w',1],
+['js/pages/speak.js','mfnb19',5],
 ['js/pages/lookup.js','1aep5q4',9],
-['js/pages/settings.js','igiyt7',2],
-['js/pages/app.js','eio7du',7]/*/FILES*/];
+['js/pages/settings.js','ycwpi0',2],
+['js/pages/app.js','1kl5i8p',7]/*/FILES*/];
  /* Nền sáng hay tối theo lựa chọn đã lưu, đặt ngay để không chớp trắng */
  try{const b=JSON.parse(localStorage.getItem('noi-tieng-anh')||'{}').set?.bg||'l',c=document.documentElement.classList;c.toggle('lt',b==='l');c.toggle('dk',b==='d')}catch{}
  const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}),rest=ms=>new Promise(r=>setTimeout(r,ms)),late=(p,ms)=>Promise.race([p,rest(ms).then(()=>{throw Error('late')})]);
