@@ -57,11 +57,11 @@ const apos=h=>{const k=AT.get(h);if(!k)return;const a=AIDX[k].split(' ');for(let
 /* Mỗi gói là một file mp3 ghép nhiều câu. Một câu chỉ tải đúng đoạn của nó (Range); máy chủ không hỗ trợ thì tải cả gói. Giữ lại số gói và số câu vừa phải để nhẹ máy */
 const packs=new Map,urls=new Map,CL=new Map,au=new Audio();au.preload='auto';let sayN=0,tts=null,whole=0,ends=null,now=null,spk=0;
 const lru=(m,n,f)=>{while(m.size>n){const[k,v]=m.entries().next().value;m.delete(k);f?.(v)}};
-async function load(k,range,ms){const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(adir(k)+k+'.mp3',{signal:c.signal,...(range?{headers:{Range:range}}:{})});if(!r.ok)throw Error(r.status);return[r.status,await r.arrayBuffer()]}finally{clearTimeout(t)}}
+async function load(k,range,ms){const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const r=await fetch((k.startsWith('st')?'a4/':adir(k))+k+'.mp3',{signal:c.signal,...(range?{headers:{Range:range}}:{})});if(!r.ok)throw Error(r.status);return[r.status,await r.arrayBuffer()]}finally{clearTimeout(t)}}
 const pack=k=>{let p=packs.get(k);if(p)packs.delete(k);else{const net=()=>load(k,'',2e4).catch(()=>load(k,'',45e3)).then(r=>r[1]);p=okept.has(k)?oget(k).catch(()=>{okept.delete(k);return net()}):net();p.catch(()=>{if(packs.get(k)===p)packs.delete(k)})}packs.set(k,p);lru(packs,10);return p};
 const blob=(h,b)=>{const u=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));urls.set(h,u);lru(urls,160,x=>x!==au.src&&URL.revokeObjectURL(x));return u};
 const clip=h=>{const u=urls.get(h);if(u){urls.delete(h);urls.set(h,u);return Promise.resolve(u)}if(CL.has(h))return CL.get(h);
- const[k,o,n]=apos(h),p=(async()=>{if(!packs.has(k)&&!okept.has(k)&&!whole)try{const[st,b]=await load(k,`bytes=${o}-${o+n-1}`,8e3);if(st===206&&b.byteLength===n)return blob(h,b);if(st===200&&b.byteLength>=o+n){whole=1;packs.set(k,Promise.resolve(b))}}catch{}
+ const[k,o,n]=apos(h),p=(async()=>{if(!packs.has(k)&&!okept.has(k)&&!whole)try{const[st,b]=await load(k,`bytes=${o}-${o+n-1}`,8e3+n/40);if(st===206&&b.byteLength===n)return blob(h,b);if(st===200&&b.byteLength>=o+n){whole=1;packs.set(k,Promise.resolve(b))}}catch{}
   return blob(h,(await pack(k)).slice(o,o+n))})().finally(()=>CL.delete(h));CL.set(h,p);return p};
 /* Tải trước tiếng của mấy bước sắp tới, lúc máy rảnh */
 const ahead=l=>(window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>l.forEach(t=>{const h=h36(akey(t));if(AT.has(h))clip(h).catch(()=>{})}));

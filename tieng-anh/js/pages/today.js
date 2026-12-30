@@ -12,7 +12,7 @@ T.home=()=>{const d=nextD(),n=due().length,w=wotd(),h=new Date().getHours(),tw=w
   ${go}</div></div></div>
   <div class="in"><div class="cols two2c"><div>${grp('clock','Today, step by step',did?`${did} exercise${did===1?'':'s'} done`:'',`<div class="todo stps">
   ${tstep(1,'Review cards',n?`${n} card${n===1?'':'s'} due`:doneToday()?'Done for today':Object.keys(S.srs).length?'No cards due':'Finish a lesson to get your first cards','rv','',n?'Review':'None due',!n&&doneToday()>0,now===1,!n)}
-  ${d||ld?(y=>tstep(2,ld?'Today’s lesson':`Today’s lesson: day ${d}`,ld?ltitle(ld):`${dname(d)}. 35 to 50 minutes`,hd?'half':ld?'again':'go',`data-id="${y}"`,ld?'Again':hd?`${pc}%`:'Learn',!!ld,now===2))(ld||'d'+d):''}
+  ${d||ld?(y=>tstep(2,ld?'Today’s lesson':`Today’s lesson: day ${d}`,ld?ltitle(ld):`${dname(d)}. 45 to 60 minutes`,hd?'half':ld?'again':'go',`data-id="${y}"`,ld?'Again':hd?`${pc}%`:'Learn',!!ld,now===2))(ld||'d'+d):''}
   ${xd||x?(y=>tstep(3,'One short extra',ltitle(y),hx&&!xd?'half':xd?'again':'go',`data-id="${y}"`,xd?'Again':hx?`${pc}%`:'Learn',!!xd,now===3))(xd||x):''}</div>
   <button class="more" data-a="wkgo">${ic('route')}See everything in week ${tw}</button>`)}</div>
   <div>${grp('star','Progress','',stat3())}</div></div>

@@ -4,7 +4,7 @@
 
 **Đã chốt:** sửa ngay trên bản web. `xuat-ban.py` không ghi đè `tieng-anh/` nữa. Bản trên Claude dựng từ đây bằng `tools/ban-claude.js`.
 
-**Không đổi:** nội dung, mã bài, tiến độ, mục yêu thích, màu sắc, file tiếng (`a2/`, `a3/`).
+**Không đổi:** nội dung, mã bài, tiến độ, mục yêu thích, màu sắc, file tiếng (`a2/`, `a3/`). Tiếng bài nghe đời sống nằm riêng ở `a4/`.
 
 ## Trên màn hình
 
@@ -42,6 +42,16 @@ Sửa tệp nào trong `js/` hay `data/` thì chạy `node tieng-anh/tools/goi.j
 1. Sửa ở kho riêng rồi xuất ra: hai bản luôn giống nhau, nhưng phải cấp quyền kho.
 2. Sửa trên bản web (đã chọn): làm được ngay, đổi lại hai bản tách nhau.
 
+## Bài nghe đời sống (12/2026)
+
+Phần Listen của mỗi bài ngày là một bài nghe 3–4 phút về đời sống, thay cho phần nói (phần nói vẫn ở tab Speak). 84 bài, mỗi ngày một bài, mở lại được ở Practice → Listen → Everyday stories.
+
+- Nguồn: chương trình Words and Their Stories của VOA Learning English, tài sản công, có ghi nguồn và đường dẫn trong bài. Không dùng bài có ghi AP, Reuters, AFP hay có đoạn nhạc, phim có bản quyền (bài 76 đã cắt đoạn hát). Nhạc giới thiệu đầu bài đã cắt.
+- Thứ tự: nghe và làm 8–11 câu hỏi kiểu IELTS → chấm, nghe lại đúng chỗ có đáp án → lời bài và nút hiện nghĩa → Dictation, mỗi lượt 10 câu.
+- Mã: `js/lessons/story.js` (bước `ls` và `sd`). Dữ liệu: `data/listening/story.js`, cách đọc ghi ở đầu tệp mã. Mốc giây tính từ đầu bài.
+- Tiếng: `a4/st01.mp3`…`st12.mp3`, mỗi tệp là 7 bài của một tuần ghép liền (32 kbps, 24 kHz), bảng byte nằm ở đầu tệp dữ liệu, cùng kiểu với `audio-index.js`.
+- Thay một bài: sửa lời, nghĩa, câu hỏi trong tệp dữ liệu; nếu đổi tiếng thì ghép lại tệp tuần đó và sửa bảng byte. `kiem-tra.js` soát đủ 84 ngày: mốc giây tăng dần, đáp án nằm trong câu chứng cứ, câu chép khớp lời bài.
+
 ## Chat với Mia (12/2026)
 
 Người bạn AI để trò chuyện mọi chủ đề: `js/lessons/pal.js`, mở từ tab Speak, mục Chat (`js/pages/chat.js`). Mia nói tối đa 3 câu, hỏi tối đa 1 câu, dưới mỗi tin của bạn có hai câu gợi ý: Casual (khẩu ngữ) và Natural (đúng ngữ pháp, tự nhiên hơn), lưu câu sai vào thẻ ôn, nhớ chuyện cũ (60 tin gần nhất, 40 điều đáng nhớ). Trong Claude, Mia dùng Claude.
@@ -50,4 +60,4 @@ Người bạn AI để trò chuyện mọi chủ đề: `js/lessons/pal.js`, m�
 
 Đoạn chỉ dành cho bản web đặt giữa `/*WEB*/` và `/*/WEB*/`; `ban-claude.js` bỏ các đoạn này và cả `gemini.js` khi dựng bản Claude.
 
-Cập nhật bản trong Claude: `node tieng-anh/tools/ban-claude.js <thư mục trống>`, rồi đưa các tệp trong đó lên artifact. Tệp tiếng `a2/`, `a3/` không đổi thì không cần đưa lại.
+Cập nhật bản trong Claude: `node tieng-anh/tools/ban-claude.js <thư mục trống>`, rồi đưa các tệp trong đó lên artifact. Tệp tiếng `a2/`, `a3/`, `a4/` không đổi thì không cần đưa lại.

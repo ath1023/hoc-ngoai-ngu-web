@@ -15,7 +15,7 @@ const odel=async k=>{okept.delete(k);if(odb)try{await oreq(ost('readwrite').dele
 const opk=(o,s=new Set)=>{if(typeof o==='string'){const t=bare(o);for(const p of['','us:','1:','2:','3:','4:','f:']){const k=AT.get(h36(p+t));if(k)s.add(k)}}else if(o&&typeof o==='object')for(const k in o)opk(o[k],s);return s};
 const odays=w=>[1,2,3,4,5,6].map(i=>(w-1)*7+i).filter(d=>DAYBY[d]),okey=(o,p)=>Object.keys(o).filter(k=>k[0]===p).map(k=>o[k]);
 let OG=null;
-const ogroups=()=>{if(OG)return OG;const g=ENW.map((t,i)=>['w'+(i+1),`Week ${i+1}: ${t}`,[...odays(i+1).reduce((s,d)=>{opk([DAYBY[d],CONV['d'+d],SITS['d'+d],FRESH['d'+d]],s);if(LTM['L'+String(d).padStart(2,'0')])s.add('L'+String(d).padStart(2,'0'));return s},new Set)]]);
+const ogroups=()=>{if(OG)return OG;const g=ENW.map((t,i)=>['w'+(i+1),`Week ${i+1}: ${t}`,[...odays(i+1).reduce((s,d)=>{opk([DAYBY[d],CONV['d'+d],SITS['d'+d],FRESH['d'+d]],s);s.add(stPk(i+1));if(LTM['L'+String(d).padStart(2,'0')])s.add('L'+String(d).padStart(2,'0'));return s},new Set)]]);
  g.push(['wo','Work',[...opk([WORK,WAYS,okey(CONV,'c'),okey(FRESH,'c')])]],['ev','Everyday talk',[...opk([EVD,okey(CONV,'h'),okey(FRESH,'h')])]],['fa','Fast speech and long talks',[...opk([FSP,LONG,okey(CONV,'t'),TALK]),...Object.keys(LTM).filter(k=>k[0]==='F')]],['ie','IELTS',[...opk(IEL),...Object.keys(LTM).filter(k=>k.startsWith('IE'))]]);
  const all=new Set(g.flatMap(x=>x[2]));g.push(['ot','Grammar, sounds and patterns',Object.keys(osz).filter(k=>!all.has(k))]);return OG=g};
 const omb=l=>{const n=l.reduce((a,k)=>a+osz[k],0)/1e6;return n<10?Math.max(.1,n).toFixed(1):Math.round(n)},oleft=l=>l.filter(k=>!okept.has(k));

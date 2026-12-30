@@ -2,7 +2,7 @@
    Muốn bỏ hẳn phần nói: bỏ tệp này khỏi index.html, bỏ dòng talk trong NAV (app.js) và chỗ gọi sayTip ở bước cuối bài (lesson.js) */
 const skd=id=>!!S.log['sk '+id];
 /* Bài học xong gần nhất mà chưa nói; chưa có thì bài ngày đầu tiên chưa nói */
-const nextK=()=>lastDone(400).find(id=>!/^(l|v[dhcp])/.test(id)&&!skd(id)&&kHas(id))||Array.from({length:LAST},(_,i)=>'d'+(i+1)).find(id=>!skd(id));
+const nextK=()=>lastDone(400).find(id=>!/^(l|s|v[dhcp])/.test(id)&&!skd(id)&&kHas(id))||Array.from({length:LAST},(_,i)=>'d'+(i+1)).find(id=>!skd(id));
 const halfK=()=>S.log.halfk?.id?S.log.halfk:null;
 /* Một hàng: phần nói của bài id. rp là mã hội thoại để đóng vai với Claude */
 const kstop=(id,n,t,s,rp='')=>`<div class="stp2"><button class="stop ${skd(id)?'d':''}" data-a="go" data-id="k${id}"><i><b>${skd(id)?ic('check'):n}</b></i><span>${esc(t)}${s&&s!==t?`<small>${esc(s)}</small>`:''}</span></button>${rp?`<div class="chs">${chip('chat','Role-play','cvr',`data-id="${rp}"`)}</div>`:''}</div>`;

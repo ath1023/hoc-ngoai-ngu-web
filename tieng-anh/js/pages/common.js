@@ -6,7 +6,7 @@ const dname=d=>isRev(d)?`Review of week ${weekOf(d)}`:DAYBY[d]?.t||'';
 const isT=x=>Math.floor((x-new Date().getTimezoneOffset()*6e4)/DAY)===today();
 /* Bài vừa học xong gần nhất, để mời học lại */
 const lastDone=n=>Object.keys(S.done).filter(k=>LID.test(k)).sort((a,b)=>S.done[b]-S.done[a]).slice(0,n);
-const ltitle=id=>{const n=+id.slice(1);return id[0]==='d'?`Day ${n}: ${dname(n)}`:id[0]==='c'?`Work day ${n}: ${ENC[n-1]}`:id[0]==='m'?ENM[n-1]:id[0]==='g'?`Grammar: ${GRX[n-1]?.t}`:id[0]==='h'?`Everyday: ${EVD[n-1]?.t}`:id[0]==='v'?`Conversation: ${cvT(id.slice(1))}`:id[0]==='f'?`Fast speech: ${FSP[n-1]?.t}`:id[0]==='n'?`Real scene: ${FSC[n-1]?.t}`:id[0]==='l'?`Long talk: ${LONG[n-1]?.t}`:PAT[n-1]?.t||''};
+const ltitle=id=>{const n=+id.slice(1);return id[0]==='d'?`Day ${n}: ${dname(n)}`:id[0]==='c'?`Work day ${n}: ${ENC[n-1]}`:id[0]==='m'?ENM[n-1]:id[0]==='g'?`Grammar: ${GRX[n-1]?.t}`:id[0]==='h'?`Everyday: ${EVD[n-1]?.t}`:id[0]==='v'?`Conversation: ${cvT(id.slice(1))}`:id[0]==='f'?`Fast speech: ${FSP[n-1]?.t}`:id[0]==='n'?`Real scene: ${FSC[n-1]?.t}`:id[0]==='s'?`Listening: ${STORY[n]?.t}`:id[0]==='l'?`Long talk: ${LONG[n-1]?.t}`:PAT[n-1]?.t||''};
 const known=()=>Object.keys(S.srs).filter(k=>S.srs[k][0]>=3).length;
 const segm=(a,cur_,l,c='')=>`<div class="seg ${c}">${l.map(([k,t])=>`<button data-a="${a}" data-n="${k}" aria-pressed="${cur_===k}">${t}</button>`).join('')}</div>`;
 /* Nhóm gập: nội dung chỉ được vẽ khi mở ra, nên trang dài vẫn nhẹ */
