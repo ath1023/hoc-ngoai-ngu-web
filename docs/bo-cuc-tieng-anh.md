@@ -12,12 +12,13 @@
 |---|---|
 | Today | 3 bước theo thứ tự: ôn thẻ, bài hôm nay, một bài thêm ngắn. Nút lớn luôn là bước kế tiếp |
 | Course | Weeks (giai đoạn → tuần → bài chính + bài thêm cùng chủ đề), Everyday, Work, Grammar, IELTS |
-| Practice | Listen, Speak (gồm trò chuyện với Claude), Words, Grammar, Write |
-| Chat | Trò chuyện với Mia |
+| Practice | Listen, Words, Grammar, Write |
+| Speak | Mọi phần nói: Chat (Mia, đóng vai với Claude), Lessons (phần nói của từng bài), Drills, Talks (bài nói dài), IELTS |
 | Review | Cards, Mistakes, Favorites |
 | Look up | Như cũ |
 
-- Hội thoại mở từ nút Conversation dưới bài của nó. 18 hội thoại không thuộc bài nào nằm ở Practice → Speak.
+- Hội thoại mở từ nút Conversation dưới bài của nó. 18 hội thoại không thuộc bài nào nằm ở Practice → Listen.
+- Phần nói chỉ nằm ở tab Speak (`js/pages/speak.js`). Các bước nói (`isSay` trong `js/lessons/lesson.js`) vẫn soạn chung với bài, nhưng `noSay` bỏ chúng khi mở bài học; mã bài thêm chữ `k` (`kd12`) mở riêng các bước đó. Nói xong ghi `S.log['sk d12']`, không đụng `S.done`. Muốn bỏ hẳn phần nói thì bỏ tab này: xem ghi chú đầu `speak.js`.
 - Bài ngày, bài ôn tuần và chủ đề hằng ngày chia thành phần có tên, bấm để nhảy phần. Câu bị nhảy qua tính là "skipped".
 - 282 bài thêm, mỗi bài thuộc đúng một tuần: `data/course/plan.js`.
 
@@ -42,9 +43,9 @@ Sửa tệp nào trong `js/` hay `data/` thì chạy `node tieng-anh/tools/goi.j
 
 ## Chat với Mia (12/2026)
 
-Người bạn AI để trò chuyện mọi chủ đề: `js/lessons/pal.js`, có tab Chat riêng (`js/pages/chat.js`). Bấm tab là vào thẳng chat. Mia nói tối đa 3 câu, hỏi tối đa 1 câu, dưới mỗi tin của bạn có hai câu gợi ý: Casual (khẩu ngữ) và Natural (đúng ngữ pháp, tự nhiên hơn), lưu câu sai vào thẻ ôn, nhớ chuyện cũ (60 tin gần nhất, 40 điều đáng nhớ). Trong Claude, Mia dùng Claude.
+Người bạn AI để trò chuyện mọi chủ đề: `js/lessons/pal.js`, mở từ tab Speak, mục Chat (`js/pages/chat.js`). Mia nói tối đa 3 câu, hỏi tối đa 1 câu, dưới mỗi tin của bạn có hai câu gợi ý: Casual (khẩu ngữ) và Natural (đúng ngữ pháp, tự nhiên hơn), lưu câu sai vào thẻ ôn, nhớ chuyện cũ (60 tin gần nhất, 40 điều đáng nhớ). Trong Claude, Mia dùng Claude.
 
-Ở bản web, Mia dùng Google Gemini (`js/lessons/gemini.js`). Người học tự dán key miễn phí ở tab Chat; key chỉ nằm trong localStorage `noi-tieng-anh-gemini` của máy đó, không vào file sao lưu. Tên model ở `ML` trong tệp này: model đầu hết lượt hoặc bận thì thử model sau. Các phần AI khác (đóng vai, chấm bài) vẫn chỉ chạy trong Claude.
+Ở bản web, Mia dùng Google Gemini (`js/lessons/gemini.js`). Người học tự dán key miễn phí ở tab Speak, mục Chat with Mia; key chỉ nằm trong localStorage `noi-tieng-anh-gemini` của máy đó, không vào file sao lưu. Tên model ở `ML` trong tệp này: model đầu hết lượt hoặc bận thì thử model sau. Các phần AI khác (đóng vai, chấm bài) vẫn chỉ chạy trong Claude.
 
 Đoạn chỉ dành cho bản web đặt giữa `/*WEB*/` và `/*/WEB*/`; `ban-claude.js` bỏ các đoạn này và cả `gemini.js` khi dựng bản Claude.
 
