@@ -114,7 +114,7 @@ function les(fresh){const v=view.les,o=$('#over');if(!v){shut();return}
  const f=r.f,cl=(v.i?'':'nb ')+(f?.skip?'':'ns'),W=Math.max(6,v.i/(n-1||1)*100);
  o.innerHTML=`<div class="top"><button class="xb" data-a="lx" aria-label="Exit lesson">${ic('x')}</button><div class="bar go" role="progressbar" aria-label="Lesson progress" aria-valuenow="${Math.round(v.i/n*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${v.w||W}%"></i><span class="wk" style="left:${v.w||W}%">${duckling}</span></div><span class="stc" aria-label="${star} stars">${ic('star')}${star}</span>${!v.i||s.k==='end'?ht(lesK(v.id)):''}</div>${P.length?partBar(P,s.sec)+subBar(v):''}<div class="scr"><div class="in s-${s.k}">${r.b}</div></div>${f?.raw?`<div class="foot"><div class="one">${f.raw}</div></div>`:f?`<div class="foot"><div class="${cl}">${v.i?`<button class="btn g q" data-a="lb" aria-label="Back">${ic('back')}</button>`:''}${btn(f.t||'Continue',f.a||'ln',{i:f.i??'next',dis:f.dis})}${f.skip?`<button class="btn g q" data-a="skip" aria-label="Skip this exercise" title="Skip this exercise">${ic('next')}</button>`:''}</div></div>`:''}`;
  if(v.w&&v.w!==W)requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('.bar.go i',o),k=$('.bar.go .wk',o);if(b){b.style.width=W+'%';k.style.left=W+'%';k.classList.add('mv')}}));v.w=W;
- show();const q=$('.scr',o),qi=q.firstElementChild;
+ show();const sb=$('.sbt',o),so=$('.sbt .on',o);if(so)sb.scrollLeft=so.offsetLeft-(sb.clientWidth-so.offsetWidth)/2;const q=$('.scr',o),qi=q.firstElementChild;
  /* Màn ít chữ: vịt, nút và ô gõ to hơn một chút để lấp chỗ trống, phần dư còn lại mới chia lên trên. Tính một lần khi mở bước để nút không nhảy chỗ */
  const put=([g,r,t])=>{qi.style.setProperty('--gr',g+'px');qi.style.setProperty('--ro',r+'px');qi.style.setProperty('--pt',t+'px')},room=()=>q.clientHeight-qi.offsetHeight;
  if(fresh){const z=room();v.rm=0;if(z>70&&s.k!=='intro'){v.rm=[Math.min(innerWidth<700?30:50,z*.15)|0,Math.min(18,z*.07)|0,0];put(v.rm);v.rm[2]=Math.max(0,Math.min(['ti','dict','wr','rp','sit','mis'].includes(s.k)?40:110,room()*.36))|0}}
@@ -122,10 +122,24 @@ function les(fresh){const v=view.les,o=$('#over');if(!v){shut();return}
  if(fresh){$$('.scr>.in>*',o).slice(0,8).forEach((e,i)=>{e.style.setProperty('--i',i);e.classList.add('ent')});r.go?.()}else{$('.scr',o).scrollTop=top;const fb=$('.fb',o);if(fb&&r.see)fb.scrollIntoView({block:'end',behavior:calm()?'auto':'smooth'});resnd()}const fk=f?.raw?'raw':(f?.a||'ln')+!!f?.dis;if(fresh||fk!==footK){stepAt=Date.now();footK=fk}if(fresh){ahead(v.st.slice(v.i+1,v.i+4).map(aud).filter(Boolean))}keep()}
 /* Thanh các phần: phần đang học hiện tên, các phần khác hiện số, phần đã qua có dấu xong */
 const partBar=(P,now)=>{const c=P.findIndex(p=>p[0]===now);return`<div class="pts" role="group" aria-label="Parts of this lesson">${P.map((p,i)=>`<button data-a="part" data-n="${i}" class="${i===c?'on':i<c?'d':''}" ${i===c?'aria-current="step"':''} aria-label="Part ${i+1} of ${P.length}: ${p[0]}" title="${p[0]}">${i<c?ic('check'):i===c?`${i+1}. ${p[0]}`:i+1}</button>`).join('')}</div>`};
-/* Hàng tab con trong phần Listen: mỗi bài nghe một tab, tên lấy theo loại bước nên bài dở từ bản cũ cũng có */
-const SUBN={dia:'Dialogue',lis:'Short talk',ls:'Real story'};
-const subsOf=v=>{const c=v.st[v.i].sec;return v.st.map((s,i)=>[SUBN[s.k],i,s.sec]).filter(x=>x[0]&&x[2]===c)};
-const subBar=v=>{const l=subsOf(v);return SUBN[v.st[v.i].k]&&l.length>1?`<div class="sbt" role="group" aria-label="Listening exercises in this part">${l.map(([t,i])=>`<button data-a="part" data-i="${i}" class="${i===v.i?'on':''}" ${i===v.i?'aria-current="step"':''}>${i<v.i?ic('check'):''}${t}</button>`).join('')}</div>`:''};
+/* Tab con trong mỗi phần. SUBS[tên phần]: các bộ tên tab, và hàm cho biết một bước thuộc tab số mấy (không trả gì: theo bước đứng trước).
+   Tính từ chính các bước, nên bài dở từ bản cũ cũng có. Số tab chỉ tăng: câu hỏi lại chen giữa chừng thì thuộc tab đang học */
+const isIdm=s=>!!s.id&&s.id.slice(0,2)!=='w:',SUBS={
+ Words:l=>l.some(s=>s.k==='word')?[['Set 1','Set 2','Practice','Idioms'],(s,m)=>s.k==='word'?isIdm(s)?3:+(++m.w>4):['cz','fam','pv'].includes(s.t)?2:null]
+  :[['Words','Idioms','Related','Phrasal verbs'],s=>s.t==='pv'?3:s.t==='fam'?2:+isIdm(s)],
+ Conversation:()=>[['Listen','Read','Real speed'],s=>({cl:0,cv:1,fl:2,ft:2})[s.k]],
+ Grammar:l=>l.some(s=>s.k==='gt')?[['Rule','Practice','Write'],s=>({gt:0,mc:1,wr:2})[s.k]]:[['Forms','Mistakes'],s=>+(s.t==='err')],
+ 'Listen and write':()=>[['Translate','Fill in','Full sentences'],s=>({wr:0,ti:1,dict:2})[s.k]],
+ Listen:()=>[['Phrases','Dialogue','Short talk','Real story'],s=>({hi:0,dia:1,lis:2,ls:3})[s.k]],
+ Dictation:()=>[['Dictation','Today’s words'],s=>+(s.k==='sum')],
+ Practice:()=>[['Set 1','Set 2','Set 3'],(s,m)=>s.k==='hs'?m.h++:null],
+ 'Use it':()=>[['Reply','Choose','Dictation'],s=>s.k==='dict'?2:s.t==='rep'?0:1],
+ 'Key lines':()=>[['Conversation','Phrases'],s=>+(s.k!=='cv')],
+ 'Write it':()=>[['Sentences','Your turn'],s=>+(s.k==='rp'||s.k==='mis')]};
+/* [tên, bước đầu tiên] của các tab trong phần đang học */
+const subsOf=v=>{const c=v.st[v.i].sec,l=v.st.map((s,i)=>[s,i]).filter(x=>x[0].sec===c);if(!Object.hasOwn(SUBS,c))return[];const[N,f]=SUBS[c](l.map(x=>x[0])),m={w:0,h:0},r=[];let at=-1;
+ for(const[s,i]of l){const n=Math.max(at,f(s,m)??0);if(n!==at){r.push([N[n],i]);at=n}}return r};
+const subBar=v=>{const l=subsOf(v);if(l.length<2)return'';const c=l.findLastIndex(x=>x[1]<=v.i);return`<div class="sbt" role="group" aria-label="Steps in this part">${l.map(([t,i],k)=>`<button data-a="part" data-i="${i}" class="${k===c?'on':''}" ${k===c?'aria-current="step"':''}>${k<c?ic('check'):''}${t}</button>`).join('')}</div>`};
 /* Mục lục đầu bài: tên phần, nội dung, số bước. Bấm để vào thẳng phần đó */
 const partList=(v,w)=>{const P=partsOf(v);return P.length?`<div class="tip ptl"><h3>${P.length} parts. Tap one to jump in</h3>${P.map((p,i)=>`<button data-a="part" data-n="${i}"><i>${i+1}</i><span><b>${p[0]}</b><small>${w[p[0]]||''}</small></span><em>${p[2]} step${p[2]===1?'':'s'}</em></button>`).join('')}</div>`:''};
 let stepAt=0,footK='';

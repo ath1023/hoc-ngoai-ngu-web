@@ -21,6 +21,7 @@
 - Phần nói chỉ nằm ở tab Speak (`js/pages/speak.js`). Các bước nói (`isSay` trong `js/lessons/lesson.js`) vẫn soạn chung với bài, nhưng `noSay` bỏ chúng khi mở bài học; mã bài thêm chữ `k` (`kd12`) mở riêng các bước đó. Nói xong ghi `S.log['sk d12']`, không đụng `S.done`. Muốn bỏ hẳn phần nói thì bỏ tab này: xem ghi chú đầu `speak.js`.
 - Bài Work (`c1`–`c30`, `m1`–`m9`) dựng ở `js/lessons/office.js`, đi theo tình huống: nghe hội thoại, nhặt câu, chọn cách đáp, tự viết rồi so câu mẫu, nghe chép. Tối đa 24 bước; bảng dài chia nhiều lượt, học lại gặp phần kế tiếp (`S.log.wp`). Phần nói của các bài này vẫn dựng ở `work.js` và chỉ mở từ tab Speak.
 - Bài ngày, bài ôn tuần và chủ đề hằng ngày chia thành phần có tên, bấm để nhảy phần. Câu bị nhảy qua tính là "skipped".
+- Dưới thanh phần có hàng tab con (Words: Set 1, Set 2, Practice, Idioms…). Tên tab và cách chia ở `SUBS` trong `js/lessons/lesson.js`, tính từ loại bước nên không phải lưu gì thêm. Phần chỉ có một loại bước thì không hiện hàng này.
 - 282 bài thêm, mỗi bài thuộc đúng một tuần: `data/course/plan.js`.
 
 ## Folder
