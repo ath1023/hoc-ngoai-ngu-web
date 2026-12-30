@@ -39,5 +39,5 @@ function join(xs,ks,sr,rng){const ts=ks.map(k=>+(k.match(/\d/)||[5])[0]),S=xs.ma
   const at=sr*(linked?.02:.003)|0;for(let q=0;q<at;q++)y[q]*=q/at;
   pf=F(1,p1);if(t<5)full=t;P.push({y,gap:!i?0:linked?-sr*.02|0:sr*(/^[bdgptkzcjq]/.test(ks[i])?.03:.008)|0,a:0})});
  let n=0;for(const p of P){p.a=Math.max(0,n+p.gap);n=p.a+p.y.length}const o=new Float32Array(n);for(const p of P)for(let i=0;i<p.y.length;i++)o[p.a+i]+=p.y[i];return o}
-return{join,syl,pitch}})();
+return{join,syl,pitch,voiced}})();
 if(typeof module!=='undefined')module.exports=NOI;

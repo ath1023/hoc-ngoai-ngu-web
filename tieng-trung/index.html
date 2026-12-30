@@ -208,7 +208,7 @@ nav b .rb{line-height:1.05}nav b .rb small{font-size:11px;line-height:1}.todo i{
 <main id="main"><div class="boot" role="status"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#161616" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="6" fill="#161616"/><circle cx="37" cy="13" r="6" fill="#161616"/><path d="M24 8c12 0 19 7 19 17S36 42 24 42 5 35 5 25 12 8 24 8z" fill="#fff"/><g fill="#161616" stroke="none"><ellipse cx="15.500" cy="24" rx="4.500" ry="6" transform="rotate(24 15.500 24)"/><ellipse cx="32.500" cy="24" rx="4.500" ry="6" transform="rotate(-24 32.500 24)"/><path d="M21.500 29q2.500-1.500 5 0-1 3-2.500 3t-2.500-3z"/></g><g stroke="none"><circle cx="16.500" cy="23" r="1.800" fill="#fff"/><circle cx="31.500" cy="23" r="1.800" fill="#fff"/><circle cx="11" cy="32" r="3" fill="#ffb3c2"/><circle cx="37" cy="32" r="3" fill="#ffb3c2"/></g></svg><b>Đang mở…</b></div></main>
 <nav id="nav" aria-label="Mục chính"></nav>
 <div id="toast" role="status" hidden></div><div id="over" hidden></div>
-<script src="data.js"></script><script src="videos.js"></script><script src="phrases.js"></script><script src="audio.js"></script><script src="examples.js"></script><script src="grammar.js"></script><script src="pinyin.js"></script><script src="pinyin-table.js"></script><script src="hanzi-writer.js"></script><script src="hsk3.js"></script><script src="hsk4.js"></script><script src="more.js"></script><script src="reading.js"></script><script src="say.js"></script><script src="listen.js"></script><script src="bank.js"></script><script src="gt.js"></script><script src="native.js"></script><script src="noi.js"></script><script src="practice.js"></script><script src="tone.js"></script><script src="nghia.js"></script><script src="sp.js"></script><script src="speak.js"></script><script src="cach.js"></script><script src="luyen.js"></script><script src="ui.js"></script>
+<script src="data.js"></script><script src="videos.js"></script><script src="phrases.js"></script><script src="audio.js"></script><script src="examples.js"></script><script src="grammar.js"></script><script src="pinyin.js"></script><script src="pinyin-table.js"></script><script src="hanzi-writer.js"></script><script src="hsk3.js"></script><script src="hsk4.js"></script><script src="more.js"></script><script src="reading.js"></script><script src="say.js"></script><script src="listen.js"></script><script src="bank.js"></script><script src="gt.js"></script><script src="native.js"></script><script src="noi.js"></script><script src="cung-data.js"></script><script src="cung.js"></script><script src="practice.js"></script><script src="tone.js"></script><script src="nghia.js"></script><script src="sp.js"></script><script src="speak.js"></script><script src="cach.js"></script><script src="luyen.js"></script><script src="ui.js"></script>
 <script>{
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -305,13 +305,16 @@ const FQ=[],files={},file=f=>files[f]??=fetch('audio/'+f+'.mp3').then(r=>{if(!r.
 const cut=(b,k)=>{let i=0;for(const x of AGOP[GOP[k]]||[]){if(x===k)break;for(const n of ABIN[x])i+=n}return Object.fromEntries(AUDIO[k].map((t,j)=>[t,new Uint8Array(b,(i+=ABIN[k][j])-ABIN[k][j],ABIN[k][j])]))};
 const pack=k=>packs[k]??=file(GOP[k]||k).then(b=>cut(b,k)).catch(e=>{delete packs[k];throw e});
 // Khoá ghép '@gong1+cuo4': nhiều âm rời nối thành một từ nghe liền (noi.js); noi.js không nối được thì dán thẳng, bỏ khoảng lặng
-const parts=t=>t[0]==='@'&&t.includes('+')?t.slice(1).split('+').map(x=>'@'+x):[t],hasnd=t=>parts(t).every(x=>AT[x]);
-const pre=ts=>{for(const k of new Set(ts.flatMap(parts).map(t=>AT[t]).filter(Boolean)))pack(k).catch(()=>{})};
-const joinw=async(bs,ks)=>{const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new C(1,1,44100),as=await Promise.all(bs.map(b=>new Promise((ok,no)=>{const p=c.decodeAudioData(b.slice().buffer,ok,no);p?.catch?.(no)}))),sr=as[0].sampleRate;let mot;try{mot=NOI.join(as.map(a=>a.getChannelData(0)),ks,sr)}catch{}
- const gap=mot?0:Math.round(sr*.035),cs=mot?[mot]:as.map(a=>{const x=a.getChannelData(0);let m=0;for(const v of x)m=Math.max(m,Math.abs(v));let i=0,j=x.length-1;while(i<j&&Math.abs(x[i])<m*.03)i++;while(j>i&&Math.abs(x[j])<m*.03)j--;return x.subarray(Math.max(0,i-(sr*.01|0)),Math.min(x.length,j+(sr*.03|0)))}),pad=Math.round(sr*.06),n=cs.reduce((s,x)=>s+x.length+gap,pad*2),d=new DataView(new ArrayBuffer(44+n*2));
+const parts=t=>t[0]==='@'&&t.includes('+')?t.slice(1).split('+').map(x=>'@'+x):[t],hasnd=t=>t[0]==='~'?CUNG.has(t)&&CUNG.srcs(t).every(x=>AT[x]):parts(t).every(x=>AT[x]);
+const pre=ts=>{for(const k of new Set(ts.flatMap(t=>t[0]==='~'?CUNG.srcs(t):parts(t)).map(t=>AT[t]).filter(Boolean)))pack(k).catch(()=>{})};
+const wav=(cs,sr,gap=0)=>{const pad=Math.round(sr*.06),n=cs.reduce((s,x)=>s+x.length+gap,pad*2),d=new DataView(new ArrayBuffer(44+n*2));
  const w=(o,s)=>[...s].forEach((x,i)=>d.setUint8(o+i,x.charCodeAt(0)));w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
  let o=pad;for(const x of cs){const f=sr*.004|0;for(let i=0;i<x.length;i++)d.setInt16(44+(o+i)*2,Math.max(-1,Math.min(1,x[i]*Math.min(1,i/f,(x.length-i)/f)))*32767,true);o+=x.length+gap}return new Blob([d.buffer],{type:'audio/wav'})};
-const clip=async t=>{if(urls[t])return urls[t];if(t.includes('+')&&t[0]==='@'){const bs=await Promise.all(parts(t).map(async x=>(await pack(AT[x]))[x]));return urls[t]??=URL.createObjectURL(await joinw(bs,parts(t).map(x=>x.slice(1))).catch(()=>new Blob(bs,{type:'audio/mpeg'})))}const x=(await pack(AT[t]))[t];return urls[t]??=URL.createObjectURL(new Blob([x],{type:'audio/mpeg'}))};
+// Khoá '~': đáp án sai, đọc lại từ chính bản thu ở nút phát nên cùng một giọng (cung.js)
+const pcm24=async t=>{const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new C(1,1,CUNG.SR),b=(await pack(AT[t]))[t],a=await new Promise((ok,no)=>{const p=c.decodeAudioData(b.slice().buffer,ok,no);p?.catch?.(no)});return a.getChannelData(0)};
+const joinw=async(bs,ks)=>{const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new C(1,1,44100),as=await Promise.all(bs.map(b=>new Promise((ok,no)=>{const p=c.decodeAudioData(b.slice().buffer,ok,no);p?.catch?.(no)}))),sr=as[0].sampleRate;let mot;try{mot=NOI.join(as.map(a=>a.getChannelData(0)),ks,sr)}catch{}
+ const gap=mot?0:Math.round(sr*.035),cs=mot?[mot]:as.map(a=>{const x=a.getChannelData(0);let m=0;for(const v of x)m=Math.max(m,Math.abs(v));let i=0,j=x.length-1;while(i<j&&Math.abs(x[i])<m*.03)i++;while(j>i&&Math.abs(x[j])<m*.03)j--;return x.subarray(Math.max(0,i-(sr*.01|0)),Math.min(x.length,j+(sr*.03|0)))});return wav(cs,sr,gap)};
+const clip=async t=>{if(urls[t])return urls[t];if(t[0]==='~'){const x=await CUNG.make(t,pcm24);if(!x)throw Error('không tạo được tiếng');return urls[t]??=URL.createObjectURL(wav([x],CUNG.SR))}if(t.includes('+')&&t[0]==='@'){const bs=await Promise.all(parts(t).map(async x=>(await pack(AT[x]))[x]));return urls[t]??=URL.createObjectURL(await joinw(bs,parts(t).map(x=>x.slice(1))).catch(()=>new Blob(bs,{type:'audio/mpeg'})))}const x=(await pack(AT[t]))[t];return urls[t]??=URL.createObjectURL(new Blob([x],{type:'audio/mpeg'}))};
 // iPhone chỉ cho phát sau khi người dùng chạm: mở khoá trình phát ở lần chạm đầu
 const SIL='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA==';
 document.addEventListener('click',()=>{au.src=SIL;au.play().catch(()=>{})},{capture:true,once:true});
@@ -320,10 +323,11 @@ const NOSND='Chưa phát được tiếng. Hãy tắt chế độ im lặng, tă
 const hush=()=>{const c=cur;cur=null;try{au.pause();syn?.cancel();tts?.stop()}catch{}c?.()};
 function say(t,slow){hush();return new Promise(ok=>{let end;const fin=()=>{clearTimeout(end);if(cur===fin)cur=null;ok()};cur=fin;lastSay='';
   const live=()=>cur===fin,rate=slow?.55:S.rate;
-  (async()=>{if(hasnd(t)){try{const u=await clip(t);if(!live())return;const word=WORDS[t]||EXTRA[t]||t[0]==='@',n=word?Math.min(1,S.rate+.15):S.rate/.85,r=slow?Math.max(.5,t[0]==='@'?n*.6:Math.min(.65,n*.7)):n;
+  (async()=>{if(hasnd(t)){try{const u=await clip(t);if(!live())return;const word=WORDS[t]||EXTRA[t]||t[0]==='@'||t[1]==='w'&&t[0]==='~',n=word?Math.min(1,S.rate+.15):S.rate/.85,r=slow?Math.max(.5,t[0]==='@'?n*.6:Math.min(.65,n*.7)):n;
      au.onended=()=>live()&&fin();au.src=u;au.preservesPitch=au.webkitPreservesPitch=true;au.defaultPlaybackRate=au.playbackRate=r;await au.play();lastSay='file';
      end=setTimeout(fin,2e3+1e3*(isFinite(au.duration)?au.duration:6)/r);return}
     catch(e){if(!live())return;lastSay=e.name||'lỗi';if(e.name==='NotAllowedError'){toast('Chạm thêm lần nữa để nghe.');fin();return}}}
+   if(t[0]==='~'){if(live()){toast('Chưa tải được tiếng của đáp án này. Kiểm tra mạng rồi chạm lại.');fin()}return}
    device(t[0]==='@'?parts(t).map(t=>(CHR[mark(t.slice(1,-1),+t.slice(-1))]||'')[0]||t.slice(1,-1)).join(''):t,rate,live,fin)})()})}
 // Giọng của máy, rồi giọng của Claude; không có cả hai thì báo, không im lặng bỏ qua
 function device(t,rate,live,fin){let on=false;
@@ -522,7 +526,9 @@ look(){return `<div class="in"><div class="seg">${[['w','Từ'],['s','Ngữ phá
 const sense=v=>v.toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;/]/).map(x=>x.trim()).filter(Boolean);let SEN=null;
 // Từ khác cùng nghĩa tiếng Việt, để không ra đề mơ hồ
 const twins=w=>{if(!SEN){SEN={};for(const x of Object.values(WORDS))for(const v of sense(x.vi))(SEN[v]??=[]).push(x.h)}return[...new Set(sense(WORDS[w].vi).flatMap(v=>SEN[v]))].filter(x=>x!==w)};
-const others=(w,n=3)=>{const W=WORDS[w],t=twins(w),top=Math.max(W.day+7,14),c=Object.values(WORDS).filter(x=>x.h!==w&&x.day<=top&&(W.day<57||x.day>W.day-28)&&x.p!==W.p&&!t.includes(x.h)&&!x.h.includes(w)&&!w.includes(x.h));return shuf(c).slice(0,n).map(x=>x.h)};
+// Hai từ có cùng giọng đọc không: đáp án nghe so sánh ưu tiên từ cùng giọng
+const CGV=new Set(CG.v),vo=(a,b)=>+(CGV.has(a)===CGV.has(b));
+const others=(w,n=3)=>{const W=WORDS[w],t=twins(w),top=Math.max(W.day+7,14),c=Object.values(WORDS).filter(x=>x.h!==w&&x.day<=top&&(W.day<57||x.day>W.day-28)&&x.p!==W.p&&!t.includes(x.h)&&!x.h.includes(w)&&!w.includes(x.h));return shuf(c).sort((a,b)=>vo(b.h,w)-vo(a.h,w)).slice(0,n).map(x=>x.h)};
 const cloze=w=>(EXAMPLES[w]||[]).find(x=>x.t.filter(y=>y[0].includes(w)).length===1&&x.t.some(y=>y[0]===w)&&x.t.filter(y=>y[1]).length>2);
 const gapzh=(t,w)=>zh(t.map(y=>y[0]===w?['＿＿','']:y));
 const hash=w=>[...w].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7);
@@ -632,6 +638,8 @@ function pqs(m,id,n=10){const out=[],add=q=>{if(q&&!out.some(x=>x.y===q.y&&x.m==
  const is=shuf(PII.map(x=>x[0]).filter(Boolean)).slice(0,4),pool=PSY.filter(x=>is.includes(x.i)&&rt(x.b).length>(m==='tone'?2:0)),ss=id==='all'?shuf(PSETS).slice(0,4):PSETS.filter(s=>s.id===id);
  for(let i=0;i<200&&out.length<n;i++){if(m==='pair')add(qpair(ss[i%ss.length]));else{const b=pool[Math.random()*pool.length|0].b;add({k:'pq',m,y:b+shuf(rt(b))[0]})}}return out}
 // Bộ câu phân biệt thanh, mỗi lần mở trộn mới: âm đơn, từ hai âm, từ cùng âm khác thanh, từ trong câu
+// Khoá tiếng của cách đọc y (cùng âm, khác thanh), làm từ bản thu của w
+const mnk=(w,y)=>{const i=CG.w[w.h]?.[2].findIndex(o=>o[0].join()===y);return i>=0?`~w${i}~${w.h}`:''};
 let MNG=null;const flatp=p=>p.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g,'').normalize('NFC');
 function tset(n){const top=Math.max(LVS[0].b,BL().b,...Object.keys(S.done).map(Number)),W=shuf(Object.values(WORDS).filter(w=>w.day<=top&&AT[w.h])).map(w=>EX.word(w.h)).filter(Boolean),k=x=>Math.round(n*x);
  const one=[],ub=new Set(),ad1=y=>{const b=y.slice(0,-1);if(!ub.has(b)&&rt(b).length>2&&rt(b).includes(+y.slice(-1))){ub.add(b);one.push({k:'pq',m:'tone',y})}};
@@ -641,9 +649,9 @@ function tset(n){const top=Math.max(LVS[0].b,BL().b,...Object.keys(S.done).map(N
  const bk={};for(const w of W)if(w.s.length===2)(bk[w.s.map(x=>x.t).join('')]??=[]).push(w);const two=[],bs=shuf(Object.values(bk));for(let i=0;two.length<k(.3)&&i<40;i++)for(const b of bs){const q=b[i]&&EX.qwt(b[i]);if(q&&two.length<k(.3))two.push(q)}
  // Từ cùng âm khác thanh: 买 với 卖, 眼睛 với 眼镜
  if(!MNG||MNG.top!==top){const g={};for(const w of W){const x=WORDS[w.h];(g[flatp(x.p).replace(/ /g,'')]??=[]).push(w)}MNG={top,g:Object.values(g).filter(a=>new Set(a.map(w=>WORDS[w.h].p)).size>1)}}
- const mn=[],gs=shuf(MNG.g).sort((a,b)=>(b[0].s.length>1)-(a[0].s.length>1)).flatMap((g,i)=>i<k(.08)||g[0].s.length<2?[g]:[]),used=new Set();for(let r=0;mn.length<k(.28)&&r<4;r++)for(const g of shuf(gs)){if(mn.length>=k(.28))break;const a=shuf(g),w=a.find(x=>!used.has(x.h));if(!w)continue;const ks=new Set([w.s.map(skeyr).join()]),o=[w];for(const x of a){const y=x.s.map(skeyr).join();if(o.length<4&&!ks.has(y)){ks.add(y);o.push(x)}}if(o.length<2)continue;used.add(w.h);
-   const op=shuf(o.map(x=>x.s.map(skeyr))),wd=Object.fromEntries(o.map(x=>[x.s.map(skeyr).join(),x.h])),me=w.s.map(skeyr).join();mn.push({k:'xq',m:'mn',say:w.h,h:w.h,wd,o:op,y:op.findIndex(x=>x.join()===me)})}
- const st=[];for(const d of shuf(DAYS.filter(d=>d.day<=top).map(d=>d.day))){if(st.length>=n-one.length-two.length-mn.length)break;const own=new Set(byDay[d].words),q=shuf(EX.sents([d]).filter(x=>x.h.length>3&&x.h.length<15)).map(x=>EX.qst(x,own)).find(Boolean);if(q&&!st.some(x=>x.say===q.say))st.push(q)}
+ const mn=[],gs=shuf(MNG.g).sort((a,b)=>(b[0].s.length>1)-(a[0].s.length>1)).flatMap((g,i)=>i<k(.08)||g[0].s.length<2?[g]:[]),used=new Set();for(let r=0;mn.length<k(.28)&&r<4;r++)for(const g of shuf(gs)){if(mn.length>=k(.28))break;const a=shuf(g),w=a.find(x=>!used.has(x.h)&&CG.m[x.h]);if(!w)continue;const ks=new Set([w.s.map(skeyr).join()]),o=[w];for(const x of a){const y=x.s.map(skeyr).join();if(o.length<4&&!ks.has(y)&&x!==w&&mnk(w,y)){ks.add(y);o.push(x)}}if(o.length<2)continue;used.add(w.h);
+   const op=shuf(o.map(x=>x.s.map(skeyr))),wd=Object.fromEntries(o.map(x=>[x.s.map(skeyr).join(),x.h])),me=w.s.map(skeyr).join();mn.push({k:'xq',m:'mn',say:w.h,h:w.h,wd,o:op,y:op.findIndex(x=>x.join()===me),ck:op.map(x=>mnk(w,x.join())||'')})}
+ const st=[];for(const d of shuf(DAYS.filter(d=>d.day<=top).map(d=>d.day))){if(st.length>=n-one.length-two.length-mn.length)break;const q=shuf(EX.sents([d])).map(EX.qst).find(Boolean);if(q&&!st.some(x=>x.say===q.say))st.push(q)}
  return shuf([...one,...two,...mn,...st])}
 const skeyr=x=>x.b+x.t+(x.r?'r':'');
 const tq=V=>V.st.filter(x=>x.k!=='end'&&!x.re),tmode=V=>V?.m==='t100';
@@ -815,7 +823,7 @@ const xdiff=s=>s.o[s.y].findIndex((k,i)=>k!==s.o[s.p][i]);
 const XH={wt:['Bạn nghe thấy thanh nào?','Nhìn đường thanh: âm đi ngang, đi lên, xuống rồi lên, hay rơi mạnh.'],ws:['Bạn nghe thấy từ nào?','Các lựa chọn chỉ khác nhau một âm.'],st:['Từ ở chỗ trống có thanh gì?','Nghe cả câu rồi chọn.'],lc:['Câu này nghĩa là gì?','Chữ sẽ hiện sau khi bạn chọn.'],mn:['Bạn nghe thấy từ nào?','Các từ này cùng âm, chỉ khác thanh.'],rp:['Đáp lại thế nào cho hợp?','Nghe người ta nói rồi chọn câu đáp.'],nv:['Ngoài đời nói thế nào?','Nghe câu trong sách rồi chọn cách nói đời thường.']};
 function xqv(s){const d=s.p!=null,ok=d&&s.ok,py=/^(wt|ws|st|mn)$/.test(s.m),two=d&&s.m==='wt'&&/3r?,[^,]*3/.test(s.o[s.y].join()),opt=o=>py?`${s.m==='ws'?'':`<span class="tl">${o.map(k=>`<i>${tdraw(kt(k))}</i>`).join('')}</span>`}<b class="pyb">${o.map(kk).join(' ')}</b>${s.wd?`<small class="mnw"><span lang="zh" data-np>${s.wd[o.join()]}</span> ${(WORDS[s.wd[o.join()]]||EXTRA[s.wd[o.join()]]).vi}</small>`:''}`:s.m==='lc'?o:zh(o.t);
  let b='';if(d){const w=s.h&&(WORDS[s.h]||EXTRA[s.h]);b=w?mem(w):s.m==='nv'?`<div class="tip nvb"><b class="nvl">Trong sách</b>${zh(s.t)}</div>${zh(s.o[s.y].t)}<p>${s.vi}</p>`:s.m==='rp'?`<div class="ln">${zh(s.t)}<span class="sm">${s.vi}</span></div><div class="ln me">${zh(s.o[s.y].t)}<span class="sm">${s.o[s.y].vi}</span></div>`:`${zh(s.t)}<p>${s.vi}</p>`;
-  if(!ok&&py){const i=xdiff(s),a=s.o[s.p][i],c=s.o[s.y][i],tip=s.m==='ws'?PSETS.find(x=>x.id===s.tp[s.p])?.tip:kt(c)<5?`${TONE[kt(c)-1][0]}: ${TONE[kt(c)-1][2]}`:'Thanh nhẹ: ngắn và nhẹ, không kéo dài.';b+=`<p class="sm fy">Bạn chọn: <b class="pyb">${s.o[s.p].map(kk).join(' ')}</b></p><p>${tip}</p>`}
+  if(!ok&&py){const i=xdiff(s),a=s.o[s.p][i],c=s.o[s.y][i],tip=s.m==='ws'?PSETS.find(x=>x.id===s.tp[s.p])?.tip:kt(c)<5?`${TONE[kt(c)-1][0]}: ${TONE[kt(c)-1][2]}`:'Thanh nhẹ: ngắn và nhẹ, không kéo dài.';b+=`<p class="sm fy">Bạn chọn: <b class="pyb">${s.o[s.p].map(kk).join(' ')}</b></p>${tip?`<p>${tip}</p>`:''}`}
   if(two)b+='<p>Hai thanh 3 đi liền thì âm trước đọc thành thanh 2, nhưng khi viết vẫn ghi thanh 3.</p>';if(!ok&&s.m==='lc')b+=`<p class="sm fy">Bạn chọn: ${s.o[s.p]}</p>`;if(!ok&&/^(rp|nv)$/.test(s.m))b+=`<p class="sm fy">Câu bạn chọn nghĩa là: ${s.o[s.p].vi}</p>`;b+=py?cmpv(cmpk(s)):cmpv(cmps(/^(rp|nv)$/.test(s.m)?s.o:s.o.map(v=>({vi:v,t:s.src?.[v]})),s.y,s.p),1)}
  return`<h2>${XH[s.m][0]}</h2><p>${XH[s.m][1]}</p>${s.m==='nv'&&!d?`<div class="tip nvb">${zh(s.t)}</div>`:''}${s.m==='st'&&!d?`<div class="tip">${zh(s.t.map((y,i)=>i===s.i?['＿＿','']:y))}</div>`:''}<button class="mic" data-a="say" data-t="${esc(s.say)}" aria-label="Nghe lại">${I.play}</button>${d?'':`<button class="btn g" data-a="slow" data-t="${esc(s.say)}">Nghe chậm</button>`}
  <div class="opt${py?' xo':''}">${s.o.map((o,i)=>`<button data-a="xans" data-i="${i}" class="${d?i===s.y?'ok':i===s.p?'no':'':''}">${opt(o)}${d?mk(i===s.y?'ok':i===s.p?'no':''):''}</button>`).join('')}</div>${d?fb(ok,s.m==='nv'?rawT(s.o[s.y].t):s.say,b,'Chưa đúng!'):''}`}
@@ -849,7 +857,7 @@ PAGE.ex=()=>{const V=BL(),d=xday(),L=byDay[d],r=S.ex[d]||[],w=weak();
 /* ---------- Bài học ---------- */
 const sampleN=(a,n)=>shuf(a).slice(0,n);
 // Câu hỏi chọn từ: đáp án nhiễu không trùng nghĩa, không trùng âm với từ đang hỏi
-const mkq=(w,k)=>{const W=WORDS[w],t=twins(w),near=Object.values(WORDS).filter(x=>x.h!==w&&x.day<=W.day+7&&(W.day<57||x.day>W.day-28)&&x.vi!==W.vi&&x.p!==W.p&&!t.includes(x.h)),o=[];for(const x of shuf(near)){if(o.length>2)break;if(!o.some(y=>WORDS[y].vi===x.vi||WORDS[y].p===x.p))o.push(x.h)}return{k,w,o:shuf([w,...o])}};
+const mkq=(w,k)=>{const W=WORDS[w],t=twins(w),near=Object.values(WORDS).filter(x=>x.h!==w&&x.day<=W.day+7&&(W.day<57||x.day>W.day-28)&&x.vi!==W.vi&&x.p!==W.p&&!t.includes(x.h)),o=[];for(const x of shuf(near).sort((a,b)=>vo(b.h,w)-vo(a.h,w))){if(o.length>2)break;if(!o.some(y=>WORDS[y].vi===x.vi||WORDS[y].p===x.p))o.push(x.h)}return{k,w,o:shuf([w,...o])}};
 // Chia từ thành nhóm 3-4, học xong nhóm nào hỏi lại ngay nhóm đó
 const groups=ws=>{const n=Math.ceil(ws.length/4),g=[];for(let i=0,j=0;i<n;i++){const k=Math.ceil((ws.length-j)/(n-i));g.push(ws.slice(j,j+=k))}return g};
 const wordSteps=(ws,d)=>groups(ws).flatMap((g,i)=>[...g.map(w=>({k:'word',w})),...shuf(g).map((w,j)=>mkq(w,(i+j)%2?'pick':'hear')),...(d?LUY.use(d,i,g):[])]);
@@ -883,7 +891,7 @@ const cmpv=(rs,one)=>{rs=rs.filter((r,i,a)=>r.k&&hasnd(r.k)&&a.findIndex(x=>x.k=
 const mkc=(i,y,p)=>i===y?'ok':i===p?'no':'';
 // Từ gồm nhiều âm: đọc liền, hai thanh 3 đi cạnh nhau thì âm trước thành thanh 2 như khi nói
 const jkey=ks=>{const a=ks.map(kn),t=EX.surf(a.map(kt)),b=a.map((k,i)=>k.slice(0,-1)+t[i]);return'@'+(b.every(hask)?b:a).join('+')};
-const cmpk=s=>s.o.map((ks,i)=>{const w=s.wd?.[ks.join()],W=w&&(WORDS[w]||EXTRA[w]);return{k:w||jkey(ks),h:`<b class="pyb">${ks.map(kk).join(' ')}</b>${W?`<small><span lang="zh" data-np>${w}</span> ${W.vi}</small>`:''}`,c:mkc(i,s.y,s.p)}});
+const cmpk=s=>s.o.map((ks,i)=>{const w=s.wd?.[ks.join()],W=w&&(WORDS[w]||EXTRA[w]);return{k:i===s.y?s.say:s.ck?.[i]||w||jkey(ks),h:`<b class="pyb">${ks.map(kk).join(' ')}</b>${W?`<small><span lang="zh" data-np>${w}</span> ${W.vi}</small>`:''}`,c:mkc(i,s.y,s.p)}});
 const cmpw=(o,y,p)=>o.map(x=>({k:x,h:`<b lang="zh" data-np>${x}</b> <b class="pyb">${WORDS[x].p}</b><small>${WORDS[x].vi}</small>`,c:mkc(x,y,p)}));
 const cmps=(o,y,p)=>o.map((x,i)=>x.t?{k:rawT(x.t),h:`${zh(x.t)}<small>${x.vi}</small>`,c:mkc(i,y,p)}:{});
 const fb=(ok,t,body,no='Câu đúng là:')=>`<div class="fb ${ok?'y':'n'}" role="status"><div class="fh"><span class="fw">${ok?HAP+burst():SAD}</span><b>${ok?'Đúng rồi!':no}</b>${play(t)}</div>${body}</div>`;
@@ -1039,7 +1047,7 @@ x(){hush();rec?.abort?.();const q=RD.quit(),V=view.les,h=V&&hok(V.day)&&V.st===h
  tstop(){hush();const V=view.les;if(!tmode(V))return;V.i=V.st.length-1;finish();les(true)},
  xans(e){const V=view.les,s=st();if(s.p!=null)return;s.p=+e.i;s.ok=s.p===s.y;
   if(!s.re&&s.m!=='lc'&&s.m!=='rp'&&s.m!=='nv'){const mine=k=>!/\dr$/.test(k)&&hask(k)&&PBY[k.slice(0,-1)],c=s.o[s.y];for(const k of s.ok?c:[c[xdiff(s)]])if(mine(k)&&kt(k)<5)pmark(k,s.ok)}
-  if(!s.ok&&!s.re){const j=shuf(s.o.map((_,i)=>i));V.st.splice(reat(V),0,{...s,p:null,ok:null,re:1,o:j.map(i=>s.o[i]),y:j.indexOf(s.y),...(s.tp?{tp:j.map(i=>s.tp[i])}:{})})}
+  if(!s.ok&&!s.re){const j=shuf(s.o.map((_,i)=>i));V.st.splice(reat(V),0,{...s,p:null,ok:null,re:1,o:j.map(i=>s.o[i]),y:j.indexOf(s.y),...(s.tp?{tp:j.map(i=>s.tp[i])}:{}),...(s.ck?{ck:j.map(i=>s.ck[i])}:{})})}
   say(s.say);FX=1;les()},
  xmic(){const V=view.les,s=st();listen({start(){$('#mic')?.classList.add('on');const h=$('#heard');if(h)h.textContent='Đang nghe…'},part(t){const h=$('#heard');if(h)h.textContent=t},done(t){if(view.les!==V||st()!==s)return;s.tx=t;s.err='';les()},fail(){if(view.les!==V||st()!==s)return;les();const h=$('#heard');if(h&&!micBad)h.textContent='Chưa nghe rõ. Bấm micro rồi nói lại nhé.'}})},
  async xask(){const V=view.les,s=st(),t=(s.tx||'').trim();if(!t||xw===s)return;hush();xw=s;s.err='';les();await sampleP;let r=null;
