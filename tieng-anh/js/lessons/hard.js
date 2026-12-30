@@ -10,7 +10,8 @@ const hgaps=en=>{const t=en.split(' '),k=Math.max(2,Math.min(4,Math.round(t.leng
 let hardN=Math.random()*3|0;
 Q.hard=(en,vi,id,md)=>{const g=hgaps(en);let m=md||['gap','ini','mem'][hardN++%3];if(m==='gap'&&g.length<2)m='ini';if(m==='ini'&&!vi)m='mem';return{k:'wr',md:m,g,en,vi,id,v:'',pl:0,r:null,ok:null}};
 /* Bài đang làm dở lưu từ bản cũ còn bước xếp chữ: đổi sang dạng mới, không bỏ cả bài */
-const oldStep=s=>s?.k==='join'?Q.hard(s.en,s.vi,s.id):s;
+/* Bước của bài dở từ bản cũ đổi sang dạng mới. Trước 30/12/2026 bài chép (sd) và Today's words (sum) nằm chung một phần Dictation */
+const oldStep=s=>s?.k==='join'?Q.hard(s.en,s.vi,s.id):s?.sec&&s.k==='sd'?{...s,sec:'Listen'}:s?.sec&&s.k==='sum'?{...s,sec:SUMT}:s;
 const wrGot=s=>{const v=s.v.split('|');return s.g.map((i,n)=>hword(v[n]||'')===hword(s.en.split(' ')[i]))};
 const wrVals=()=>$$('#over .wi').map(x=>x.value.replace(/\|/g,'').trim()).join('|');
 STEP.wr=s=>{const dn=s.ok!==null,t=s.en.split(' '),[h,sub]={gap:['Fill in every gap','One small word goes in each gap'],ini:['Write the whole sentence','You only get the meaning and the first letters'],mem:['Write it from memory','You can play it twice, then write every word']}[s.md];

@@ -63,7 +63,7 @@ const learnt=(f=()=>1)=>shuf(Object.keys(S.srs).filter(k=>CARD[k]&&f(k))).sort((
 
 /* ---------- Các loại bài ---------- */
 /* Phần của bài: mỗi bước mang tên phần (sec). part(st, tên) gắn tên cho những bước chưa có */
-const part_=(st,t)=>{st.forEach(s=>s.sec??=t);return st};
+const SUMT='Today’s words',part_=(st,t)=>{st.forEach(s=>s.sec??=t);return st};
 /* [tên, bước đầu tiên, số bước] của từng phần. Bài làm lại câu sai và bài tập lẻ thì không chia phần */
 const partsOf=v=>{if(/^[qx]/.test(v.id))return[];const m=new Map;v.st.forEach((s,i)=>{if(s.sec){const x=m.get(s.sec);x?x[2]++:m.set(s.sec,[s.sec,i,1])}});return m.size>1?[...m.values()]:[]};
 /* Bài theo ngày: học từ rồi nói ngay một câu với từ đó, sau đó cả hội thoại, ngữ pháp, nghe chép và bài nghe. Bước nói (use, you, mis …) vẫn soạn ở đây nhưng chỉ mở từ tab Speak, xem noSay */
@@ -77,14 +77,14 @@ function dayLesson(d){const L=DAYBY[d],w=words(d),im=idioms(d),pool=[...w,...(d>
  /* Listen and write: câu mới có từ hôm nay, thêm một câu có từ đã học trước đó */
  const fr=fresh_(['d'+d],4),of=old.map(k=>BYID[k]).filter(Boolean);
  st.push(...[Q.dw(cut(w,1)[0]),Q.fg(fr[0]),...fr.slice(1).map(Q.fd),of.length&&Q.fd(of[0])].filter(Boolean));part_(st,'Listen and write');
- st.push({k:'dia',d,on:-1,vi:0},{k:'lis',d,sp:1,q:L.lis.q.map(q=>({o:shuf([0,1,2]),p:null}))},{k:'mis',m:L.m,v:'',r:null});const[ls,sd]=stSteps(d);if(ls)st.push(ls);part_(st,'Listen');if(sd)st.push(sd);st.push({k:'sum',d});part_(st,sd?'Dictation':'Listen');st.push({k:'end',d});return st}
+ st.push({k:'dia',d,on:-1,vi:0},{k:'lis',d,sp:1,q:L.lis.q.map(q=>({o:shuf([0,1,2]),p:null}))},{k:'mis',m:L.m,v:'',r:null});const[ls,sd]=stSteps(d);if(ls)st.push(ls,sd);part_(st,'Listen');st.push({k:'sum',d});part_(st,SUMT);st.push({k:'end',d});return st}
 function reviewLesson(d){const ds=DAYS.filter(x=>weekOf(x.d)===weekOf(d)),w=ds.flatMap(x=>words(x.d)),im=ds.flatMap(x=>idioms(x.d)),st=[{k:'intro',d,sec:''}];
  const g=cut(ds,6);g.slice(0,4).forEach(x=>st.push(Q.gq('d'+x.d,cut(x.g.q,1)[0])));g.slice(2).forEach(x=>st.push(Q.err('d'+x.d)));part_(st,'Grammar');
  shuf(w).slice(0,12).forEach((id,i)=>st.push([Q.cz,Q.hear,Q.def][i%3](id,w)));st.push(...useSteps([...w,...im].map(id=>BYID[id]),5,1));
  cut(im,4).forEach((id,i)=>st.push([Q.cz,Q.def][i%2](id,im)));cut(w,6).map(Q.fam).filter(Boolean).slice(0,3).forEach(x=>st.push(x));shuf(w).map(Q.pv).filter(Boolean).slice(0,4).forEach(x=>st.push(x));part_(st,'Words');
  cut(ds,3).forEach(x=>{const j=hardFrom(x.d)[0];if(j)st.push(Q.hard(j[0],j[1]))});
  const fr=fresh_(ds.map(x=>'d'+x.d),8);st.push(...[...cut(w,3).map(Q.dw),...fr.slice(0,2).map(Q.fg),...fr.slice(2).map(Q.fd)].filter(Boolean));part_(st,'Listen and write');
- const r=cut(ds,1)[0],sc=(weekOf(d)*2-2)%FSC.length;st.push(...cvSteps('d'+r.d),fsQ(sc),{k:'ft',n:sc,on:-1,vi:1});part_(st,'Conversation');st.push({k:'mis',m:'Weekly review: talk for 1 to 2 minutes about something that really happened to you. Use at least 4 new words from this week. Some ideas: '+cut(w,8).map(x=>gen(x.slice(2))).join(', ')+'.',v:'',r:null});part_(st,'Speak');const[ls,sd]=stSteps(d);if(ls){st.push(ls);part_(st,'Listen');st.push(sd);part_(st,'Dictation')}st.push({k:'end',d});return st}
+ const r=cut(ds,1)[0],sc=(weekOf(d)*2-2)%FSC.length;st.push(...cvSteps('d'+r.d),fsQ(sc),{k:'ft',n:sc,on:-1,vi:1});part_(st,'Conversation');st.push({k:'mis',m:'Weekly review: talk for 1 to 2 minutes about something that really happened to you. Use at least 4 new words from this week. Some ideas: '+cut(w,8).map(x=>gen(x.slice(2))).join(', ')+'.',v:'',r:null});part_(st,'Speak');const[ls,sd]=stSteps(d);if(ls){st.push(ls,sd);part_(st,'Listen')}st.push({k:'end',d});return st}
 function gramLesson(n){const k='g'+n,g=GRX[n-1],e=g.e.filter(hardOK);return[{k:'gt',g:k},...g.q.map(q=>Q.gq(k,q)),Q.err(k),...e.slice(0,2).map(x=>Q.hard(x[0],x[1])),...fresh_(['g'+n],2).map(Q.fd),Q.say(...g.e[0]),{k:'end',d:0}]}
 function patLesson(n){const t=PAT[n-1],ids=t.i.map(x=>'p:'+x[2]),pool=PAT.flatMap(g=>g.i.map(x=>'p:'+x[2])),st=[{k:'pi',n}];for(let i=0;i<ids.length;i+=3){const g=ids.slice(i,i+3);g.forEach(id=>st.push({k:'word',id}));shuf(g).forEach((id,j)=>st.push(sentQ(id,pool,j)))}
  fresh_(['p'+n],3).forEach(x=>st.push(Q.fd(x)));cut(ids,2).forEach(id=>st.push(Q.say(CARD[id].en,CARD[id].vi)));st.push(...cvSteps('p'+n),{k:'end',d:0});return[st,ids]}
@@ -130,8 +130,7 @@ const isIdm=s=>!!s.id&&s.id.slice(0,2)!=='w:',SUBS={
  Conversation:()=>[['Listen','Read','Real speed'],s=>({cl:0,cv:1,fl:2,ft:2})[s.k]],
  Grammar:l=>l.some(s=>s.k==='gt')?[['Rule','Practice','Write'],s=>({gt:0,mc:1,wr:2})[s.k]]:[['Forms','Mistakes'],s=>+(s.t==='err')],
  'Listen and write':()=>[['Translate','Fill in','Full sentences'],s=>({wr:0,ti:1,dict:2})[s.k]],
- Listen:()=>[['Phrases','Dialogue','Short talk','Real story'],s=>({hi:0,dia:1,lis:2,ls:3})[s.k]],
- Dictation:()=>[['Dictation','Today’s words'],s=>+(s.k==='sum')],
+ Listen:()=>[['Phrases','Dialogue','Short talk','Real story','Dictation'],s=>({hi:0,dia:1,lis:2,ls:3,sd:4})[s.k]],
  Practice:()=>[['Set 1','Set 2','Set 3'],(s,m)=>s.k==='hs'?m.h++:null],
  'Use it':()=>[['Reply','Choose','Dictation'],s=>s.k==='dict'?2:s.t==='rep'?0:1],
  'Key lines':()=>[['Conversation','Phrases'],s=>+(s.k!=='cv')],

@@ -6,8 +6,8 @@ const stK=d=>h36('st:'+d);
 /* Tốc độ nghe: VOA đọc chậm nên không có mức gốc 1. Bước dở từ bản cũ còn ghi 1 thì tính là mức đầu */
 const ST_SP=[[1.15,'Medium'],[1.3,'Fast']],stSp=s=>Math.max(s.sp,ST_SP[0][0]);
 const stSteps=d=>STORY[d]?[{k:'ls',d,a:{},f:0,vi:0,sp:ST_SP[0][0],at:0},stDict(d,0)]:[];
-/* Dòng tả hai phần Listen và Dictation ở mục lục đầu bài */
-const stSec=d=>STORY[d]?{Listen:`${isRev(d)?'A':'A dialogue, a short listening, then a'} real recording: ${esc(STORY[d].t)}`,Dictation:'Write 10 sentences from the recording'}:{};
+/* Dòng tả phần Listen và Today's words ở mục lục đầu bài */
+const stSec=d=>STORY[d]?{Listen:`${isRev(d)?'A':'A dialogue, a short listening, then a'} real recording: ${esc(STORY[d].t)}. Then write what you hear`,[SUMT]:'Look back at the words from this lesson'}:{};
 /* Mỗi lượt chép 10 câu trải đều cả bài; lượt sau là 10 câu khác */
 function stDict(d,r){const n=STORY[d].dc.length,m=Math.max(1,Math.round(n/10));return{k:'sd',d,r,l:Array.from({length:n},(_,i)=>i).filter(i=>i%m===r%m),i:0,v:{},dn:{},vi:0}}
 /* Đang phát: bước nào, đoạn nào. Dừng đúng cuối đoạn nhờ kiểm tra mỗi 30 mili giây, vì timeupdate chỉ báo khoảng 4 lần mỗi giây */
@@ -40,8 +40,9 @@ Object.assign(STEP,{
    else{b=`<p><b>${j+1}.</b> ${esc(q[1])}</p>${sm}<label class="vh" for="sq${j}">Question ${j+1}</label><select id="sq${j}" data-sq="${j}" ${dn?'disabled':''}><option value="">Choose</option>${q[3].map(o=>`<option ${a===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;key=q[2]}
    const hd=q[0]!==last?`<h3 class="qh">${STH[last=q[0]]}</h3>`:'';
    return`${hd}<div class="qx ${dn?y?'y':'n':''}">${b}${dn?`<div class="ke"><b>${ic(y?'check':'x')}${y?'Correct':`Answer: ${esc(key)}`}</b><p>${esc(T.s[q.at(-1)][1])}</p>${sv('Hear this part','stl',{i:'play',at:`data-n="${q.at(-1)}" data-one="1"`})}</div>`:''}</div>`}).join('');
-  return{b:`${s.f?say2(ok/n>=.7?'cheer':'think',`${ok} of ${n} correct`,'Check each answer, then listen again while you read the script'):say2('listen',esc(T.t),'Read the questions, then answer them while you listen')}
-  <div class="tip stp_"><div class="row"><button class="pl big" id="stb" data-a="stb" data-on="false" aria-label="Play the audio">${ic('play')}</button><div class="grow lst"><div class="row"><input type="range" id="stk" min="0" max="${T.n}" step="1" value="${s.at}" aria-label="Position in the audio"><small id="stt">${mmss(s.at)} / ${mmss(T.n)}</small></div><div class="seg soft">${ST_SP.map(([k,t])=>`<button data-a="sts" data-n="${k}" aria-pressed="${stSp(s)===k}">${t}</button>`).join('')}</div></div></div></div>
+  /* Khung nghe nằm ngay trong bong bóng cạnh vịt và dính trên đầu khi cuộn; tên bài chỉ để máy đọc màn hình đọc */
+  return{b:`<div class="say2 stp_">${bird(s.f?ok/n>=.7?'cheer':'think':'listen')}<div class="bub"><h1 class="vh">${esc(T.t)}</h1><div class="stc_"><button class="pl big" id="stb" data-a="stb" data-on="false" aria-label="Play the audio">${ic('play')}</button><div><input type="range" id="stk" min="0" max="${T.n}" step="1" value="${s.at}" aria-label="Position in the audio"><small id="stt">${mmss(s.at)} / ${mmss(T.n)}</small></div></div><div class="seg soft">${ST_SP.map(([k,t])=>`<button data-a="sts" data-n="${k}" aria-pressed="${stSp(s)===k}">${t}</button>`).join('')}</div></div></div>
+  ${s.f?`<div class="tip stsc"><h2>${ok} of ${n} correct</h2><p class="dim sm">Check each answer, then listen again while you read the script</p></div>`:''}
   <div class="acc l">${sv(s.vi?'Hide meaning':'Show meaning','dvi',{i:'eye'})}${s.f?sv('Try again','str',{i:'retry'}):''}</div>
   <div class="qs">${Q_}</div>${s.f?`<div class="tip rd stx"><h2>Script</h2><p class="dim sm">Tap the triangle to play from that line. Hold a word to see its meaning.</p>${T.s.map((_,i)=>stLi(s,i)).join('')}</div>`:''}<p class="dim sm">Audio and text: <a href="${esc(T.u)}" target="_blank" rel="noopener">VOA Learning English</a>.</p>`,
   go:()=>{ahead_(s.d);stUi()},f:s.f?{t:'Continue'}:{t:'Check my answers',a:'stc',i:'check',skip:1}}},
