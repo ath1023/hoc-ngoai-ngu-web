@@ -56,7 +56,11 @@ for d, a in APPS.items():
     (P / 'sw.js').write_text(s, 'utf8')
     m = json.loads((P / 'manifest.json').read_text('utf8')); m['icons'].append({'src': 'icon.png', 'sizes': '512x512', 'type': 'image/png'})
     (P / 'manifest.json').write_text(json.dumps(m, ensure_ascii=False, indent=1), 'utf8')
-    subprocess.run(['sips', '-s', 'format', 'png', str(P / 'icon.svg'), '--out', str(P / 'icon.png')], check=True, capture_output=True)
+    if shutil.which('sips'): subprocess.run(['sips', '-s', 'format', 'png', str(P / 'icon.svg'), '--out', str(P / 'icon.png')], check=True, capture_output=True)
+    else:   # chỉ máy Mac có sips; máy khác dùng lại icon.png đã commit, miễn là icon.svg không đổi
+        cu = lambda ten: subprocess.run(['git', '-C', str(W), 'show', f'HEAD:{d}/{ten}'], check=True, capture_output=True).stdout
+        if cu('icon.svg') != (P / 'icon.svg').read_bytes(): raise SystemExit(d + ': icon.svg đã đổi, cần chạy trên máy Mac để vẽ lại icon.png')
+        (P / 'icon.png').write_bytes(cu('icon.png'))
 lo = [str(p) for p in W.rglob('tien-do.json')]
 if lo: raise SystemExit(f'DỪNG: còn tiến độ cá nhân {lo}')
 print('Xong:', {d: sum(1 for p in (W / d).rglob('*') if p.is_file()) for d in APPS})
