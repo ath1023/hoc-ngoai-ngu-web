@@ -8,7 +8,7 @@ const ngay=(d=0)=>{const t=new Date;t.setDate(t.getDate()+d);return`${t.getFullY
 const rnd=n=>Math.floor(Math.random()*n),xao=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},lay=(a,n)=>xao(a).slice(0,n);
 
 /* ---------- Trạng thái ---------- */
-const TRONG=()=>({v:1,done:{},half:{},srs:{},bad:{},fav:{},day:{},wr:{},test:{},set:{rate:1,auto:1,vi:1,per:20},t:0});
+const TRONG=()=>({v:1,done:{},half:{},srs:{},bad:{},fav:{},day:{},wr:{},test:{},set:{rate:1,auto:1,vi:1,per:20},t:0,xoa:0});
 let S=TRONG();
 const gop=o=>{const t=TRONG();if(!o||typeof o!=='object')return t;for(const k in t)if(o[k]!==undefined&&typeof o[k]===typeof t[k])t[k]=k==='set'?{...t.set,...o.set}:o[k];return t};
 try{S=gop(JSON.parse(localStorage.getItem(KEY)))}catch{}
@@ -60,7 +60,8 @@ const dungNoi=()=>{try{rec&&rec.stop()}catch{}};
 const loiMic=e=>({'not-allowed':'Máy chưa cho app dùng micro. Em bật quyền micro trong trình duyệt, hoặc đọc theo rồi bấm tiếp.','service-not-allowed':'Máy chưa cho app dùng micro. Em đọc theo rồi bấm tiếp nhé.','no-speech':'Chưa nghe thấy gì. Em nói to hơn một chút nhé.','network':'Phần nghe giọng cần có mạng. Em thử lại sau nhé.'}[e]||'Máy này chưa nghe được giọng nói. Em đọc theo rồi bấm tiếp nhé.');
 
 /* ---------- So câu trả lời ---------- */
-const chuan=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\bcan't\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not').replace(/\bcan not\b/g,'cannot').replace(/n't\b/g,' not').replace(/\bi'm\b/g,'i am').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/\b(it|he|she|that|there|what|who|where)'s\b/g,'$1 is').replace(/\blet's\b/g,'let us').replace(/[.,!?;:"“”()…]/g,' ').replace(/[-–]/g,' ').replace(/\s+/g,' ').trim();
+const SO='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+const chuan=s=>String(s).toLowerCase().replace(/(?<![\d.,:])(1?\d|20)(?![\d.,:]*\d|[a-z%])/g,(_,n)=>SO[n]).replace(/[’‘`´]/g,"'").replace(/\b(do|does|did|is|are|was|were|has|have|had|would|could|should|must|ca|wo)nt\b/g,"$1n't").replace(/\bcan't\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not').replace(/\bcan not\b/g,'cannot').replace(/n't\b/g,' not').replace(/\bi'm\b/g,'i am').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/\b(it|he|she|that|there|what|who|where)'s\b/g,'$1 is').replace(/\blet's\b/g,'let us').replace(/[.,!?;:"“”()…]/g,' ').replace(/[-–]/g,' ').replace(/\s+/g,' ').trim();
 const cach=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[n]};
 /* 2 đúng, 1 gần đúng (sai chính tả nhẹ), 0 sai. dau: phần đầu câu cho sẵn, em gõ lại cả câu vẫn tính */
 function cham(x,A,dau=''){let u=chuan(x);if(!u)return 0;const d=chuan(dau);if(d&&u.startsWith(d+' '))u=u.slice(d.length+1);const L=A.map(chuan);if(L.includes(u))return 2;return L.some(a=>a.length>5&&cach(a,u)<=(a.length>24?2:1)&&!gan(a,u))?1:0}

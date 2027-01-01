@@ -1,6 +1,6 @@
 /* Bản web: mở nhanh và học được khi mất mạng. Tệp bài học lấy mới trước, mất mạng thì lấy bản đã lưu. Tiếng đọc lấy bản đã lưu trước */
 const KHO='ta9-1',TIENGK='ta9-tieng';
-const GOC=['./','index.html','css/vit.css','css/app.css','icon.svg','manifest.json',...['vit','icons','sach','core','lessons','steps','pages','ai'].map(x=>`js/${x}.js`),...['nen','vl','am','tieng-ml','them','tu-them'].map(x=>`data/${x}.js`),...Array.from({length:12},(_,i)=>`data/u${String(i+1).padStart(2,'0')}.js`)];
+const GOC=['./','index.html','css/vit.css','css/app.css','icon.svg','manifest.json',...['vit','icons','sach','core','lessons','steps','pages','ai'].map(x=>`js/${x}.js`),...['nen','vl','am','tieng-ml','them','bt','tu-them'].map(x=>`data/${x}.js`),...Array.from({length:12},(_,i)=>`data/u${String(i+1).padStart(2,'0')}.js`)];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(KHO).then(c=>c.addAll(GOC)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(K=>Promise.all(K.filter(k=>k.startsWith('ta9-')&&k!==KHO&&k!==TIENGK).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;

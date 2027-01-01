@@ -10,7 +10,7 @@ w:[
 ["nature reserve","ˈneɪtʃə rɪˌzɜːv","n","khu bảo tồn thiên nhiên","Hunting is banned in the *nature reserve*.","Săn bắn bị cấm trong khu bảo tồn."],
 ["climate change","ˈklaɪmət tʃeɪndʒ","n","biến đổi khí hậu","*Climate change* makes sea levels rise.","Biến đổi khí hậu làm mực nước biển dâng."],
 ["threat","θret","n","mối đe doạ","Plastic is a serious *threat* to sea turtles.","Nhựa là mối đe doạ nghiêm trọng với rùa biển."],
-["endangered","ɪnˈdeɪndʒəd","adj","có nguy cơ tuyệt chủng","The red-crowned crane is an *endangered* bird.","Sếu đầu đỏ là loài chim có nguy cơ tuyệt chủng."],
+["endangered","ɪnˈdeɪndʒəd","adj","có nguy cơ tuyệt chủng","Sarus cranes are *endangered* birds in Viet Nam.","Sếu đầu đỏ là loài chim có nguy cơ tuyệt chủng ở Việt Nam."],
 ["ecological balance","ˌiːkəˌlɒdʒɪkl ˈbæləns","n","cân bằng sinh thái","Cutting down trees upsets the *ecological balance*.","Chặt cây làm mất cân bằng sinh thái."],
 ["food chain","ˈfuːd tʃeɪn","n","chuỗi thức ăn","Small fish are important in the *food chain*.","Cá nhỏ quan trọng trong chuỗi thức ăn."],
 ["essential","ɪˈsenʃl","adj","thiết yếu","Clean water is *essential* for life.","Nước sạch thiết yếu cho sự sống."],

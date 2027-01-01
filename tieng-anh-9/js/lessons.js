@@ -23,6 +23,8 @@ function dungKho(){
   (g.er||[]).forEach((q,i)=>dat(`${pre}.er${i}`,{k:'er',ask:'Chạm vào phần sai trong câu',q:q[0],a:q[1],why:q[2],goi,hw:pre}))};
  const hoi=(pre,L,x)=>L.forEach((q,i)=>dat(`${pre}.q${i}`,{k:'mc',ask:'Chọn câu trả lời đúng',q:q[0],o:q[1],why:q[2],...x}));
  if(typeof THEM!=='undefined')UN.forEach(u=>Object.assign(u,THEM[u.n]));
+ /* Ngân hàng câu: nối thêm vào sau câu của bài */
+ if(typeof BT!=='undefined')UN.forEach(u=>{const b=BT[u.n];if(!b||u.them)return;u.them=1;b.g.forEach((g,j)=>['mc','ty','rw','er'].forEach(k=>g[k]&&u.g[j][k].push(...g[k])));u.wf.push(...b.wf);u.pr.q.push(...b.pr)});
  UN.sort((a,b)=>a.n-b.n).forEach(u=>{const p='u'+u.n,goi='u'+String(u.n).padStart(2,'0');u.goi=goi;u.id=p;
   tu(p,u.w,goi);u.w.forEach((w,i)=>cau(`${p}.w${i}`,0,w[4],w[5],goi));
   dat(p+'.d',{k:'dlg',d:u.d,goi});hoi(p+'.d',u.d.q,{goi,ctx:p+'.d'});u.d.l.forEach((l,i)=>cau(p+'.d',i,l[1],l[2],goi,(u.d.vo||[0,1])[l[0]]));
@@ -54,7 +56,7 @@ function onTu(p,a,n){/* học n từ, xen câu hỏi để nhớ ngay */const o=
 function baiUnit(u,d){const p=u.id,P=[],ph=(t,...k)=>{k=co(...k);if(k.length)P.push({t,k})};
  if(d===1){ph('Từ mới',onTu(p,0,6));ph('Hội thoại',p+'.d',day(p+'.d.q',5));ph('Luyện câu',nhat(RegExp(`^${p}\\.(d|w[0-5])\\.o`),3),nhat(RegExp(`^${p}\\.d\\.c`),1));ph('Nói theo',nhat(RegExp(`^${p}\\.d\\.s`),3))}
  if(d===2){ph('Từ mới',onTu(p,6,6));ph('Phát âm',p+'.pr',day(p+'.pr.q',4),day(p+'.pr.s',4));ph('Dạng của từ',day(p+'.wf',5));ph('Luyện câu',nhat(RegExp(`^${p}\\.w([6-9]|1[01])\\.o`),2),nhat(RegExp(`^${p}\\.(pr|w([6-9]|1[01]))\\.c`),1))}
- if(d===3)u.g.forEach((g,j)=>{const q=`${p}.g${j}`;ph(j?'Ngữ pháp 2':'Ngữ pháp 1',q,day(q+'.mc',9));ph(j?'Luyện tập 2':'Luyện tập 1',day(q+'.ty',6),day(q+'.er',4),day(q+'.rw',6))});
+ if(d===3)u.g.forEach((g,j)=>{const q=`${p}.g${j}`;ph(j?'Ngữ pháp 2':'Ngữ pháp 1',q,day(q+'.mc',5));ph(j?'Luyện tập 2':'Luyện tập 1',day(q+'.ty',4),day(q+'.er',1),day(q+'.rw',3))});
  if(d===4){ph('Từ mới',onTu(p,12,6));ph('Mẫu câu',p+'.ph',p+'.cd',day(p+'.cd.q',5));ph('Luyện câu',nhat(RegExp(`^${p}\\.(cd|w1[2-7])\\.o`),2),nhat(RegExp(`^${p}\\.(cd|ph)\\.c`),2));ph('Nói theo',nhat(RegExp(`^${p}\\.(cd|ph)\\.s`),3))}
  if(d===5){ph('Đọc',p+'.r',day(p+'.r.q',6));(u.r2||[]).forEach((_,j)=>ph('Đọc thêm',`${p}.r2${j}`,day(`${p}.r2${j}.q`,6)));ph('Nói',day(p+'.qa',4),day(p+'.sp.s',4),p+'.sp')}
  if(d===6){ph('Nghe',p+'.ls',day(p+'.ls.q',6));(u.ls2||[]).forEach((_,j)=>ph('Nghe thêm',`${p}.l2${j}`,day(`${p}.l2${j}.q`,6)));ph('Chép chính tả',nhat(RegExp(`^${p}\\.ls\\.c`),3));ph('Viết',p+'.wr')}

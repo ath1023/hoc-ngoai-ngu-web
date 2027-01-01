@@ -1,11 +1,12 @@
 /* Phần chỉ có khi mở trên Claude: lưu tiến độ theo tài khoản, trò chuyện với Mia, chấm bài viết. Không có thì app vẫn chạy đủ */
 const DB={ok:false,doc:null,doi:false,ban:false};let MAU=null,CHAT=[];
 const coClaude=()=>!!(window.claude&&claude.use);
+const docDb=s=>s&&(typeof s.data==='function'?s.data():s.data===undefined?s:s.data);
 async function moClaude(){if(!coClaude())return;
  try{MAU=await claude.use('sample')}catch{}if(V.tab==='noi'&&!over())veTrang(1);
- try{const u=await claude.use('user'),db=await claude.use('db'),id=u&&await u.id();if(!db||!id)return;DB.doc=db.doc(`data/users/${id}/progress`);const s=await DB.doc.get();const d=s&&(typeof s.data==='function'?s.data():s.data??s);if(s&&s.metadata&&s.metadata.fromCache)return;
-  if(d&&d.s){const o=gop(JSON.parse(d.s));S=(S.xoa||0)>(o.t||0)?S:tron2(S,o);try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(!over())veTrang(1)}DB.ok=true;dongBo()}catch{}}
-let dbT;function dongBo(){if(!DB.ok)return;DB.doi=true;clearTimeout(dbT);dbT=setTimeout(async()=>{if(DB.ban)return dongBo();DB.ban=true;DB.doi=false;try{await DB.doc.set({s:JSON.stringify(S),t:S.t})}catch{}DB.ban=false},2500)}
+ try{const u=await claude.use('user'),db=await claude.use('db'),id=u&&await u.id();if(!db||!id)return;DB.doc=db.doc(`data/users/${id}/progress`);const s=await DB.doc.get(),d=docDb(s);if(s&&s.metadata&&s.metadata.fromCache)return;
+  if(d&&d.s){const o=gop(JSON.parse(d.s));S=(S.xoa||0)>(o.t||0)?S:tron2(S,o);try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(!over())veTrang(1)}DB.t=d&&d.t;DB.ok=true;dongBo()}catch{}}
+let dbT;function dongBo(){if(!DB.ok)return;DB.doi=true;clearTimeout(dbT);dbT=setTimeout(async()=>{if(DB.ban)return dongBo();DB.ban=true;DB.doi=false;try{const d=docDb(await DB.doc.get());if(d&&d.t&&d.t!==DB.t&&d.t>(S.xoa||0))S=tron2(S,gop(JSON.parse(d.s)));DB.t=S.t;await DB.doc.set({s:JSON.stringify(S),t:S.t})}catch{}DB.ban=false},2500)}
 
 const THAY=`You are Mia, a warm English teacher chatting with a Vietnamese student in grade 9 (age 14-15, level A2 to B1, textbook "Tiếng Anh 9 Global Success"). Keep every message suitable for a 14-year-old: school, family, hobbies, food, travel, places, jobs, environment. If the student brings up something unsafe, sexual, or about self-harm, answer kindly in Vietnamese, suggest talking to a parent or teacher, and change the topic. Never ask for full name, address, school name, phone or photos.`;
 const theMia=()=>grp('heart','Trò chuyện với Mia','Cô giáo AI, sửa lỗi cho em bằng tiếng Việt',MAU?`<button class="li" data-a="mia"><i class="y">${ic('chat')}</i><span><b>${CHAT.length?'Nói tiếp với Mia':'Bắt đầu trò chuyện'}</b><small>Gõ hoặc nói. Mia trả lời ngắn và sửa câu sai</small></span>${ic('next')}</button>`:`<p>Mia cần mở app trên Claude và đăng nhập tài khoản Claude của người lớn. Chưa có thì em luyện phần <b>Hỏi đáp</b> bên dưới và <b>Đóng vai</b> nhé, hai phần này luôn dùng được.</p>`);

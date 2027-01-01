@@ -3,7 +3,7 @@ w:[
 ["bustling","ˈbʌslɪŋ","adj","nhộn nhịp, hối hả","Can Tho is a *bustling* city on the Hau River.","Cần Thơ là thành phố nhộn nhịp bên sông Hậu."],
 ["congested","kənˈdʒestɪd","adj","tắc nghẽn","The roads are *congested* during rush hour.","Đường sá tắc nghẽn vào giờ cao điểm."],
 ["concrete jungle","ˌkɒŋkriːt ˈdʒʌŋɡl","n","rừng bê tông (khu đô thị toàn nhà cửa)","Without trees, the city is just a *concrete jungle*.","Không có cây xanh, thành phố chỉ là một rừng bê tông."],
-["downtown","ˌdaʊnˈtaʊn","n","khu trung tâm thành phố","We went *downtown* to see the lights.","Tụi em vào trung tâm thành phố ngắm đèn."],
+["downtown","ˌdaʊnˈtaʊn","adv","ở (vào) trung tâm thành phố","We went *downtown* to see the lights.","Tụi em vào trung tâm thành phố ngắm đèn."],
 ["public amenities","ˌpʌblɪk əˈmiːnətiz","n","tiện ích công cộng","Parks and libraries are *public amenities*.","Công viên và thư viện là tiện ích công cộng."],
 ["construction site","kənˈstrʌkʃn saɪt","n","công trường xây dựng","There is a noisy *construction site* near our flat.","Gần căn hộ nhà em có một công trường ồn ào."],
 ["rush hour","ˈrʌʃ aʊə","n","giờ cao điểm","Try not to travel during *rush hour*.","Cố đừng đi lại vào giờ cao điểm."],
