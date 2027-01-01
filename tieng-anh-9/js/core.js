@@ -36,10 +36,13 @@ const chamThe=(k,g)=>{const c=S.srs[k]||{b:0};c.b=g===0?0:g===1?Math.max(1,c.b):
 
 /* ---------- Tiếng ---------- */
 const au=new Audio,GOI=new Map,URLS=new Map;let luot=0,xongCau=null;au.preload='auto';
-const nap=p=>{if(!GOI.has(p))GOI.set(p,fetch(`a/${p}.mp3?v=${MATIENG[p]||0}`).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).catch(e=>{GOI.delete(p);throw e}));return GOI.get(p)};
+const XONG=new Set;
+/* Mạng chậm: tải riêng đoạn tiếng của một câu trong lúc cả tệp còn đang tải */
+const napCau=async(p,o,n)=>{const c=new AbortController,r=await fetch(`a/${p}.mp3?v=${MATIENG[p]||0}`,{headers:{Range:`bytes=${o}-${o+n-1}`},signal:c.signal});if(r.status!==206){c.abort();throw Error('range')}const b=await r.arrayBuffer();if(b.byteLength!==n)throw Error('size');return b};
+const nap=p=>{if(!GOI.has(p))GOI.set(p,fetch(`a/${p}.mp3?v=${MATIENG[p]||0}`).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>{XONG.add(p);return b}).catch(e=>{GOI.delete(p);throw e}));return GOI.get(p)};
 const napTruoc=p=>{if(typeof MATIENG!=='undefined'&&MATIENG[p])nap(p).catch(()=>{})};
 async function duong(t,v){const k=khoa(t,v);if(URLS.has(k))return URLS.get(k);const x=TIENG[k]||TIENG[khoa(t,0)]||TIENG[khoa(t,1)]||TIENG[khoa(t,2)];if(!x)return'';
- const b=await nap(x[0]),u=URL.createObjectURL(new Blob([b.slice(x[1],x[1]+x[2])],{type:'audio/mpeg'}));URLS.set(k,u);return u}
+ const ca=nap(x[0]).then(b=>b.slice(x[1],x[1]+x[2])),b=XONG.has(x[0])?await ca:await Promise.any([ca,napCau(x[0],x[1],x[2])]),u=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));URLS.set(k,u);return u}
 function im(){luot++;try{au.pause()}catch{}try{speechSynthesis.cancel()}catch{}const f=xongCau;xongCau=null;f&&f(false);$$('.pl.on').forEach(x=>x.classList.remove('on'))}
 /* Đọc một câu. Trả về true khi đọc hết, false khi bị ngắt */
 async function doc(t,v=0,rate=S.set.rate){im();const n=luot;let u='';try{u=await duong(t,v)}catch{}if(n!==luot)return false;
