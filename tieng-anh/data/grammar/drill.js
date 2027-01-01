@@ -69,7 +69,7 @@ const WF=[
 ["They reached an agreement after ___ negotiations.","LENGTH",["lengthy"],"length → lengthy"],
 ["His sudden ___ surprised the whole office.","RESIGN",["resignation"],"resign → resignation"],
 ["Many people feel ___ by modern politics.","ILLUSION",["disillusioned"],"illusion → disillusion → disillusioned"],
-["This is a ___ different approach.","FUNDAMENT",["fundamentally"],"fundament → fundamental → fundamentally"],
+["This is a ___ different approach.","FUNDAMENTAL",["fundamentally"],"fundamental → fundamentally"],
 ["The region is ___ dependent on tourism.","ECONOMY",["economically"],"economy → economic → economically"],
 ["The noise made it ___ to concentrate.","POSSIBLE",["impossible"],"possible → impossible"],
 ["We were struck by the ___ of the landscape.","VAST",["vastness"],"vast → vastness"],
