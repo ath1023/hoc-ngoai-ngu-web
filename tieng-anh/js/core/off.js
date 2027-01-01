@@ -12,7 +12,7 @@ const oput=async(k,b)=>{if(odb)try{await oreq(ost('readwrite').put(b,osig(k)));o
 const odel=async k=>{okept.delete(k);if(odb)try{await oreq(ost('readwrite').delete(osig(k)))}catch{}};
 
 /* Mỗi nhóm bài cần những gói tiếng nào: dò mọi câu trong dữ liệu của nhóm */
-const opk=(o,s=new Set)=>{if(typeof o==='string'){const t=bare(o);for(const p of['','us:','1:','2:','3:','4:','f:']){const k=AT.get(h36(p+t));if(k)s.add(k)}}else if(o&&typeof o==='object')for(const k in o)opk(o[k],s);return s};
+const opk=(o,s=new Set)=>{if(typeof o==='string'){const t=bare(o);for(const p of['','us:','1:','2:','3:','4:','5:','6:','f:']){const k=AT.get(h36(p+t));if(k)s.add(k)}}else if(o&&typeof o==='object')for(const k in o)opk(o[k],s);return s};
 const odays=w=>[1,2,3,4,5,6].map(i=>(w-1)*7+i).filter(d=>DAYBY[d]),okey=(o,p)=>Object.keys(o).filter(k=>k[0]===p).map(k=>o[k]);
 let OG=null;
 const ogroups=()=>{if(OG)return OG;const g=ENW.map((t,i)=>['w'+(i+1),`Week ${i+1}: ${t}`,[...odays(i+1).reduce((s,d)=>{opk([DAYBY[d],CONV['d'+d],SITS['d'+d],FRESH['d'+d]],s);s.add(stPk(i+1));if(LTM['L'+String(d).padStart(2,'0')])s.add('L'+String(d).padStart(2,'0'));return s},new Set)]]);

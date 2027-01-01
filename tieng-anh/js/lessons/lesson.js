@@ -21,7 +21,10 @@ const gob=k=>k[0]==='g'?GRX[+k.slice(1)-1]:DAYBY[+k.slice(1)].g;
 const mc=o=>({k:'mc',p:null,re:0,...o,o:shuf(o.op.map((_,i)=>i))});
 const uniq=(a,f)=>{const s=new Set;return a.filter(x=>{const k=f(x);return s.has(k)?false:s.add(k)})};
 const nw=s=>s.split(' ').length,cap1=s=>s[0].toUpperCase()+s.slice(1);
-function others(id,pool,n,f){const c=CARD[id],t=f(c),same=shuf(pool.filter(x=>x!==id&&CARD[x]&&f(CARD[x])));same.sort((a,b)=>(CARD[b].pos===c.pos)-(CARD[a].pos===c.pos));let l=uniq(same,x=>f(CARD[x])).filter(x=>f(CARD[x])!==t);if(l.length<n)l=l.concat(cut(Object.keys(CARD).filter(x=>x!==id&&!l.includes(x)&&x[0]===id[0]&&f(CARD[x])&&f(CARD[x])!==t),n));return uniq(l,x=>f(CARD[x])).slice(0,n).map(x=>f(CARD[x]))}
+/* Hai từ gần như cùng nghĩa (chung từ đồng nghĩa, hoặc chung một nghĩa tiếng Việt) thì không làm đáp án nhiễu của nhau, kẻo câu hỏi có hai đáp án đúng */
+const NEAR=new WeakMap,nearOf=c=>{let r=NEAR.get(c);if(!r)NEAR.set(c,r=[new Set([c.en,...(c.fam||[]).filter(x=>x[4]==='s').map(x=>x[0])].map(x=>x.toLowerCase())),new Set((c.vi||'').toLowerCase().replace(/\(.*?\)/g,'').split(/[,;]/).map(x=>x.trim()).filter(Boolean))]);return r};
+const near=(a,b)=>{const A=nearOf(a),B=nearOf(b);return A.some((s,i)=>[...s].some(x=>B[i].has(x)))};
+function others(id,pool,n,f){const c=CARD[id],t=f(c),same=shuf(pool.filter(x=>x!==id&&CARD[x]&&f(CARD[x])&&!near(c,CARD[x])));same.sort((a,b)=>(CARD[b].pos===c.pos)-(CARD[a].pos===c.pos));let l=uniq(same,x=>f(CARD[x])).filter(x=>f(CARD[x])!==t);if(l.length<n)l=l.concat(cut(Object.keys(CARD).filter(x=>x!==id&&!l.includes(x)&&x[0]===id[0]&&f(CARD[x])&&f(CARD[x])!==t&&!near(c,CARD[x])),n));return uniq(l,x=>f(CARD[x])).slice(0,n).map(x=>f(CARD[x]))}
 /* Thẻ từ chỉ hiện 2 ví dụ, chọn hai câu khác nhau nhất; các câu còn lại dành cho bài tập. Cụm có khung ngữ pháp thì tính cả ví dụ trong khung */
 const exSim=(a,b)=>{const[A,B]=[a,b].map(x=>new Set(toks(bare(x))));let n=0;A.forEach(x=>B.has(x)&&n++);return n/Math.min(A.size,B.size)};
 const ex2=c=>{const g=(PV[c.en]?.f||[]).map(x=>x[1]),l=c.ex;if(g.length>1)return[];if(g.length){const x=l.map(e=>[exSim(g[0],e[0]),e]).sort((a,b)=>a[0]-b[0])[0];return x&&x[0]<.95?[x[1]]:[]}
@@ -36,8 +39,10 @@ const Q={
  cz:(id,pool,e)=>{const c=CARD[id],l=c.ex.map((x,i)=>i).filter(i=>c.ex[i][0].includes('*'));if(!l.length)return Q.def(id,pool);const j=e??cut(l,1)[0],x=c.ex[j];let n=0;return mc({t:'cz',h:'Fill in the blank',sub:'The options are in their base form',v:x[1],q:x[0].replace(/\*([^*]+)\*/g,()=>n++?'…':'___'),op:[c.en,...others(id,pool,3,c=>c.en)],fb:fbOf(id,j),id})},
  /* Từ liên quan: hỏi một từ trong ba nhóm. Từ cùng nhóm đồng nghĩa hay trái nghĩa gần như cùng nghĩa nên không làm đáp án nhiễu của nhau */
  fam:id=>{const c=CARD[id],f=c.fam?.length?cut(c.fam,1)[0]:null;if(!f)return null;const g=f[4]||'',in_=new Set([c.en,...c.fam.map(x=>x[0])]);
-  let o=(g==='s'?[]:[[c.en,c.pos,c.vi]]).concat(c.fam.filter(x=>g?x[4]!==g:x[4]!=='s'||x[1]!==f[1])).filter(x=>x[0]!==f[0]&&x[2]!==f[2]);o=cut(uniq(o,x=>x[0]),3).map(x=>x[0]);
-  if(o.length<3){const l=Object.values(CARD).filter(x=>x.fam?.length&&x!==c).flatMap(x=>x.fam).filter(x=>!in_.has(x[0])&&x[2]!==f[2]),p=l.filter(x=>x[1]===f[1]);o=o.concat(cut(uniq(p.length>9?p:l,x=>x[0]),3-o.length).map(x=>x[0]))}
+  // Đồng nghĩa lấy từ trái nghĩa làm nhiễu và ngược lại; cùng gốc thì bỏ từ có chung gốc, để chỉ một đáp án đúng
+  const st=x=>x.toLowerCase().split(/[^a-z]+/).filter(t=>t.length>3).map(t=>t.slice(0,4)),rt=new Set([...st(c.en),...st(f[0])]),kin=x=>[...rt].some(r=>x.toLowerCase().includes(r));
+  let o=c.fam.filter(x=>g?x[4]===(g==='s'?'a':'s'):x[4]&&!kin(x[0])).filter(x=>x[0]!==f[0]&&x[2]!==f[2]);o=cut(uniq(o,x=>x[0]),3).map(x=>x[0]);
+  if(o.length<3){const l=Object.values(CARD).filter(x=>x.fam?.length&&x!==c).flatMap(x=>x.fam).filter(x=>!in_.has(x[0])&&x[2]!==f[2]&&!kin(x[0])),p=l.filter(x=>x[1]===f[1]);o=o.concat(cut(uniq(p.length>9?p:l,x=>x[0]),3-o.length).map(x=>x[0]))}
   const[h,s]={s:['Synonym','Similar in meaning to'],a:['Opposite','The opposite of'],'':['Word form','Same family as']}[g];
   return mc({t:'fam',h,sub:`${s} “${gen(c.en)}”`,q:f[2],tag:posOf(f[1]),op:[f[0],...o],fb:{id,e:-1,fm:f[0],say:wkey(f[0])},id})},
  gq:(k,q)=>{const g=gob(k),s=fill(q[1],q[2]);return mc({t:'gq',h:'Choose the right form',sub:g.t,v:q[0],q:q[1],op:[q[2],q[3],q[4]],fb:{s:[s,q[0]],gr:k,say:s}})},
@@ -121,7 +126,7 @@ function les(fresh){const v=view.les,o=$('#over');if(!v){shut();return}
  if(v.rm)put(v.rm);
  if(fresh){$$('.scr>.in>*',o).slice(0,8).forEach((e,i)=>{e.style.setProperty('--i',i);e.classList.add('ent')});r.go?.()}else{$('.scr',o).scrollTop=top;const fb=$('.fb',o);if(fb&&r.see)fb.scrollIntoView({block:'end',behavior:calm()?'auto':'smooth'});resnd()}const fk=f?.raw?'raw':(f?.a||'ln')+!!f?.dis;if(fresh||fk!==footK){stepAt=Date.now();footK=fk}if(fresh){ahead(v.st.slice(v.i+1,v.i+4).map(aud).filter(Boolean))}keep()}
 /* Thanh các phần: phần đang học hiện tên, các phần khác hiện số, phần đã qua có dấu xong */
-const partBar=(P,now)=>{const c=P.findIndex(p=>p[0]===now);return`<div class="pts" role="group" aria-label="Parts of this lesson">${P.map((p,i)=>`<button data-a="part" data-n="${i}" class="${i===c?'on':i<c?'d':''}" ${i===c?'aria-current="step"':''} aria-label="Part ${i+1} of ${P.length}: ${p[0]}" title="${p[0]}">${i<c?ic('check'):i===c?`${i+1}. ${p[0]}`:i+1}</button>`).join('')}</div>`};
+const partBar=(P,now)=>{const c=P.findIndex(p=>p[0]===now);return`<div class="pts" role="group" aria-label="Parts of this lesson">${P.map((p,i)=>`<button data-a="part" data-n="${i}" class="${i===c?'on':i<c?'d':''}" ${i===c?'aria-current="step"':''} aria-label="Part ${i+1} of ${P.length}: ${p[0]}" title="${p[0]}">${i<c?ic('check'):i===c?`<span><i>${i+1}. </i>${p[0]}</span>`:i+1}</button>`).join('')}</div>`};
 /* Tab con trong mỗi phần. SUBS[tên phần]: các bộ tên tab, và hàm cho biết một bước thuộc tab số mấy (không trả gì: theo bước đứng trước).
    Tính từ chính các bước, nên bài dở từ bản cũ cũng có. Số tab chỉ tăng: câu hỏi lại chen giữa chừng thì thuộc tab đang học */
 const isIdm=s=>!!s.id&&s.id.slice(0,2)!=='w:',SUBS={

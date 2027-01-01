@@ -3,7 +3,7 @@ const KEY='noi-tieng-anh',DAY=864e5,WAIT=[0,1,3,7,16,35,75,150,300];
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
 const blank=()=>({v:1,start:0,done:{},srs:{},act:{},ie:{},log:{},my:{},set:{rate:1,cap:40,ipa:1,vi:1},ts:0,reset:0});
 /* Thẻ đã đổi tên (từ Anh-Anh thành từ Mỹ): chuyển tiến độ cũ sang tên mới */
-const REN={'w:gutted':'w:crushed','w:take the mickey':'w:poke fun at','w:the penny dropped':'w:it dawned on me','w:wind someone up':'w:mess with someone','w:fob someone off':'w:give someone the runaround','w:off the beaten track':'w:off the beaten path','w:at cross purposes':'w:talk past each other','w:knock-on effect':'w:domino effect','w:home truth':'w:hard truth','w:overstep the mark':'w:cross the line','w:switch off':'w:take your mind off','w:teething problems':'w:growing pains','w:breadline':'w:poverty line','w:scaremongering':'w:fearmongering','w:splash out':'w:splurge on','w:not mince your words':'w:not mince words','w:weigh up':'w:weigh your options'};
+const REN={'w:glued to the screen':'w:be glued to','w:grill someone':'w:grill','w:gutted':'w:crushed','w:take the mickey':'w:poke fun at','w:the penny dropped':'w:it dawned on me','w:wind someone up':'w:mess with someone','w:fob someone off':'w:give someone the runaround','w:off the beaten track':'w:off the beaten path','w:at cross purposes':'w:talk past each other','w:knock-on effect':'w:domino effect','w:home truth':'w:hard truth','w:overstep the mark':'w:cross the line','w:switch off':'w:take your mind off','w:teething problems':'w:growing pains','w:breadline':'w:poverty line','w:scaremongering':'w:fearmongering','w:splash out':'w:splurge on','w:not mince your words':'w:not mince words','w:weigh up':'w:weigh your options'};
 const up=s=>{const b=blank();for(const k in REN){const x=s?.srs?.[k],n=REN[k];if(x){if(!s.srs[n]||x[2]>s.srs[n][2])s.srs[n]=x;delete s.srs[k]}}for(const k in b)if(s?.[k]===undefined||s[k]===null)(s??={})[k]=b[k];s.set={...b.set,...s.set};return s};
 /* Gộp hai bản tiến độ: bài đã xong lấy hợp, thẻ ôn lấy lần chạm mới nhất, điểm IELTS lấy bản cao nhất */
 function merge(a,b){a=up(JSON.parse(JSON.stringify(a)));b=up(JSON.parse(JSON.stringify(b)));const r=Math.max(a.reset,b.reset),n=a.ts>=b.ts?a:b,o=blank();o.reset=r;o.ts=Math.max(a.ts,b.ts);o.set=n.set;
@@ -75,20 +75,20 @@ const hush=()=>{sayN++;au.onended=au.onerror=au.ontimeupdate=null;ends?.(false);
 /* Màn vừa vẽ lại lúc đang đọc: nút của câu đang đọc vẫn phải nhấp nháy */
 const resnd=()=>{if(now)sndOn($$('[data-a=say]').find(b=>b.dataset.t===now.t&&b.dataset.r===now.r))};
 const wkey=t=>AT.has(h36('us:'+t))?'us:'+t:t;
-/* Mã tiếng của một câu: chính nó, từ đơn "us:", hoặc câu hội thoại "1:" đến "4:" (số là giọng) */
-const akey=t=>['','us:','1:','2:','3:','4:'].map(p=>p+t).find(k=>AT.has(h36(k)))||t;
+/* Mã tiếng của một câu: chính nó, từ đơn "us:", hoặc câu hội thoại "1:" đến "6:" (số là giọng) */
+const akey=t=>['','us:','1:','2:','3:','4:','5:','6:'].map(p=>p+t).find(k=>AT.has(h36(k)))||t;
 function playUrl(u,rate){return new Promise((ok,no)=>{ends=ok;au.onended=()=>ok(true);au.onerror=no;au.src=u;au.playbackRate=au.defaultPlaybackRate=rate;au.play().catch(no)})}
 const sysVoice=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)),u=v.filter(x=>/US/.test(x.lang));return u.find(x=>/natural|google|samantha|enhanced|premium/i.test(x.name))||u[0]||v[0]}catch{return null}};
 /* Đọc một câu bằng giọng Mỹ. Từ đơn có khoá "us:" */
-async function say(t,{rate=1,el=null,quiet=0}={}){hush();const n=sayN,r=rate*S.set.rate,k=akey(t),txt=t.replace(/^(us|f|[1-4]):/,'');if(el?.dataset.a==='say')now={t:el.dataset.t,r:el.dataset.r};sndOn(el);
+async function say(t,{rate=1,el=null,quiet=0}={}){hush();const n=sayN,r=rate*S.set.rate,k=akey(t),txt=t.replace(/^(us|f|[1-6]):/,'');if(el?.dataset.a==='say')now={t:el.dataset.t,r:el.dataset.r};sndOn(el);
  if(AT.has(h36(k)))try{const u=await clip(h36(k));if(n!==sayN)return false;const good=await playUrl(u,r);if(n!==sayN)return false;unsnd();return good}catch(e){if(n!==sayN)return false;if(e?.name==='NotAllowedError'){unsnd();if(!quiet)toast('Tap once more to listen.');return false}}
- const who=/^[1-4]:/.test(t)?+t[0]:0;
+ const who=/^[1-6]:/.test(t)?+t[0]:0;
  if(tts&&S.set.nv!=='sys')try{spk=1;const good=await new Promise((ok,no)=>{ends=ok;setTimeout(no,12e3+txt.length*150);tts.speak(txt.slice(0,2000),{language:'en',rate:Math.min(1.5,Math.max(.7,r)),...(who?{voice:who%2?'airy':'rounded'}:{})}).then(()=>ok(true),no)});if(n!==sayN)return false;spk=0;if(good){unsnd();return true}}catch(e){if(n!==sayN)return false;spk=0;try{tts.stop()}catch{}if(e?.code==='not_granted')tts=null}
  const v=sysVoice();if(v){const good=await new Promise(ok=>{const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=.95*r;if(who)u.pitch=who%2?1.08:.82;let on=false;ends=ok;u.onstart=()=>on=true;u.onend=()=>ok(true);u.onerror=()=>ok(on);speechSynthesis.speak(u);setTimeout(()=>{if(!on&&n===sayN){speechSynthesis.cancel();ok(false)}},2500)});if(n!==sayN)return false;if(good){unsnd();return true}}
  if(n!==sayN)return false;unsnd();if(!quiet)toast('Couldn’t play the audio. Check your connection and tap again.');return false}
 const auto=t=>say(t,{quiet:1});
 /* Đọc liền nhiều câu. Câu sau được tải trước; hội thoại (khoá 1: đến 4:) thì đáp ngay như nói chuyện thật */
-async function saySeq(list,step,gap){const n0=sayN;for(let i=0;i<list.length;i++){step(i);const want=sayN+1;ahead(list.slice(i+1,i+3));const ok=await say(list[i]);if(!ok||sayN!==want)return false;await new Promise(r=>setTimeout(r,gap?gap(i):/^[1-4]:/.test(list[i])?50:200));if(sayN!==want)return false}step(-1);return true}
+async function saySeq(list,step,gap){const n0=sayN;for(let i=0;i<list.length;i++){step(i);const want=sayN+1;ahead(list.slice(i+1,i+3));const ok=await say(list[i]);if(!ok||sayN!==want)return false;await new Promise(r=>setTimeout(r,gap?gap(i):/^[1-6]:/.test(list[i])?50:200));if(sayN!==want)return false}step(-1);return true}
 /* Bài nghe dài: một file, có mốc giây từng câu */
 async function playTrack(k,rate,onS,onEnd){hush();const n=sayN;try{const b=await pack(k);if(n!==sayN)return;const u=urls.get(k)||blob(k,b),m=LTM[k].m;au.ontimeupdate=()=>{let i=m.findIndex(x=>au.currentTime<x[1]+.3);onS(i<0?m.length-1:i,au.currentTime/LTM[k].s)};au.onended=()=>{if(n===sayN){hush();onEnd(true)}};au.src=u;au.playbackRate=au.defaultPlaybackRate=rate;await au.play()}catch{if(n===sayN){toast('Couldn’t load the recording. Check your connection and tap again.');onEnd(false)}}}
 
