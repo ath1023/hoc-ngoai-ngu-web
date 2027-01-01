@@ -14,7 +14,7 @@ function dungKho(){
   dat(k+'~m',{k:'mc',ask:'Từ này nghĩa là gì?',big:w[0],ipa:w[1],o:[w[3],...D.map(x=>x[3])],why:tron(w[4]),...ngh,hw:k});
   dat(k+'~e',{k:'mc',ask:'Chọn từ tiếng Anh đúng',big:w[3],vi:1,o:[w[0],...D.map(x=>x[0])],why,...ngh,hw:k});
   dat(k+'~l',{k:'mc',ask:'Nghe rồi chọn từ em nghe được',nghe:w[0],o:[w[0],...D.map(x=>x[0])],why,...ngh,hw:k});
-  const m=(w[4].match(/\*([^*]+)\*/)||[])[1]||'';if(m===w[0])dat(k+'~g',{k:'mc',ask:'Chọn từ hợp với chỗ trống',q:w[4].replace(/\*[^*]+\*/,'___'),o:[w[0],...D.map(x=>x[0])],why:`${why}. ${w[5]}`,...ngh,doc:tron(w[4]),hw:k});
+  const m=(w[4].match(/\*([^*]+)\*/)||[])[1]||'';if(m===w[0])dat(k+'~g',{k:'mc',ask:'Chọn từ hợp với chỗ trống',q:w[4].replace(/\*[^*]+\*/,'___'),o:[w[0],...D.map(x=>x[0])],nh:w[5],why,...ngh,doc:tron(w[4]),hw:k});
   dat(k+'~t',{k:'ty',ask:'Gõ từ tiếng Anh',big:w[3],vi:1,hint:w[0].split(' ').map(x=>x[0]+' _'.repeat(x.length-1)).join('   '),a:[w[0]],why,...ngh,hw:k})});
  const cau=(pre,i,en,vi,goi,v=0)=>{en=tron(en);const n=en.split(/\s+/).length;if(n>=5&&n<=10&&!/["…“]/.test(en))dat(`${pre}.o${i}`,{k:'ord',ask:'Xếp các từ thành câu đúng',q:vi,a:en,doc:en,v,goi});if(n>=3&&n<=10)dat(`${pre}.c${i}`,{k:'dic',ask:'Nghe rồi gõ lại cả câu',a:en,vi,v,goi});dat(`${pre}.s${i}`,{k:'say',en,vi,v,goi})};
  const ng=(pre,g,goi)=>{dat(pre,{k:'gr',g,goi});g.mc.forEach((q,i)=>dat(`${pre}.mc${i}`,{k:'mc',ask:/^(Từ|Câu|Cách|Người|Loại)/.test(q[0])?'':'Chọn đáp án đúng',q:q[0],o:q[1],why:q[2],goi,hw:pre}));

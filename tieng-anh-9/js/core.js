@@ -70,6 +70,10 @@ const cach=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;let p
 function cham(x,A,dau=''){let u=chuan(x);if(!u)return 0;const d=chuan(dau);if(d&&u.startsWith(d+' '))u=u.slice(d.length+1);const L=A.map(chuan);if(L.includes(u))return 2;return L.some(a=>a.length>5&&cach(a,u)<=(a.length>24?2:1)&&!gan(a,u))?1:0}
 /* Khác nhau đúng ở đuôi ngữ pháp (s, ed, ing, to…) là sai ngữ pháp, không phải gõ nhầm */
 const gan=(a,b)=>{const A=a.split(' '),B=b.split(' ');if(A.length!==B.length)return true;return A.some((w,i)=>{const z=B[i];if(w===z)return false;if(w.length<4||z.length<3)return true;const[s,l]=w.length<z.length?[w,z]:[z,w];return l.startsWith(s)||/^(was|were|has|have|had|does|did)$/.test(w)||(w.slice(0,-1)===z.slice(0,-1))})};
+/* Xếp câu: trạng ngữ cuối câu đưa lên đầu, hoặc đổi chỗ hai trạng ngữ cuối, vẫn là câu đúng */
+const DAUTN=/^(in|on|at|for|during|before|after|when|while|every|once|twice|three|this|last|next|yesterday|today|tomorrow|now|by)$/;
+function xepDuoc(c,a){const u=chuan(c),w=chuan(a).split(' ');if(u===w.join(' '))return true;const V=[...w.keys()].filter(i=>i>1&&DAUTN.test(w[i])),j=(...L)=>L.flat().join(' ');
+ for(const i of V){if(u===j(w.slice(i),w.slice(0,i)))return true;for(const k of V)if(k>i&&(u===j(w.slice(0,i),w.slice(k),w.slice(i,k))||u===j(w.slice(k),w.slice(0,k))))return true}return false}
 /* So từng từ cho chép chính tả và luyện nói */
 function soTu(mau,em){const M=mau.split(/\s+/),a=M.map(w=>chuan(w)),b=chuan(em).split(' ').filter(Boolean),F=[];a.forEach((w,i)=>w.split(' ').forEach(z=>z&&F.push([z,i])));
  const m=F.length,n=b.length,T=Array.from({length:m+1},()=>new Uint16Array(n+1));for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)T[i][j]=F[i][0]===b[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
