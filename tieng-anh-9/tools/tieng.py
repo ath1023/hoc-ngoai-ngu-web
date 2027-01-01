@@ -7,9 +7,14 @@ G = pathlib.Path(__file__).resolve().parent.parent; M = pathlib.Path(sys.argv[1]
 GIONG = ['bf_emma', 'bm_george', 'bf_isabella', 'bm_fable']
 # Viết lại tên Việt cho máy đọc gần đúng
 DOC = {'Nguyen':'Nwin','Hue':'Hway','Hoa':'Hwah','Nga':'Nah','Thit':'Teet','Tho':'Tuh','Thap':'Tap','Khanh':'Kahn','Khmer':'Kuhmair','Phu':'Foo','Quoc':'Kwok','Quang':'Kwahng','Nha':'Nyah','Duy':'Zwee','Mi':'Mee','Vy':'Vee','Ba':'Bah','Om':'Ohm','Bok':'Bock','Roi':'Roy','Nam':'Nahm','Lan':'Lahn','Lam':'Lahm','Tam':'Tahm','Mang':'Mahng','Trang':'Trahng','Tra':'Trah','Tram':'Trahm','Doong':'Dong','Tien':'Tee-en','Sau':'Sow','Yen':'Yen','pho':'fuh','Pho':'Fuh','ngo':'naw','ao':'ow','dai':'yai','ca':'kah','tai':'tie','tu':'too','Don':'Dun','Hai':'High','Chi':'Chee','Xe':'Seh','banh':'bahn','Giang':'Zahng','Dao':'Dow'}
+def nam(a, b, s):  # 1864: eighteen sixty-four, 1960s: nineteen sixties
+    if s and b[1] == '0': return a + ' ' + {'2':'twenties','3':'thirties','4':'forties','5':'fifties','6':'sixties','7':'seventies','8':'eighties','9':'nineties'}[b[0]]
+    return a + ' ' + b + s
 def doc(s):
     s = re.sub(r"\bdon ca tai tu\b", "dun kah tie too", s, flags=re.I); s = re.sub(r"\bao dai\b", "ow yai", s, flags=re.I)
-    s = s.replace('UNESCO', 'Unesco').replace('a.m.', 'A M').replace('p.m.', 'P M').replace('km²','square kilometres')
+    s = re.sub(r'\b(1[1-9]|20)([1-9]\d)(s?)\b(?![,.]\d)', lambda m: nam(*m.groups()), s)
+    s = re.sub(r'\b(\d+):00\b', lambda m: (m[1] if int(m[1]) < 13 else str(int(m[1]) - 12)) + " o'clock", s)
+    s = s.replace('UNESCO', 'You-nescoe').replace('a.m.', 'A M').replace('p.m.', 'P M').replace('km²','square kilometres')
     thuong = {'ca','tai','tu','ao','dai','ngo','banh'}
     return re.sub(r"[A-Za-z]+", lambda m: DOC.get(m[0], m[0]) if m[0] not in thuong or m[0] == 'ngo' else m[0], s)
 # Sửa ở mức âm vị những chỗ máy đọc sai: tên Việt bị đánh vần, trọng âm khác bài học
