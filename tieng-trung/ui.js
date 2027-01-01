@@ -76,7 +76,7 @@ function bar(){for(const b of $$('#nav button'))if(!$('.ic',b)){b.insertAdjacent
 function talkhead(els,pose){const w=document.createElement('div');w.className='say2';els[0].before(w);const d=document.createElement('div');d.className='bub';d.append(...els);w.innerHTML=buddy(pose);w.append(d)}
 const step=()=>{try{const v=__test.pin().view.les;return v?.st[v.i]?{v,s:v.st[v.i]}:null}catch{return null}};
 // Sao: mỗi câu trả lời đúng và mỗi câu đã nói to được một sao
-const stars=v=>v.st.reduce((n,s)=>n+(v.day==='ex'&&s.re?0:s.k==='xq'||s.k==='sit'||s.k==='use'||s.k==='rec'?+!!s.ok:s.k==='role'?(s.log||[]).filter(Boolean).length:s.k==='gq'?+(s.p===0):s.k==='build'||s.k==='pq'?+!!s.ok:s.k==='hear'||s.k==='pick'?+(!!s.p&&s.p===s.w):0),0);
+const stars=v=>v.st.reduce((n,s)=>n+(v.day==='ex'&&s.re?0:s.k==='xq'||s.k==='sit'||s.k==='use'||s.k==='rec'?+!!s.ok:s.k==='role'?(s.log||[]).filter(Boolean).length:s.k==='gq'?+(s.p===0):s.k==='build'||s.k==='pq'||s.k==='pb'?+!!s.ok:s.k==='hear'||s.k==='pick'?+(!!s.p&&s.p===s.w):0),0);
 let was={w:0,n:0,les:null};
 function lesson(o){
  const t=$('.top',o),q=step();

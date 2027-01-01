@@ -77,6 +77,7 @@ const gan=c=>{const no=NEED[c.ty],q=new Set(cont(c.q.t));return!no||!q.size?[]:s
 let RPU=[];// câu nhiễu vừa dùng: tránh lặp lại một câu ở nhiều bài liền nhau
 const qrp=c=>{const cq=new Set([...cont(c.q.t),...cont(c.a.t)]),n=han(c.a.t).length,o=[],ty=new Set([c.ty]),w=x=>Math.ceil(x/7),gap=x=>Math.min(2,Math.abs(han(x.a.t).length-n)>>2)+(RPU.includes(raw(x.a.t))?3:0)+(x.d<c.d-60?1:0);{const r=gan(c)[0];if(r){o.push(r.a);ty.add(r.ty)}}
  for(const r of shuf(replies(lvi(c.d))).sort((x,y)=>gap(x)-gap(y))){if(o.length>1)break;if(ty.has(r.ty)||w(r.d)===w(c.d)||r.d>c.d+21||share(cont(r.a.t),cq)||o.some(y=>share(cont(y.t),cont(r.a.t))))continue;ty.add(r.ty);o.push(r.a)}
+ if(o.length>1)RPU=[...o.map(x=>raw(x.t)),...RPU].slice(0,12);
  return o.length>1?pack('xq','rp',c.a,o,{say:raw(c.q.t),t:c.q.t,vi:c.q.vi}):null};
 const slim=q=>({...q,o:q.o.map(x=>({t:x.t,vi:x.vi}))});
 function hearing(ds,ss,cs){

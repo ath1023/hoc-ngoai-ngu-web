@@ -252,3 +252,4 @@ form .btn{margin:0;min-height:52px;border-radius:18px;box-shadow:0 4px 0 var(--l
 .mis{display:grid;gap:10px}.mis .tabs button{background:var(--card);min-height:44px}
 /* Phản hồi dài hơn màn hình: cuộn tới đầu thẻ, chừa chỗ cho gấu trúc nhô lên */
 .fb{scroll-margin-top:34px}
+.dfg{display:grid;gap:8px}.dfg p{margin:0}
