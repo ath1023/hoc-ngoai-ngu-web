@@ -12,6 +12,21 @@ def doc(s):
     s = s.replace('UNESCO', 'Unesco').replace('a.m.', 'A M').replace('p.m.', 'P M').replace('km²','square kilometres')
     thuong = {'ca','tai','tu','ao','dai','ngo','banh'}
     return re.sub(r"[A-Za-z]+", lambda m: DOC.get(m[0], m[0]) if m[0] not in thuong or m[0] == 'ngo' else m[0], s)
+# Sửa ở mức âm vị những chỗ máy đọc sai: tên Việt bị đánh vần, trọng âm khác bài học
+SUA = {'ˌɛmˈɛs ':'mˈɪz ', 'ˈeɪtʃwˈeɪ':'hwˈeɪ', 'ˈeɪtʃwˈɑː':'hwˈɑː', 'ˈɛnwˈɪn':'nwˈiən', 'nˈaɪə':'njˈɑː', 'ˈəʊ jˈaɪ':'ˈaʊ jˈaɪ', 'pɒmˈiːləʊ':'pˈɒmələʊ', 'ˈɑːtɪsən':'ˌɑːtɪzˈan', 'dˈaʊntaʊn':'dˌaʊntˈaʊn', 'ɐkˈɒmplɪʃ':'ɐkˈʌmplɪʃ', 'spˈiːsiːz':'spˈiːʃiːz', 'ɐmˈɛnɪtiz':'ɐmˈiːnətiz', 'ɡɹˈasland':'ɡɹˈɑːsland', 'ɡɹˈaslənd':'ɡɹˈɑːslənd'}
+# Từ đứng một mình là động từ, máy lại đọc như danh từ
+RIENG = {'permit':'pəmˈɪt', 'estimate':'ˈɛstɪmeɪt', 'export':'ɛkspˈɔːt', 'read, read, read':'ɹˈiːd, ɹˈɛd, ɹˈɛd'}
+def amvi(c, tk):
+    if c in RIENG: return RIENG[c]
+    c = re.sub('[ˈˌ]', '', c).replace(' = ', ' ')
+    s = doc(c); s = s if s[-1] in '.!?"' else s + '.'
+    p = tk.phonemize(s, 'en-gb')
+    for a, b in SUA.items(): p = p.replace(a, b)
+    # trong app, live và use luôn là động từ
+    if re.search(r'\blive\b', c, re.I): p = re.sub(r'(?<!\S)lˈaɪv(?![\wˈː])', 'lˈɪv', p)
+    if re.search(r'\buse\b', c, re.I): p = re.sub(r'(?<!\S)jˈuːs(?![\wˈː])', 'jˈuːz', p)
+    p = p.replace('nˈəʊbɒdi lˈaɪvz', 'nˈəʊbɒdi lˈɪvz')
+    return p
 K = None
 def khoi():
     global K
@@ -23,8 +38,7 @@ def lam(x):
     import numpy as np
     k, v, c = x; f = KHO / (k + '.mp3')
     if f.exists(): return
-    s = doc(c); s = s if s[-1] in '.!?"' else s + '.'
-    a, sr = K.create(s, voice=GIONG[v], speed=.92 if len(c) < 30 else .95, lang='en-gb')
+    a, sr = K.create(amvi(c, K.tokenizer), is_phonemes=True, voice=GIONG[v], speed=.92 if len(c) < 30 else .95, lang='en-gb')
     i = np.where(np.abs(a) > .008)[0]
     if len(i): a = a[max(0, i[0] - sr // 25):i[-1] + sr // 8]
     a = a / max(.01, np.abs(a).max()) * .82
