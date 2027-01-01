@@ -103,7 +103,7 @@ function moves(r){
  if(r.id==='main'){const k=[$('#nav [aria-current]')?.dataset.k,$('[data-a=lk][aria-pressed=true]',r)?.dataset.k,$('[data-a=pv][aria-pressed=true]',r)?.dataset.k,!!$('.stats [data-a=grade]',r),r.querySelector('.gear')?'':'x'].join();if(k!==mk){const tab=mk.split(',')[0]!==k.split(',')[0];mk=k;enter($$(':scope>.in>*',r));if(tab)$('#nav [aria-current]')?.classList.add('hop')}return}
  if(r.hidden){ok='';ln=slot=0;$('.party')?.remove();return}
  const h=$('.in h1,.in h2',r)?.textContent||'',k=$('.bar i',r)?($('.bar',r).getAttribute('aria-valuenow')+h):'chat',n=$$('.ln',r),sl=$$('.slot button',r);
- if(!r.classList.contains('fx')&&k!==ok){enter($$('.scr>.in>*',r));if(step()?.s.k==='end')party()}
+ if(!r.classList.contains('fx')&&k!==ok){enter($$('.scr>.in>*',r));if(step()?.s.k==='end'&&!$('.mas.low',r))party()}
  else{if(n.length>ln&&ln)n.slice(ln).forEach(e=>e.classList.add('ent'));if(sl.length>slot)sl.at(-1)?.classList.add('popin')}
  ok=k;ln=n.length;slot=sl.length;
  const f=r.classList.contains('fx')&&$('.fb',r),u=$('#turn',r);if(f)f.scrollIntoView({block:'end',behavior:calm()?'auto':'smooth'});else if(u&&n.length)u.scrollIntoView({block:'center'})}
