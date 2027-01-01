@@ -86,16 +86,16 @@ const arow=x=>`<div class="crw"><div>${zh(x.t)}<p class="sm">${x.vi}</p></div>${
 const alts=(l,o)=>{const a=ways(l).slice(1);return a.length?`<details class="lua"${o?' open':''}><summary>${a.length} cách nói khác</summary>${a.map(arow).join('')}</details>`:''};
 
 /* ---------- Sổ lỗi: câu AI đã sửa tự vào thẻ ôn ---------- */
-const DAYN=12,MAXN=150,isT=t=>new Date(t).toDateString()===new Date().toDateString();
+const DAYN=12,LESN=5,MAXN=150,isT=t=>new Date(t).toDateString()===new Date().toDateString();
 const fixes=()=>Object.entries(S().my||{}).filter(([k,m])=>m.b&&!m.del&&S().srs[k]?.[0]>=0).sort((a,b)=>b[1].at-a[1].at);
 function keepFix(f){const s=S(),my=s.my??={},one=(x,n)=>String(x??'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,n),b=one(f.b,200),z=one(f.zh,120),k='p:'+z;if(!b||!H.test(z)||[...z].filter(x=>H.test(x)).length<2||my[k]?.b&&!my[k].del)return 0;
  // Chỉ khác chữ đồng âm hoặc dấu câu thì không phải lỗi; lỗi đã có trong sổ thì thôi
- const lb=let_(b);if(lb===let_(z))return 0;const all=fixes();if(all.some(([,m])=>let_(m.b)===lb)||all.filter(([,m])=>isT(m.at)).length>=DAYN)return 0;
- my[k]={t:SK.rub(z,f.py),vi:one(f.vi,200),at:Date.now(),b,w:one(f.w,220)};PHR[k]=null;delete PHR[k];SK.reg();if(!(s.srs[k]?.[0]>0))s.srs[k]=[1,today()+1,Date.now()];
+ const lb=let_(b);if(lb===let_(z))return 0;const all=fixes();if(all.some(([,m])=>let_(m.b)===lb)||all.filter(([,m])=>isT(m.at)).length>=DAYN||f.tk&&all.filter(([,m])=>m.s&&isT(m.at)).length>=LESN)return 0;
+ my[k]={t:f.tk||SK.rub(z,f.py),vi:one(f.vi,200),at:Date.now(),b,w:one(f.w,220),...(f.tk?{s:1}:{})};PHR[k]=null;delete PHR[k];SK.reg();if(!(s.srs[k]?.[0]>0))s.srs[k]=[1,today()+1,Date.now()];
  if(all.length>=MAXN)for(const[q]of all.sort((x,y)=>s.srs[y[0]][0]-s.srs[x[0]][0]||x[1].at-y[1].at).slice(0,all.length-MAXN+1)){my[q]={del:1,at:Date.now()};s.srs[q]=[-1,9e9,Date.now()];delete PHR[q]}
  save();return 1}
-function fixPage(){const l=fixes();if(!l.length)return`${mas('改','gǎi','sửa')}<h1>Sổ lỗi đang trống</h1><p>Khi AI sửa câu của bạn trong tab Nói, câu đó tự vào đây kèm câu sai và lý do. Mỗi ngày tối đa ${DAYN} câu, và từ hôm sau chúng vào thẻ ôn.</p>`;
- return`<h1>Sổ lỗi của tôi</h1><p>${l.length} câu AI đã sửa cho bạn. Câu nào thuộc rồi thì bỏ ra.</p><button class="btn" data-a="lugo" data-k="fix">Luyện lại ${Math.min(10,l.length)} câu</button><div class="lul">${l.slice(0,view.fixn||30).map(([k,m])=>`<div class="tip luf"><div class="lux"><span class="sm">Câu cũ</span>${H.test(m.b)?zh(SK.rub(m.b)):`<p>${esc(m.b)}</p>`}</div><div class="row">${zh(m.t)}${play(rawT(m.t))}</div><p>${esc(m.vi)}</p>${m.w?`<p class="sm">${esc(m.w)}</p>`:''}<button class="sv" data-a="fixrm" data-k="${esc(k)}">Bỏ khỏi sổ</button></div>`).join('')}</div>${l.length>(view.fixn||30)?'<button class="btn g" data-a="fixmore">Xem thêm</button>':''}`}
+function fixPage(){const l=fixes();if(!l.length)return`${mas('改','gǎi','sửa')}<h1>Sổ lỗi đang trống</h1><p>Câu ngữ pháp bạn chọn sai trong bài học và câu AI sửa cho bạn ở tab Nói tự vào đây, kèm câu sai và lý do. Mỗi ngày tối đa ${DAYN} câu, và từ hôm sau chúng vào thẻ ôn.</p>`;
+ return`<h1>Sổ lỗi của tôi</h1><p>${l.length} câu bạn từng nói hoặc chọn sai. Câu nào thuộc rồi thì bỏ ra.</p><button class="btn" data-a="lugo" data-k="fix">Luyện lại ${Math.min(10,l.length)} câu</button><div class="lul">${l.slice(0,view.fixn||30).map(([k,m])=>`<div class="tip luf"><div class="lux"><span class="sm">Câu cũ</span>${H.test(m.b)?zh(SK.rub(m.b)):`<p>${esc(m.b)}</p>`}</div><div class="row">${zh(m.t)}${play(rawT(m.t))}</div><p>${esc(m.vi)}</p>${m.w?`<p class="sm">${esc(m.w)}</p>`:''}<button class="sv" data-a="fixrm" data-k="${esc(k)}">Bỏ khỏi sổ</button></div>`).join('')}</div>${l.length>(view.fixn||30)?'<button class="btn g" data-a="fixmore">Xem thêm</button>':''}`}
 
 /* ---------- Mục yêu thích ---------- */
 const SLOW='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 15.500a6.500 6.500 0 0 1 13 0z"/><path d="M17 15.500h1.500a2.500 2.500 0 1 0-2.200-3.700M7 15.500V18M14 15.500V18"/></svg>';

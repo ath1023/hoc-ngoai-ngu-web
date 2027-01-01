@@ -410,7 +410,7 @@ const BOSS=[{"id":"d1","title":"Báo cáo tiến độ","sub":"Sếp hỏi việ
 {"who":"A","t":[["这个","zhè ge"],["报告","bào gào"],["的","de"],["数字","shù zì"],["不","bú"],["对","duì"],["吧","ba"],["？"]],"vi":"Số liệu trong báo cáo này không đúng phải không?"},
 {"who":"B","t":[["对不起","duì bu qǐ"],["，"],["这","zhè"],["是","shì"],["我","wǒ"],["的","de"],["问题","wèn tí"],["，"],["我","wǒ"],["马上","mǎ shàng"],["改","gǎi"],["。"]],"vi":"Em xin lỗi, đây là lỗi của em, em sửa ngay ạ."},
 {"who":"A","t":[["什么","shén me"],["时候","shí hou"],["能","néng"],["改","gǎi"],["好","hǎo"],["？"]],"vi":"Khi nào sửa xong?"},
-{"who":"B","t":[["半","bàn"],["个","ge"],["小时","xiǎo shí"],["以后","yǐ hòu"],["发","fā"],["给","gěi"],["您","nín"],["，"],["您","nín"],["看","kàn"],["可以","kě yǐ"],["吗","ma"],["？"]],"vi":"Nửa tiếng nữa em gửi sếp, sếp xem được không ạ?"},
+{"who":"B","t":[["半","bàn"],["个","ge"],["小时","xiǎo shí"],["以后","yǐ hòu"],["发","fā"],["给","gěi"],["您","nín"],["，"],["您","nín"],["看","kàn"],["可以","kě yǐ"],["吗","ma"],["？"]],"vi":"Nửa tiếng nữa em gửi sếp, sếp thấy được không ạ?"},
 {"who":"A","t":[["可以","kě yǐ"],["，"],["下次","xià cì"],["小心","xiǎo xīn"],["一点儿","yì diǎnr"],["。"]],"vi":"Được, lần sau cẩn thận chút."},
 {"who":"B","t":[["好","hǎo"],["的","de"],["，"],["下次","xià cì"],["我","wǒ"],["一定","yí dìng"],["注意","zhù yì"],["。"]],"vi":"Vâng, lần sau em nhất định chú ý."}]},{"id":"d5","title":"Góp ý với sếp","sub":"Nêu ý khác mà không mất lòng","mission":"Trong buổi họp, bạn có ý khác với sếp. Hãy đồng ý trước, xin phép nêu ý kiến, rồi đề xuất bằng câu hỏi.","role":"sếp","lines":[
 {"who":"A","t":[["我们","wǒ men"],["星期五","xīng qī wǔ"],["开会","kāi huì"],["，"],["你","nǐ"],["觉得","jué de"],["怎么样","zěn me yàng"],["？"]],"vi":"Chúng ta họp thứ Sáu, bạn thấy sao?"},
@@ -451,7 +451,7 @@ const BOSS=[{"id":"d1","title":"Báo cáo tiến độ","sub":"Sếp hỏi việ
 {"who":"A","t":[["很","hěn"],["好","hǎo"],["。"],["有","yǒu"],["什么","shén me"],["问题","wèn tí"],["吗","ma"],["？"]],"vi":"Tốt lắm. Có vấn đề gì không?"},
 {"who":"B","t":[["现在","xiàn zài"],["最","zuì"],["大","dà"],["的","de"],["问题","wèn tí"],["是","shì"],["时间","shí jiān"],["不够","bú gòu"],["。"]],"vi":"Vấn đề lớn nhất hiện giờ là không đủ thời gian ạ."},
 {"who":"A","t":[["你","nǐ"],["需要","xū yào"],["什么","shén me"],["帮助","bāng zhù"],["？"]],"vi":"Bạn cần hỗ trợ gì?"},
-{"who":"B","t":[["我们","wǒ men"],["需要","xū yào"],["多","duō"],["一","yí"],["个","ge"],["人","rén"],["，"],["您","nín"],["看","kàn"],["可以","kě yǐ"],["吗","ma"],["？"]],"vi":"Bọn em cần thêm một người, sếp xem được không ạ?"},
+{"who":"B","t":[["我们","wǒ men"],["需要","xū yào"],["多","duō"],["一","yí"],["个","ge"],["人","rén"],["，"],["您","nín"],["看","kàn"],["可以","kě yǐ"],["吗","ma"],["？"]],"vi":"Bọn em cần thêm một người, sếp thấy được không ạ?"},
 {"who":"A","t":[["可以","kě yǐ"],["，"],["会后","huì hòu"],["我","wǒ"],["来","lái"],["安排","ān pái"],["。"]],"vi":"Được, họp xong tôi sắp xếp."}]},{"id":"d11","title":"Nghe không kịp trong họp","sub":"Xin nói lại, xác nhận việc của mình","mission":"Bạn đang họp và người kia nói nhanh, dùng từ khó. Hãy xin nói lại, hỏi nghĩa của từ, rồi xác nhận lại việc và hạn của mình.","role":"đồng nghiệp","lines":[
 {"who":"A","t":[["下周","xià zhōu"],["开始","kāi shǐ"],["测试","cè shì"],["，"],["你","nǐ"],["负责","fù zé"],["这","zhè"],["一","yí"],["部分","bù fen"],["。"]],"vi":"Tuần sau bắt đầu thử nghiệm, bạn phụ trách phần này."},
 {"who":"B","t":[["不好意思","bù hǎo yì si"],["，"],["我","wǒ"],["没","méi"],["听","tīng"],["清楚","qīng chu"],["，"],["可以","kě yǐ"],["再","zài"],["说","shuō"],["一","yí"],["遍","biàn"],["吗","ma"],["？"]],"vi":"Xin lỗi, mình nghe không rõ, nói lại lần nữa được không?"},

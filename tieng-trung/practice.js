@@ -70,8 +70,12 @@ const LOOSE=/^(好|可以|不|没|是|对|行|谢|当然|嗯|哪里|知道|放�
 const cont=t=>new Set([...han(t)].filter(c=>!FUNC.has(c))),share=(a,b)=>[...a].some(c=>b.has(c));
 const NUM=/^[零一二三四五六七八九十百]+$/; // bài đếm số: không phải hỏi đáp
 const chats=ds=>ds.flatMap(d=>byDay[d].lines.flatMap((l,i,a)=>{const n=a[i+1];return n&&n.who!==l.who&&!(NUM.test(han(l.t))&&NUM.test(han(n.t)))&&AT[raw(l.t)]&&AT[raw(n.t)]?[{q:l,a:n,d,ty:qtype(l.t)}]:[]}));
-let REP=null;const replies=l=>{REP??=LVS.map(v=>chats(DAYS.filter(d=>d.day>=v.a&&d.day<=v.b).map(d=>d.day)).filter(c=>c.ty&&c.ty!=='co'&&han(c.a.t).length>3&&han(c.a.t).length<16&&!LOOSE.test(han(c.a.t))));return REP[l]};
-const qrp=c=>{const cq=new Set([...cont(c.q.t),...cont(c.a.t)]),n=han(c.a.t).length,o=[],ty=new Set([c.ty]),w=x=>Math.ceil(x/7),gap=x=>Math.min(2,Math.abs(han(x.a.t).length-n)>>2);
+let REP=null;const replies=l=>{REP??=LVS.map(v=>chats(DAYS.filter(d=>d.day<=v.b).map(d=>d.day)).filter(c=>c.ty&&c.ty!=='co'&&han(c.a.t).length>3&&han(c.a.t).length<16&&!LOOSE.test(han(c.a.t))));return REP[l]};
+// Câu nhiễu cùng chủ đề: có chung từ với câu hỏi nhưng không chứa thứ câu hỏi cần, nên phải hiểu từ để hỏi mới loại được
+const NEED={tien:/[块元钱角万千百贵宜]|免费/,gio:/[点月号天年晚早午周昨今明后前刚]|星期|时候|以/,lau:/[零一二两三四五六七八九十百半几多久长]|以/,so:/[零一二两三四五六七八九十百千万半几多]/,dau:/[在去里边面上下东西南北旁到从往走来家店站院校]/,ai:/[我你他她谁们人爸妈哥姐弟妹师生友事理]|嘉欣|英草|[小老]./};
+const gan=c=>{const no=NEED[c.ty],q=new Set(cont(c.q.t));return!no||!q.size?[]:shuf(replies(lvi(c.d))).filter(r=>r.ty!==c.ty&&r.d<=c.d+21&&!no.test(han(r.a.t))&&share(cont(r.a.t),q)&&han(r.a.t)!==han(c.a.t)&&han(r.q.t)!==han(c.q.t))};
+let RPU=[];// câu nhiễu vừa dùng: tránh lặp lại một câu ở nhiều bài liền nhau
+const qrp=c=>{const cq=new Set([...cont(c.q.t),...cont(c.a.t)]),n=han(c.a.t).length,o=[],ty=new Set([c.ty]),w=x=>Math.ceil(x/7),gap=x=>Math.min(2,Math.abs(han(x.a.t).length-n)>>2)+(RPU.includes(raw(x.a.t))?3:0)+(x.d<c.d-60?1:0);{const r=gan(c)[0];if(r){o.push(r.a);ty.add(r.ty)}}
  for(const r of shuf(replies(lvi(c.d))).sort((x,y)=>gap(x)-gap(y))){if(o.length>1)break;if(ty.has(r.ty)||w(r.d)===w(c.d)||r.d>c.d+21||share(cont(r.a.t),cq)||o.some(y=>share(cont(y.t),cont(r.a.t))))continue;ty.add(r.ty);o.push(r.a)}
  return o.length>1?pack('xq','rp',c.a,o,{say:raw(c.q.t),t:c.q.t,vi:c.q.vi}):null};
 const slim=q=>({...q,o:q.o.map(x=>({t:x.t,vi:x.vi}))});
