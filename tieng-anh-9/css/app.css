@@ -127,3 +127,7 @@ input[type=search],input[type=text],textarea{width:100%;min-height:52px;border:2
 @keyframes toss{0%{transform:translate(-50%,0);opacity:1}40%{transform:translate(calc(-50% + var(--x)),var(--yy)) rotate(var(--r));opacity:1}100%{transform:translate(calc(-50% + var(--x)*1.2),60vh) rotate(calc(var(--r)*2));opacity:0}}
 @media(min-width:860px){.hhd .va{width:104px}.hero h1{font-size:30px}main .in{padding-left:24px;padding-right:24px}.home2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+
+/* biển báo, sắp xếp câu */
+.bien{justify-self:center;max-width:420px;width:100%;background:#fff;border:3px solid var(--btn);border-radius:18px;padding:14px 16px;text-align:center;display:grid;gap:6px}.bien small{color:var(--dim);font-weight:700}.bien p{font-weight:800;font-size:19px;line-height:1.45;text-wrap:balance}
+.xep p{line-height:1.55}.xep b{display:inline-block;min-width:1.3em}

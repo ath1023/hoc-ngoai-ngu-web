@@ -42,6 +42,13 @@ function dungKho(){
   (u.qa||[]).forEach((q,i)=>dat(`${p}.qa${i}`,{k:'qa',q:q[0],vi:q[1],m:q[2],mv:q[3],goi}));
  });
  NEN.forEach(g=>ng('n.'+g.k,g,'nen'));
+ BIEN.forEach((b,i)=>dat('b.q'+i,{k:'mc',ask:'Đọc rồi chọn câu trả lời đúng',bien:[b[0],b[1]],q:b[3],o:b[4],why:`${b[5]} Nghĩa: ${b[2]}`,goi:'nen'}));
+ XEP.forEach((x,i)=>{const r=hat('xep'+i);r();r();r();const n=x[1].length,dau=/thư/.test(x[0])&&n>5;/* thư: lời chào và chữ kí giữ nguyên chỗ */
+  const giua=[...Array(n).keys()].slice(dau?1:0,dau?-1:n),hv=layCo(giua,giua.length,r);if(hv.every((v,j)=>v===giua[j]))hv.reverse();const chu=Object.fromEntries(hv.map((v,j)=>[v,'abcdef'[j]])),viet=L=>L.map(v=>chu[v]).join(' – '),O=new Set([viet(giua)]);
+  /* đáp án nhiễu gần đúng: đổi chỗ hai câu liền nhau, để không đoán được từ câu đầu */
+  for(const z of[1,giua.length-2]){const y=[...giua];[y[z],y[z+1]]=[y[z+1],y[z]];O.add(viet(y))}
+  for(let z=0;O.size<4&&z<200;z++)O.add(viet(layCo(giua,giua.length,r)));
+  dat('x.q'+i,{k:'mc',ask:`Chọn thứ tự đúng để thành ${x[0]}`,xep:{dau:dau?x[1][0]:'',cuoi:dau?x[1][n-1]:'',l:hv.map(v=>x[1][v])},q:'',o:[...O],why:x[2],goi:'nen'})});
  VLG.forEach(v=>{const p='v.'+v.k;tu(p,v.w,'vl');if(v.l)dat(p+'.d',{k:'dlg',d:{t:v.t,vi:v.vi,who:v.who,l:v.l,vo:v.vo},goi:'vl'});else dat(p+'.d',{k:'rd',r:{t:v.t,p:v.p},goi:'vl'});hoi(p+'.d',v.q,{goi:'vl',ctx:p+'.d'});v.s.forEach((s,i)=>cau(p+'.s',i,s[0],s[1],'vl'));v.w.forEach((w,i)=>cau(`${p}.w${i}`,0,w[4],w[5],'vl'))});
 }
 const co=(...L)=>L.flat().filter(k=>R0.has(k));
@@ -79,6 +86,6 @@ function raDe(id){const d=DE[id],V=`u(${d.u.join('|')})`,g=(s,n)=>nhat(RegExp(`^
  if(id[0]==='t'){ph('Từ vựng',g('w\\d+~g',4));ph('Phát âm',g('pr\\.q\\d',2));ph('Ngữ pháp',g('g\\d\\.mc\\d',4));ph('Viết',[...g('wf\\d',2),...g('g\\d\\.er\\d',1),...g('g\\d\\.rw\\d',2)])}
  else{const L=lay(d.u,4),[a,b,c,e]=[L[0],L[1]||L[0],L[2]||L[0],L[3]||L[0]],doc2=rnd(2);
   ph('Nghe',[...lay(day(`u${a}.ls.q`,5),4),...lay(day(`u${b}.l20.q`,5),4)]);ph('Phát âm, trọng âm',d.nen?[...g('pr\\.q\\d',2),...nhat(/^n\.pa\.mc/,2)]:g('pr\\.q\\d',4));
-  ph('Từ vựng, ngữ pháp',[...g('w\\d+~g',4+doc2),...(d.nen?[...g('g\\d\\.mc\\d',4),...nhat(/^n\.(?!pa)\w+\.mc/,2)]:g('g\\d\\.mc\\d',6))]);ph('Giao tiếp',g('cd\\.q\\d',2));ph('Điền đoạn văn',day(`u${c}.cz.q`,5));ph('Đọc hiểu',day(`u${e}.r${doc2?'20':''}.q`,5));
-  ph('Viết',[...g('wf\\d',2),...g('g\\d\\.er\\d',1),...(d.nen?[...g('g\\d\\.rw\\d',1),...nhat(/^n\.\w+\.rw/,2)]:g('g\\d\\.rw\\d',3))])}
+  ph('Từ vựng, ngữ pháp',[...g('w\\d+~g',2+doc2),...(d.nen?[...g('g\\d\\.mc\\d',3),...nhat(/^n\.(?!pa)\w+\.mc/,2)]:g('g\\d\\.mc\\d',5))]);ph('Giao tiếp, thông báo',[...g('cd\\.q\\d',2),...nhat(/^b\.q/,2)]);ph('Điền đoạn văn',day(`u${c}.cz.q`,5));ph('Đọc hiểu',day(`u${e}.r${doc2?'20':''}.q`,5));
+  ph('Viết',[...nhat(/^x\.q/,1),...g('wf\\d',2),...g('g\\d\\.er\\d',1),...(d.nen?[...g('g\\d\\.rw\\d',1),...nhat(/^n\.\w+\.rw/,2)]:g('g\\d\\.rw\\d',3))])}
  return o}

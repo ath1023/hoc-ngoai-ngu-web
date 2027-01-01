@@ -11,6 +11,7 @@ const all={};for(const u of UN){const w='U'+u.n;tu(w,u.w);if(u.w.length!==18)loi
  u.wf.forEach(q=>{if(!/\([A-Z]+\)/.test(q[0]))loi(w,'wf thiếu từ gốc',q[0])});
  u.d.l.forEach(l=>{if(l.length!==3)loi(w,'d.l',l)});u.c.l.forEach(l=>{if(l.length!==3)loi(w,'c.l',l)})}
 NEN.forEach(g=>ng(g.t,g));VLG.forEach(v=>{tu(v.k,v.w);v.q.forEach(q=>mc(v.k,q))});BQT.forEach(b=>b.length!==4&&loi('bqt',b));
+const {BIEN,XEP}=require('./nap.js');BIEN.forEach(b=>{if(b.length!==6||!vn.test(b[2]))loi('biển',b[1]);mc('biển',b.slice(3))});XEP.forEach(x=>{if(x.length!==3||x[1].length<4||new Set(x[1]).size!==x[1].length)loi('xếp',x[1])});
 /* Đáp án đúng không nên lộ vì luôn dài nhất */
 let dai=0,t=0;for(const u of UN)for(const q of [u.r.q,u.ls.q,u.d.q].flat()){t++;if(q[1].slice(1).every(o=>o.length<q[1][0].length*.72))dai++}console.log('đáp án dài hẳn:',dai+'/'+t);
 console.log(n?n+' lỗi':'Dữ liệu ổn');process.exit(n?1:0);
