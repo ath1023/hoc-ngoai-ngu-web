@@ -1,3 +1,6 @@
+/* Máy cũ thiếu vài hàm thì bù vào */
+if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){return this[i<0?this.length+i:i]},writable:true,configurable:true});
+if(!Promise.any)Promise.any=L=>new Promise((ok,no)=>{let n=L.length;L.forEach(p=>Promise.resolve(p).then(ok,e=>{if(!--n)no(e)}))});
 /* Bộ vịt động: vit('listen') trả về chuỗi SVG. Cùng nét, cùng màu với duck() trong js/ui.js.
    vit(ten, {once:1}) chạy một lượt rồi đứng yên. Cần kèm vit.css */
 const VIT=(()=>{

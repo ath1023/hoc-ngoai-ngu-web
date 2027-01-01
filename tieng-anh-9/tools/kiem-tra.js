@@ -14,4 +14,6 @@ NEN.forEach(g=>ng(g.t,g));VLG.forEach(v=>{tu(v.k,v.w);v.q.forEach(q=>mc(v.k,q))}
 const {BIEN,XEP}=require('./nap.js');BIEN.forEach(b=>{if(b.length!==6||!vn.test(b[2]))loi('biển',b[1]);mc('biển',b.slice(3))});XEP.forEach(x=>{if(x.length!==3||x[1].length<4||new Set(x[1]).size!==x[1].length)loi('xếp',x[1])});
 /* Đáp án đúng không nên lộ vì luôn dài nhất */
 let dai=0,t=0;for(const u of UN)for(const q of [u.r.q,u.ls.q,u.d.q].flat()){t++;if(q[1].slice(1).every(o=>o.length<q[1][0].length*.72))dai++}console.log('đáp án dài hẳn:',dai+'/'+t);
+/* iPhone cũ (dưới iOS 16.4) không hiểu lookbehind: cả tệp sẽ không chạy */
+const fs=require('fs'),P=require('path').join(__dirname,'..');for(const d of['js','data'])for(const f of fs.readdirSync(P+'/'+d))if(f.endsWith('.js')&&/\(\?<[!=]/.test(fs.readFileSync(`${P}/${d}/${f}`,'utf8')))loi(f,'có lookbehind, iPhone cũ không chạy');
 console.log(n?n+' lỗi':'Dữ liệu ổn');process.exit(n?1:0);
