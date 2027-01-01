@@ -148,7 +148,7 @@ Object.assign(WORDS,{
 "可爱":{"h":"可爱","p":"kě ài","vi":"đáng yêu","day":74},
 "极":{"h":"极","p":"jí","vi":"cực, vô cùng","day":74},
 "啊":{"h":"啊","p":"a","vi":"(trợ từ cuối câu: à, nhé, quá)","day":74},
-"变化":{"h":"变化","p":"biàn huà","vi":"thay đổi","day":75},
+"变化":{"h":"变化","p":"biàn huà","vi":"sự thay đổi, biến đổi","day":75},
 "以前":{"h":"以前","p":"yǐ qián","vi":"trước đây, trước khi","day":75},
 "以后":{"h":"以后","p":"yǐ hòu","vi":"sau này, sau khi","day":75},
 "久":{"h":"久","p":"jiǔ","vi":"lâu","day":75},

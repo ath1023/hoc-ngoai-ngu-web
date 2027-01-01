@@ -135,7 +135,7 @@ a.more{color:var(--hot);font-weight:700;display:inline-block;padding:10px 0}ol{m
 .btn+.ph.sc{margin-top:14px}.tip .sc .zh,.gd .sc .zh{font-size:24px;gap:5px 7px}@media(max-width:480px){.stk{width:35px;height:35px;margin:-23px -14px 0 0}}
 .opt button{position:relative}.mk{position:absolute;right:12px;top:-15px;width:38px;height:38px;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.fb{position:relative;display:grid;gap:10px;border-radius:28px;padding:14px 18px 18px;margin-top:26px;background:var(--card);border:3px solid var(--edge);scroll-margin-bottom:20px}
+.fb{position:relative;display:grid;gap:10px;border-radius:28px;padding:14px 18px 18px;margin-top:26px;background:var(--card);border:3px solid var(--edge);scroll-margin:14px 0 20px}
 .fb.n{border:3px dashed var(--dim)}.fh{display:flex;align-items:flex-end;gap:12px}.fh>b{font:800 24px/1.2 "Baloo 2",Nunito,sans-serif;padding-bottom:2px}.fw{position:relative;flex:none;margin-top:-40px}
 .fh .pl{margin-left:auto}.fp{display:block;width:78px;height:73px;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)}
 .mem{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:light-dark(#ffe0e6,#383838);border-radius:22px;padding:14px 16px}.mem>div{flex:1 1 110px;display:grid;gap:4px;justify-items:start}
@@ -1043,7 +1043,7 @@ function les(auto){const V=view.les,o=$('#over');if(!V){o.hidden=true;draw();ret
  o.hidden=false;o.innerHTML=`<div class="top"><button data-a="x" aria-label="Thoát bài">Thoát</button><div class="bar" role="progressbar" aria-label="Tiến độ bài" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div></div>${P&&s.k!=='toc'&&s.k!=='end'?partv(V,P):''}<div class="scr"><div class="in">${b}</div></div>${f?`<div class="foot"><div>${f}</div></div>`:''}`;
  for(const e of o.querySelectorAll('.pts,.sbt')){const c=e.querySelector('[aria-pressed=true]');if(c)e.scrollLeft=c.offsetLeft-(e.clientWidth-c.offsetWidth)/2}
  if(s.k==='word')hzrun();
- pin(o);const fx=FX;FX=0;o.classList.toggle('fx',!!fx);if(fx)$('.fb')?.scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ pin(o);const fx=FX;FX=0;o.classList.toggle('fx',!!fx);const fbe=fx&&$('.fb');if(fbe)fbe.scrollIntoView({block:fbe.offsetHeight>$('.scr').clientHeight-16?'start':'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  if(s.k==='lis')lui();if(auto){const m=V.st.slice(V.i,V.i+4).find(x=>x.k==='bank');if(m)bpre(m);const n=V.st.slice(V.i+1,V.i+13).find(x=>x.k==='lis');if(n)lpre(n.d)}
  vkeep();hkeep();gtick();if(auto&&(s.k==='word'||s.k==='hear'))say(s.w);if(auto&&s.k==='pq'&&s.p==null){say('@'+s.y);$('#pqi')?.focus()}if(auto&&s.k==='sen')say(rawT(PHR[s.key].t));if(auto&&s.say&&s.p==null)say(s.say);
  if(s.k==='role'){$('#turn')?.scrollIntoView({block:'center'});if(auto)role()}}

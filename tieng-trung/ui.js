@@ -106,7 +106,7 @@ function moves(r){
  if(!r.classList.contains('fx')&&k!==ok){enter($$('.scr>.in>*',r));if(step()?.s.k==='end'&&!$('.mas.low',r))party()}
  else{if(n.length>ln&&ln)n.slice(ln).forEach(e=>e.classList.add('ent'));if(sl.length>slot)sl.at(-1)?.classList.add('popin')}
  ok=k;ln=n.length;slot=sl.length;
- const f=r.classList.contains('fx')&&$('.fb',r),u=$('#turn',r);if(f)f.scrollIntoView({block:'end',behavior:calm()?'auto':'smooth'});else if(u&&n.length)u.scrollIntoView({block:'center'})}
+ const f=r.classList.contains('fx')&&$('.fb',r),u=$('#turn',r);if(f)f.scrollIntoView({block:f.offsetHeight>$('.scr',r).clientHeight-16?'start':'end',behavior:calm()?'auto':'smooth'});else if(u&&n.length)u.scrollIntoView({block:'center'})}
 
 /* ---------- Câu đang đọc có viền, nút phát thì nhúc nhích ---------- */
 let hit=null;document.addEventListener('click',e=>{hit=e.target.closest('.pl,.mic,.btn');if(hit&&!calm()){hit.classList.remove('tap');hit.offsetWidth;hit.classList.add('tap')}},true);
