@@ -29,10 +29,10 @@ d:{t:"A visit to the pottery village",vi:"Ghé thăm làng gốm",who:["Mai","Be
 [0,"No problem. My uncle can show you what to do.","Không thành vấn đề. Cậu mình có thể chỉ bạn phải làm gì."],
 [1,"Can we look around the village first?","Mình đi xem quanh làng trước được không?"],
 [0,"Sure. Then we can try some speciality food by the river.","Được chứ. Rồi tụi mình ăn thử đặc sản bên bờ sông."]],
-q:[["Where are Mai and Ben?",["In a pottery village","In a big city","At a museum","At school"],"Mai đón Ben ở Mang Thít, nơi làm gạch và gốm."],
-["Who taught Mai's uncle the craft?",["Mai's grandfather","Ben's father","A teacher","A tourist"],"“He passed down the craft to my uncle”: ông truyền nghề cho cậu."],
+q:[["Where are Mai and Ben?",["In a pottery village","In a big city centre","At a local museum","At a secondary school"],"Mai đón Ben ở Mang Thít, nơi làm gạch và gốm."],
+["Who taught Mai's uncle the craft?",["Mai's grandfather","A teacher at school","A friend of Ben's","A famous tourist"],"“He passed down the craft to my uncle”: ông truyền nghề cho cậu."],
 ["What does Ben want to learn?",["How to make a pot","How to cook","How to build a tower","How to swim"],"Ben nói “I'd love to learn how to make a pot”."],
-["What will they do first?",["Look around the village","Eat by the river","Make a pot","Go home"],"Ben hỏi “Can we look around the village first?” và Mai đồng ý."]]},
+["What will they do first?",["Look around the village","Eat by the river","Learn to make a pot","Go back to the city"],"Ben hỏi “Can we look around the village first?” và Mai đồng ý."]]},
 pr:{t:"Nguyên âm /æ/, /ɑː/ và /e/",tip:"Ba âm này hay bị đọc lẫn. Chú ý độ mở của miệng và độ dài của âm.",g:[
 ["/æ/","Miệng mở rộng sang hai bên, âm ngắn, gần giống “a” pha “e”.",["h_a_ndicraft","tr_a_ffic","f_a_mily","attr_a_ction"]],
 ["/ɑː/","Miệng mở tròn, lưỡi thấp, kéo dài như “a…”.",["_ar_tisan","p_a_ss","g_ar_bage","cr_a_ft"]],
@@ -69,7 +69,7 @@ wf:[["The old market is a popular tourist ___ . (ATTRACT)",["attraction"],"Sau t
 c:{t:"Đề nghị giúp đỡ và trả lời",ph:[["Can I help you with that?","Để mình giúp bạn việc đó nhé?"],["Do you need a hand?","Bạn cần giúp một tay không?"],["Yes, please. That's very kind of you.","Có ạ. Bạn tốt quá."],["No, thanks. I can manage.","Không, cảm ơn. Mình tự làm được."]],
 l:[[0,"Those boxes look heavy. Do you need a hand?","Mấy cái thùng kia trông nặng quá. Bạn cần giúp không?"],[1,"Yes, please. That's very kind of you.","Có ạ. Bạn tốt quá."],[0,"Where do you want me to put them?","Bạn muốn mình để ở đâu?"],[1,"By the door, please. Thanks a lot!","Cạnh cửa nhé. Cảm ơn nhiều!"]],
 q:[["Bạn thấy một cụ bà xách túi nặng. Bạn nói:",["Can I help you with that?","What are you doing?","I can manage.","You should buy less."],"Đề nghị giúp: Can I help you with that?"],
-["“Do you need a hand?” Bạn không cần giúp, trả lời lịch sự:",["No, thanks. I can manage.","No, I don't have.","Go away, please.","Yes, I am."],"Từ chối lịch sự: No, thanks. I can manage."],
+["“Do you need a hand?” Bạn không cần giúp, trả lời lịch sự:",["No, thanks. I can manage.","No, I don't have a hand.","Go away from me, please.","Yes, I need two hands."],"Từ chối lịch sự: No, thanks. I can manage."],
 ["“Can I help you carry the chairs?” Bạn đồng ý:",["Yes, please. Thank you.","Yes, I can.","You're welcome.","No problem at all."],"Nhận lời giúp: Yes, please."]]},
 r:{t:"People who make our town better",p:[
 ["Every community has people who work quietly to make life better. In my town, one of them is Mr Ba. He is a garbage collector, and he starts his job at four o'clock in the morning.","Cộng đồng nào cũng có những người âm thầm làm việc để cuộc sống tốt hơn. Ở thị trấn em, một trong số đó là chú Ba. Chú là người thu gom rác và bắt đầu công việc lúc bốn giờ sáng."],
